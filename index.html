@@ -367,7 +367,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 <section class="hero" id="home">
   <img class="arena" src="assets/bk-arena-photo.jpg" srcset="assets/bk-arena-photo-1080.jpg 1080w, assets/bk-arena-photo.jpg 1746w" sizes="(orientation:portrait) 220vw, 66vw" alt="BK Arena in Kigali at dusk" width="1746" height="932" fetchpriority="high">
   <div class="ground" aria-hidden="true"></div>
-  <img class="kids" src="assets/kids.webp" srcset="assets/kids.webp 913w, assets/kids-2x.webp 1826w" sizes="(max-width:760px) 104vw, 60vw" alt="Eight children dressed as a pilot, a doctor, an engineer, a scientist, a coder, an artist, a journalist and a footballer walk out of BK Arena" width="913" height="470">
+  <img class="kids" src="assets/kids-photo.webp" alt="Eight children dressed as a pilot, a doctor, an engineer, a scientist, a coder, an artist, a journalist and a footballer, walking in front of BK Arena" width="1109" height="580" fetchpriority="high">
   <div class="w hcopy">
     <h1>Toto Eve 2027</h1>
     <p class="q">Who will you be in 2050?</p>
@@ -469,7 +469,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
   <div class="w">
     <h2>Partners</h2>
     <p class="lede">The institutions and companies making Toto Eve 2027 happen.</p>
-    <ul class="partners" aria-label="Partners"><li title="Ministry of Gender and Family Promotion"><img src="assets/partners/migeprof.png?v=3" alt="MIGEPROF" width="87" style="--w:87px" loading="lazy"></li><li title="Ministry of Youth and Arts"><img src="assets/partners/moya.png?v=3" alt="MoYA" width="100" style="--w:100px" loading="lazy"></li><li title="Ministry of Education"><img src="assets/partners/mineduc.png?v=3" alt="MINEDUC" width="93" style="--w:93px" loading="lazy"></li><li title="National Child Development Agency"><img src="assets/partners/ncda.png?v=3" alt="NCDA" width="166" style="--w:166px" loading="lazy"></li><li><img src="assets/partners/bk-arena.png?v=3" alt="BK Arena" width="156" style="--w:156px" loading="lazy"></li><li><img src="assets/partners/sinc.png?v=3" alt="Sinc" width="144" style="--w:144px" loading="lazy"></li><li><img src="assets/partners/kigali-protocol.png?v=3" alt="Kigali Protocol" width="91" style="--w:91px" loading="lazy"></li><li><span class="txt">Holy Graphics</span></li></ul>
+    <ul class="partners" aria-label="Partners"><li title="Ministry of Gender and Family Promotion"><img src="assets/partners/migeprof.png?v=3" alt="MIGEPROF" width="87" style="--w:87px" loading="lazy"></li><li title="Ministry of Youth and Arts"><img src="assets/partners/moya.png?v=3" alt="MoYA" width="100" style="--w:100px" loading="lazy"></li><li title="Ministry of Education"><img src="assets/partners/mineduc.png?v=3" alt="MINEDUC" width="93" style="--w:93px" loading="lazy"></li><li title="National Child Development Agency"><img src="assets/partners/ncda.png?v=3" alt="NCDA" width="166" style="--w:166px" loading="lazy"></li><li><img src="assets/partners/bk-arena.png?v=3" alt="BK Arena" width="156" style="--w:156px" loading="lazy"></li><li><img src="assets/partners/sinc.png?v=3" alt="Sinc" width="144" style="--w:144px" loading="lazy"></li><li><img src="assets/partners/kigali-protocol.png?v=3" alt="Kigali Protocol" width="91" style="--w:91px" loading="lazy"></li></ul>
   </div>
 </section>
 
@@ -709,9 +709,17 @@ function doneView(){const g=W.g,f=W.f,mail=f.email||W.mail||"";let title="You're
 
 /* sending */
 const newRef=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=new Uint8Array(4);crypto.getRandomValues(b);return "TE27-"+GROUPS[W.g].code+"-"+[...b].map(x=>A[x%A.length]).join("")};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rid=()=>(crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join(""));
+/* sends to the Google script; if the line is busy or the network drops, it tries again (the same request id is never saved twice) */
 async function post(payload){
- if(!CONFIG.submitUrl){if(PREVIEW){await new Promise(r=>setTimeout(r,500));return {ok:true,preview:true}}throw new Error("off")}
- const r=await fetch(CONFIG.submitUrl,{method:"POST",body:JSON.stringify(payload)});const j=await r.json();if(!j.ok)throw new Error(j.error||"save");return j}
+ if(!CONFIG.submitUrl){if(PREVIEW){await sleep(500);return {ok:true,preview:true}}throw new Error("off")}
+ payload.rid=payload.rid||rid();let last;
+ for(let a=0;a<3;a++){let j=null;
+  try{const r=await fetch(CONFIG.submitUrl,{method:"POST",body:JSON.stringify(payload)});j=await r.json()}catch(x){last=x}
+  if(j){if(j.ok)return j;if(!/busy|Server error/.test(j.error||""))throw new Error(j.error||"save");last=new Error(j.error)}
+  if(a<2)await sleep(2500*(a+1))}
+ throw last||new Error("save")}
 const failMsg=x=>x.message==="off"?"Online registration is not switched on yet. Please call or WhatsApp +250 789 914 381 and we will register you.":"We could not send it. Check your internet and try again, or call +250 789 914 381.";
 async function register(){
  const f={};for(const k in W.f){const v=W.f[k];f[k]=typeof v==="string"?v.trim():v}

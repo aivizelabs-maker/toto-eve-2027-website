@@ -14,6 +14,7 @@
  * 5. Copy the Web app URL (ends in /exec) and send it to whoever updates the website (submitUrl in index.html).
  * After changing this file later: Deploy > Manage deployments > Edit > Version: New version > Deploy (the link stays the same).
  *
+ * Capacity: a Google Sheet holds 10 million cells, far more than 10,000 registrations need.
  * Email limits: a free Gmail account can email 100 people a day, Google Workspace 1,500.
  * If the limit is reached, emails wait in the "Emails" tab and go out automatically within the hour they can.
  */
@@ -47,33 +48,42 @@ const NAME_HEAD = { Schools: 'Head teacher', Families: 'Grown-up', Organisations
 function doGet() { return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.' }); }
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents);
     const action = d.action || 'register';
     if (!/^TE27-(SCH|FAM|ORG|COM|VIP)-[A-Z0-9]{4,6}$/.test(String(d.ref || ''))) return json_({ ok: false, error: 'Invalid reference.' });
+    // The website retries once if the line was busy: the same request id is never saved twice.
+    const cache = CacheService.getScriptCache(), rid = String(d.rid || '').slice(0, 64);
+    if (rid && cache.get('rid:' + rid)) return json_(JSON.parse(cache.get('rid:' + rid)));
     const ss = SpreadsheetApp.openById(SHEET_ID);
-    if (action === 'register') return json_(register_(ss, d));
-    if (action === 'payment') return json_(payment_(ss, d));
-    if (action === 'list') return json_(list_(ss, d));
-    return json_({ ok: false, error: 'Unknown action.' });
+    let out;
+    if (action === 'register') out = register_(ss, d);
+    else if (action === 'payment') out = payment_(ss, d);
+    else if (action === 'list') out = list_(ss, d);
+    else out = { ok: false, error: 'Unknown action.' };
+    if (rid && out.ok) cache.put('rid:' + rid, JSON.stringify(out), 21600);
+    return json_(out);
   } catch (err) {
     console.error(err);
-    return json_({ ok: false, error: 'Server error.' });
-  } finally {
-    lock.releaseLock();
+    return json_({ ok: false, error: err.message === 'busy' ? 'busy' : 'Server error.' });
   }
+}
+
+// Only the writing to the Sheet waits in line; saving files and sending emails happen outside it,
+// so many people can register at the same moment.
+function withLock_(fn) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) throw new Error('busy');
+  try { return fn(); } finally { lock.releaseLock(); }
 }
 
 /* ---------- registration ---------- */
 function register_(ss, d) {
   const g = d.group, tab = GROUPS[g];
   if (!tab || CODES[d.ref.split('-')[1]] !== g) return { ok: false, error: 'Invalid registration.' };
-  if (find_(ss, tab, d.ref)) return { ok: true, ref: d.ref, duplicate: true };
   const f = d.fields || {}, people = (d.people || []).slice(0, 40), pupils = (d.pupils || []).slice(0, 300), now = new Date();
-  const fileUrl = saveFile_(d.ref, d.file);
   const later = f.listLater === 'Later';
+  const fileUrl = saveFile_(d.ref, d.file);
   let row, label, mail;
 
   if (g === 'school') {
@@ -97,12 +107,16 @@ function register_(ss, d) {
     row = [d.ref, now, f.fullName, f.title, f.organisation, tel_(f.phone), f.email, f.code, f.attending, '', 'New', ''];
     mail = guestMail_(d, f);
   }
-  add_(ss, tab, row);
-
-  if (g === 'school' || g === 'organisation') {
-    addMany_(ss, 'Teachers', people.map((p, i) => [d.ref, label, p.name, tel_(p.phone), i === 0 ? 'In charge' : (g === 'school' ? 'Teacher' : 'Caregiver'), '']));
-    addPupils_(ss, d.ref, label, pupils);
-  }
+  const fresh = withLock_(() => {
+    if (find_(ss, tab, d.ref)) return false;
+    add_(ss, tab, row);
+    if (g === 'school' || g === 'organisation') {
+      addMany_(ss, 'Teachers', people.map((p, i) => [d.ref, label, p.name, tel_(p.phone), i === 0 ? 'In charge' : (g === 'school' ? 'Teacher' : 'Caregiver'), '']));
+      addPupils_(ss, d.ref, label, pupils);
+    }
+    return true;
+  });
+  if (!fresh) return { ok: true, ref: d.ref, duplicate: true };
   const state = sendMail_(ss, f.email, mail.subject, mail.html, d.ref, g);
   setCell_(ss, tab, d.ref, col_(tab, 'Confirmation email'), state);
   return { ok: true, ref: d.ref, email: state };
@@ -116,8 +130,10 @@ function payment_(ss, d) {
   const sh = ss.getSheetByName(tab), vals = sh.getRange(r, 1, 1, HEADERS[tab].length).getValues()[0];
   const email = vals[col_(tab, EMAIL_HEAD[tab]) - 1] || d.email, name = vals[col_(tab, NAME_HEAD[tab]) - 1];
   const method = d.method === 'invoice' ? 'Invoice' : 'MoMo';
-  add_(ss, 'Payments', [d.ref, new Date(), tab, name, email, tel_(d.phone), Number(d.amount) || 0, method, String(d.txn || '').slice(0, 40), method === 'Invoice' ? 'Invoice to send' : 'To check', '', '']);
-  if (col_(tab, 'Payment')) sh.getRange(r, col_(tab, 'Payment')).setValue(method === 'Invoice' ? 'Invoice requested' : 'Sent, to check');
+  withLock_(() => {
+    add_(ss, 'Payments', [d.ref, new Date(), tab, name, email, tel_(d.phone), Number(d.amount) || 0, method, String(d.txn || '').slice(0, 40), method === 'Invoice' ? 'Invoice to send' : 'To check', '', '']);
+    if (col_(tab, 'Payment')) sh.getRange(r, col_(tab, 'Payment')).setValue(method === 'Invoice' ? 'Invoice requested' : 'Sent, to check');
+  });
   const m = method === 'Invoice' ? invoiceAckMail_(d, name) : payAckMail_(d, name);
   sendMail_(ss, email, m.subject, m.html, d.ref, 'payment');
   return { ok: true, ref: d.ref };
@@ -131,10 +147,12 @@ function list_(ss, d) {
   if (!r) return { ok: false, error: 'Reference not found.' };
   const sh = ss.getSheetByName(tab), vals = sh.getRange(r, 1, 1, HEADERS[tab].length).getValues()[0];
   const pupils = (d.pupils || []).slice(0, 300), fileUrl = saveFile_(d.ref, d.file), label = vals[2];
-  addPupils_(ss, d.ref, label, pupils);
-  sh.getRange(r, col_(tab, g === 'school' ? 'Pupils on list' : 'Children on list')).setValue(pupils.length);
-  sh.getRange(r, col_(tab, g === 'school' ? 'Pupil list file' : 'Children list file')).setValue(fileUrl);
-  sh.getRange(r, col_(tab, 'List status')).setValue('Received');
+  withLock_(() => {
+    addPupils_(ss, d.ref, label, pupils);
+    sh.getRange(r, col_(tab, g === 'school' ? 'Pupils on list' : 'Children on list')).setValue(pupils.length);
+    sh.getRange(r, col_(tab, g === 'school' ? 'Pupil list file' : 'Children list file')).setValue(fileUrl);
+    sh.getRange(r, col_(tab, 'List status')).setValue('Received');
+  });
   sendMail_(ss, vals[col_(tab, EMAIL_HEAD[tab]) - 1], 'We received your list (' + d.ref + ')',
     page_('List received', 'Thank you. We saved <b>' + pupils.length + '</b> names for <b>' + esc_(label) + '</b>.', d.ref, [], '<p style="margin:16px 0 0">We will call you if anything needs fixing.</p>'), d.ref, 'list');
   return { ok: true, ref: d.ref };
@@ -281,7 +299,7 @@ function sendMail_(ss, to, subject, html, ref, kind) {
       return 'Sent';
     }
   } catch (err) { console.error(err); }
-  add_(ss, 'Emails', [new Date(), ref, to, subject, kind, 'Waiting', '', html]);
+  addLocked_(ss, 'Emails', [new Date(), ref, to, subject, kind, 'Waiting', '', html]);
   return 'Waiting';
 }
 function saveFile_(ref, file) {
@@ -301,6 +319,7 @@ function find_(ss, tab, ref) {
 function setCell_(ss, tab, ref, col, value) { const r = find_(ss, tab, ref); if (r && col) ss.getSheetByName(tab).getRange(r, col).setValue(value); }
 function tab_(ss, name) { return ss.getSheetByName(name) || ss.insertSheet(name); }
 function add_(ss, tab, row) { tab_(ss, tab).appendRow(row.map(clean_)); }
+function addLocked_(ss, tab, row) { withLock_(() => add_(ss, tab, row)); }
 function addMany_(ss, tab, rows) {
   if (!rows.length) return;
   const sh = tab_(ss, tab);

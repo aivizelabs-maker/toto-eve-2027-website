@@ -50,6 +50,10 @@ Links in the emails bring people back to the right step: `?ref=TE27-FAM-7K2P&pay
 3. Change the Status to **Confirmed**. The person gets a receipt email straight away, and their row in Families or Companies changes to "Paid".
 4. Use **Problem** if something does not match, and call them.
 
+## Capacity
+
+The Sheet holds up to 10 million cells, so 10,000 or more registrations fit easily (a school with 45 pupils uses about 700 cells). Many people can register at the same moment: only the writing to the Sheet waits in line, for about a second each, and the website retries by itself if Google is busy, without saving anything twice.
+
 ## Emails
 
 Every registration gets a confirmation email, sent from the Google account that deploys the script. A free Gmail account can email 100 people a day; Google Workspace allows 1,500. If the limit is reached, emails wait in the **Emails** tab and go out automatically, hour by hour.
@@ -78,7 +82,7 @@ Upload `index.html`, `404.html`, `robots.txt` and the `assets` folder to the web
 
 ## Partner logos
 
-Logos live in `assets/partners/` as navy PNGs with a transparent background: `migeprof.png`, `moya.png`, `mineduc.png`, `ncda.png`, `bk-arena.png`, `sinc.png`, `kigali-protocol.png`. Holy Graphics shows as text until its logo arrives.
+Logos live in `assets/partners/` as navy PNGs with a transparent background: `migeprof.png`, `moya.png`, `mineduc.png`, `ncda.png`, `bk-arena.png`, `sinc.png`, `kigali-protocol.png`.
 
 To add a partner, put its logo in that folder and copy one `<li>` in the Partners list of `index.html`. When you replace a logo file, raise the `?v=` number in its link so browsers fetch the new one.
 
