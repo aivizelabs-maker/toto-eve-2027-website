@@ -58,7 +58,7 @@ If you later change `Code.gs`, deploy again with **Deploy › Manage deployments
 2. Set *Framework Preset* to **Other**. Leave the build command empty and the output directory as the root.
 3. Press **Deploy**. Every push to `main` redeploys the site automatically.
 4. Add your domain under **Settings › Domains**. Vercel shows the exact DNS records to add at your domain registrar.
-5. Once the domain works, change the `og:image` line in `index.html` to the full address (for example `https://yourdomain/assets/share.jpg`), so WhatsApp and Facebook show the picture.
+5. The site lives at **www.cirq360.com** (the plain domain redirects there). The share picture and canonical link in `index.html` already point to it; change them if the domain changes.
 
 ### Another host instead
 
