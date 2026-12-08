@@ -498,7 +498,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
    submitUrl: Google Apps Script web app link (ends in /exec). Saves registrations to the Sheet and sends the emails.
    momo: MoMo Pay details shown on the payment step. dial uses {code} and {amount}.
    payGroups: who pays after registering. donate: Chango campaign page. templateUrl: pupil list template. */
-const CONFIG={submitUrl:"",momo:{code:"",name:"",dial:"*182*8*1*{code}#"},payGroups:["family","company"],donate:"",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
+const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx9tmUvM164G5TceKF7e44L9oSvGis6Fo81SXulfOWODwkkeBCEf3fYhaZv80tiKhsW/exec",momo:{code:"",name:"",dial:"*182*8*1*{code}#"},payGroups:["family","company"],donate:"",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>"RWF "+Math.round(n||0).toLocaleString("en-US");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
