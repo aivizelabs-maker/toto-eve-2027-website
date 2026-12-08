@@ -1,84 +1,304 @@
 /**
  * Toto Eve 2027 · registration receiver
- * Saves every registration from the website into the "Toto Eve 2027 · Registrations" Google Sheet,
- * and saves uploaded pupil lists into the Drive folder "Uploaded lists".
+ * Saves every registration from www.cirq360.com into the Google Sheet "Toto Eve 2027 · Registrations",
+ * sends each person a confirmation email, records MoMo payments, and emails a receipt
+ * when your team marks a payment "Confirmed" in the Payments tab.
  *
- * Setup (once, about 5 minutes):
- * 1. Open this script project (or paste this file into Extensions > Apps Script of the sheet).
- * 2. Optional check: choose the function "checkSetup" at the top and press Run. Allow access when Google asks.
- *    The log should show the sheet and folder names.
- * 3. Deploy > New deployment > type "Web app".
- *    Execute as: Me.  Who has access: Anyone.  Press Deploy and allow access.
- * 4. Copy the Web app URL (it ends in /exec) and paste it as submitUrl in the website (CONFIG in index.html).
- * Payments are not taken here: after registering, families, NGOs, companies and guests are sent to Sinc.
+ * Setup (once, about 5 minutes, on a computer):
+ * 1. Open the Sheet > Extensions > Apps Script. Delete what is there, paste this whole file, press Save.
+ * 2. Fill in MOMO below (merchant code and the name people see on their phone). Save.
+ * 3. At the top choose the function "setup" and press Run. Allow access when Google asks
+ *    (if it says the app is not verified: Advanced > Go to project). It prepares the tabs,
+ *    switches on the receipt emails and sends you a test email.
+ * 4. Deploy > New deployment > gear icon > Web app. Execute as: Me. Who has access: Anyone. Deploy.
+ * 5. Copy the Web app URL (ends in /exec) and send it to whoever updates the website (submitUrl in index.html).
+ * After changing this file later: Deploy > Manage deployments > Edit > Version: New version > Deploy (the link stays the same).
+ *
+ * Email limits: a free Gmail account can email 100 people a day, Google Workspace 1,500.
+ * If the limit is reached, emails wait in the "Emails" tab and go out automatically within the hour they can.
  */
-const SHEET_ID = '1vbCiL-taLA7Uf3xM-YMJ-xSP5PWlo5j0bGVR4HCtfGw';
-const FOLDER_ID = '1G9VtB08_F8evI2JQ4_ygGgpBgfg58UAm';
-const GROUPS = ['school', 'family', 'organisation', 'company', 'guest'];
 
-function doGet() {
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.' });
-}
+const SHEET_ID = '1vbCiL-taLA7Uf3xM-YMJ-xSP5PWlo5j0bGVR4HCtfGw';
+const FOLDER_ID = '1G9VtB08_F8evI2JQ4_ygGgpBgfg58UAm';            // Drive folder "Uploaded lists"
+const SITE_URL = 'https://www.cirq360.com/';
+const REPLY_TO = 'info@casmirfoundation.org';
+const PHONE = '+250 789 914 381';
+const SENDER_NAME = 'Toto Eve 2027';
+const MOMO = { code: '', name: '', dial: '*182*8*1*{code}#' };      // same values as the website
+
+const GROUPS = { school: 'Schools', family: 'Families', organisation: 'Organisations', company: 'Companies', guest: 'Guests' };
+const CODES = { SCH: 'school', FAM: 'family', ORG: 'organisation', COM: 'company', VIP: 'guest' };
+const HEADERS = {
+  Schools: ['Reference', 'Registered at', 'School', 'District', 'Sector', 'Head teacher', 'Head teacher phone', 'School email', 'Teacher in charge', 'Teacher in charge phone', 'Pupils planned', 'Pupils on list', 'Teachers', 'Bus plate', 'Driver', 'Driver phone', 'Pupil list file', 'List status', 'Confirmation email', 'Status', 'Notes'],
+  Pupils: ['Reference', 'School or organisation', 'No.', 'Name', 'Sex', 'Age', 'Class', 'Parent or guardian', 'Parent phone', 'Consent', 'Teacher in charge', 'Medical needs', 'Support needs', 'Notes'],
+  Teachers: ['Reference', 'School or organisation', 'Name', 'Phone', 'Role', 'Notes'],
+  Families: ['Reference', 'Registered at', 'Grown-up', 'Relationship', 'Phone', 'Email', 'Children', 'Names and ages', 'Family Passes', 'School Kits', 'Amount (RWF)', 'Payment', 'Confirmation email', 'Status', 'Notes'],
+  Organisations: ['Reference', 'Registered at', 'Organisation', 'Type', 'Contact', 'Phone', 'Email', 'Children planned', 'Children on list', 'Caregivers', 'Vehicle plate', 'Driver phone', 'Children list file', 'List status', 'Confirmation email', 'Status', 'Notes'],
+  Companies: ['Reference', 'Registered at', 'Company', 'Contact', 'Job title', 'Phone', 'Email', 'Families', 'School Kits', 'Amount (RWF)', 'TIN', 'Payment', 'Confirmation email', 'Status', 'Notes'],
+  Guests: ['Reference', 'Registered at', 'Name', 'Title', 'Organisation', 'Phone', 'Email', 'Invitation code', 'Attending', 'Confirmation email', 'Status', 'Notes'],
+  Payments: ['Reference', 'Received at', 'Group', 'Name', 'Email', 'Phone used', 'Amount (RWF)', 'Method', 'MoMo transaction ID', 'Status', 'Receipt sent', 'Notes'],
+  Emails: ['Queued at', 'Reference', 'To', 'Subject', 'Kind', 'Status', 'Sent at', 'Body']
+};
+const col_ = (tab, name) => HEADERS[tab].indexOf(name) + 1;
+const EMAIL_HEAD = { Schools: 'School email', Families: 'Email', Organisations: 'Email', Companies: 'Email', Guests: 'Email' };
+const NAME_HEAD = { Schools: 'Head teacher', Families: 'Grown-up', Organisations: 'Contact', Companies: 'Contact', Guests: 'Name' };
+
+/* ---------- web endpoints ---------- */
+function doGet() { return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.' }); }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents);
-    if (GROUPS.indexOf(d.group) < 0 || !/^TE27-[A-Z]{3}-[A-Z0-9]{4,6}$/.test(String(d.ref || ''))) {
-      return json_({ ok: false, error: 'Invalid registration.' });
-    }
-    const f = d.fields || {};
+    const action = d.action || 'register';
+    if (!/^TE27-(SCH|FAM|ORG|COM|VIP)-[A-Z0-9]{4,6}$/.test(String(d.ref || ''))) return json_({ ok: false, error: 'Invalid reference.' });
     const ss = SpreadsheetApp.openById(SHEET_ID);
-    const now = new Date();
-    let fileUrl = '';
-    if (d.file && d.file.data) {
-      const blob = Utilities.newBlob(Utilities.base64Decode(d.file.data), d.file.type || 'application/octet-stream', d.ref + ' · ' + clean_(d.file.name));
-      fileUrl = DriveApp.getFolderById(FOLDER_ID).createFile(blob).getUrl();
-    }
-    const people = (d.people || []).slice(0, 30);
-    const kids = (d.pupils || []).slice(0, 300);
-    const yes = v => (v ? 'Yes' : 'No');
-
-    if (d.group === 'school') {
-      add_(ss, 'Schools', [d.ref, now, f.schoolName, f.schoolType, f.district, f.sector, f.headName, tel_(f.headPhone), f.email,
-        people[0] && people[0].name, people[0] && tel_(people[0].phone), kids.length, people.length,
-        f.busPlate, f.busDriver, tel_(f.driverPhone), f.busSeats, fileUrl, yes(f.c_uniform), yes(f.c_consent), 'New', '']);
-    }
-    if (d.group === 'organisation') {
-      add_(ss, 'Organisations', [d.ref, now, f.orgName, f.orgType, f.contactName, tel_(f.phone), f.email,
-        kids.length, people.length, yes(f.c_transport) + (f.vehiclePlate ? ' · ' + f.vehiclePlate : ''), fileUrl, 'New', '']);
-    }
-    if (d.group === 'school' || d.group === 'organisation') {
-      const group = f.schoolName || f.orgName;
-      addMany_(ss, 'Pupils', kids.map((p, i) => [d.ref, group, i + 1, p.name, p.sex, p.age, p.cls, p.parent, tel_(p.phone), p.consent, p.teacher, p.medical, p.support, '']));
-      addMany_(ss, 'Teachers', people.map((t, i) => [d.ref, group, t.name, t.sex, tel_(t.phone), i === 0 ? 'In charge' : (d.group === 'school' ? 'Teacher' : 'Caregiver'), '']));
-    }
-    if (d.group === 'family') {
-      add_(ss, 'Families', [d.ref, now, f.parentName, f.relationship, tel_(f.phone), f.email, f.district,
-        people.length, people.map(c => c.name + ' (' + c.age + ')').join(', '), people.length, f.kits || 0, d.amount || 0, 'Not paid', 'New', '']);
-    }
-    if (d.group === 'company') {
-      add_(ss, 'Companies', [d.ref, now, f.company, f.contactName, f.jobTitle, tel_(f.phone), f.email, f.families, f.kits || 0, d.amount || 0, f.tin, 'New', '']);
-    }
-    if (d.group === 'guest') {
-      add_(ss, 'Guests', [d.ref, now, f.fullName, f.title, f.organisation, tel_(f.phone), f.email, f.code, f.attending, 'New', '']);
-    }
-    return json_({ ok: true, ref: d.ref });
+    if (action === 'register') return json_(register_(ss, d));
+    if (action === 'payment') return json_(payment_(ss, d));
+    if (action === 'list') return json_(list_(ss, d));
+    return json_({ ok: false, error: 'Unknown action.' });
   } catch (err) {
-    return json_({ ok: false, error: String(err) });
+    console.error(err);
+    return json_({ ok: false, error: 'Server error.' });
   } finally {
     lock.releaseLock();
   }
 }
 
-// Run once from the editor to give the script access and check it can reach the sheet and the folder.
-function checkSetup() {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
-  Logger.log('Sheet: ' + ss.getName() + ' | tabs: ' + ss.getSheets().map(s => s.getName()).join(', '));
-  Logger.log('Folder: ' + DriveApp.getFolderById(FOLDER_ID).getName());
+/* ---------- registration ---------- */
+function register_(ss, d) {
+  const g = d.group, tab = GROUPS[g];
+  if (!tab || CODES[d.ref.split('-')[1]] !== g) return { ok: false, error: 'Invalid registration.' };
+  if (find_(ss, tab, d.ref)) return { ok: true, ref: d.ref, duplicate: true };
+  const f = d.fields || {}, people = (d.people || []).slice(0, 40), pupils = (d.pupils || []).slice(0, 300), now = new Date();
+  const fileUrl = saveFile_(d.ref, d.file);
+  const later = f.listLater === 'Later';
+  let row, label, mail;
+
+  if (g === 'school') {
+    label = f.schoolName;
+    row = [d.ref, now, f.schoolName, f.district, f.sector, f.headName, tel_(f.headPhone), f.email, (people[0] || {}).name, tel_((people[0] || {}).phone),
+      Number(f.pupilsPlanned) || 0, pupils.length, people.length, f.busPlate, f.busDriver, tel_(f.driverPhone), fileUrl, later ? 'To send' : 'Received', '', 'New', ''];
+    mail = schoolMail_(d, f, people, pupils, later);
+  } else if (g === 'organisation') {
+    label = f.orgName;
+    row = [d.ref, now, f.orgName, f.orgType, f.contactName, tel_(f.phone), f.email, Number(f.children) || 0, pupils.length, people.length, f.vehiclePlate, tel_(f.driverPhone),
+      fileUrl, later ? 'To send' : 'Received', '', 'New', ''];
+    mail = orgMail_(d, f, people, pupils, later);
+  } else if (g === 'family') {
+    const kids = people.map(p => p.name + (p.age ? ' (' + p.age + ')' : '')).join(', ');
+    row = [d.ref, now, f.parentName, f.relationship, tel_(f.phone), f.email, people.length, kids, people.length, Number(f.kits) || 0, Number(d.amount) || 0, 'Not paid', '', 'New', ''];
+    mail = familyMail_(d, f, people);
+  } else if (g === 'company') {
+    row = [d.ref, now, f.company, f.contactName, f.jobTitle, tel_(f.phone), f.email, Number(f.families) || 0, Number(f.kits) || 0, Number(d.amount) || 0, f.tin, 'Not paid', '', 'New', ''];
+    mail = companyMail_(d, f);
+  } else {
+    row = [d.ref, now, f.fullName, f.title, f.organisation, tel_(f.phone), f.email, f.code, f.attending, '', 'New', ''];
+    mail = guestMail_(d, f);
+  }
+  add_(ss, tab, row);
+
+  if (g === 'school' || g === 'organisation') {
+    addMany_(ss, 'Teachers', people.map((p, i) => [d.ref, label, p.name, tel_(p.phone), i === 0 ? 'In charge' : (g === 'school' ? 'Teacher' : 'Caregiver'), '']));
+    addPupils_(ss, d.ref, label, pupils);
+  }
+  const state = sendMail_(ss, f.email, mail.subject, mail.html, d.ref, g);
+  setCell_(ss, tab, d.ref, col_(tab, 'Confirmation email'), state);
+  return { ok: true, ref: d.ref, email: state };
 }
 
+/* ---------- payment reported on the website ---------- */
+function payment_(ss, d) {
+  const tab = GROUPS[CODES[d.ref.split('-')[1]]];
+  const r = find_(ss, tab, d.ref);
+  if (!r) return { ok: false, error: 'Reference not found.' };
+  const sh = ss.getSheetByName(tab), vals = sh.getRange(r, 1, 1, HEADERS[tab].length).getValues()[0];
+  const email = vals[col_(tab, EMAIL_HEAD[tab]) - 1] || d.email, name = vals[col_(tab, NAME_HEAD[tab]) - 1];
+  const method = d.method === 'invoice' ? 'Invoice' : 'MoMo';
+  add_(ss, 'Payments', [d.ref, new Date(), tab, name, email, tel_(d.phone), Number(d.amount) || 0, method, String(d.txn || '').slice(0, 40), method === 'Invoice' ? 'Invoice to send' : 'To check', '', '']);
+  if (col_(tab, 'Payment')) sh.getRange(r, col_(tab, 'Payment')).setValue(method === 'Invoice' ? 'Invoice requested' : 'Sent, to check');
+  const m = method === 'Invoice' ? invoiceAckMail_(d, name) : payAckMail_(d, name);
+  sendMail_(ss, email, m.subject, m.html, d.ref, 'payment');
+  return { ok: true, ref: d.ref };
+}
+
+/* ---------- pupil or children list sent later ---------- */
+function list_(ss, d) {
+  const g = CODES[d.ref.split('-')[1]], tab = GROUPS[g];
+  if (g !== 'school' && g !== 'organisation') return { ok: false, error: 'Invalid reference.' };
+  const r = find_(ss, tab, d.ref);
+  if (!r) return { ok: false, error: 'Reference not found.' };
+  const sh = ss.getSheetByName(tab), vals = sh.getRange(r, 1, 1, HEADERS[tab].length).getValues()[0];
+  const pupils = (d.pupils || []).slice(0, 300), fileUrl = saveFile_(d.ref, d.file), label = vals[2];
+  addPupils_(ss, d.ref, label, pupils);
+  sh.getRange(r, col_(tab, g === 'school' ? 'Pupils on list' : 'Children on list')).setValue(pupils.length);
+  sh.getRange(r, col_(tab, g === 'school' ? 'Pupil list file' : 'Children list file')).setValue(fileUrl);
+  sh.getRange(r, col_(tab, 'List status')).setValue('Received');
+  sendMail_(ss, vals[col_(tab, EMAIL_HEAD[tab]) - 1], 'We received your list (' + d.ref + ')',
+    page_('List received', 'Thank you. We saved <b>' + pupils.length + '</b> names for <b>' + esc_(label) + '</b>.', d.ref, [], '<p style="margin:16px 0 0">We will call you if anything needs fixing.</p>'), d.ref, 'list');
+  return { ok: true, ref: d.ref };
+}
+
+/* ---------- receipts: your team picks "Confirmed" in the Payments tab ---------- */
+function onSheetEdit(e) {
+  const sh = e.range.getSheet();
+  if (sh.getName() !== 'Payments' || e.range.getRow() < 2) return;
+  if (e.range.getColumn() !== col_('Payments', 'Status') || String(e.value) !== 'Confirmed') return;
+  const row = e.range.getRow(), H = HEADERS.Payments, v = sh.getRange(row, 1, 1, H.length).getValues()[0];
+  if (v[H.indexOf('Receipt sent')]) return;
+  const ss = e.source, ref = v[0], tab = v[2];
+  const m = receiptMail_(ref, v[H.indexOf('Name')], Number(v[H.indexOf('Amount (RWF)')]), v[H.indexOf('MoMo transaction ID')]);
+  const state = sendMail_(ss, v[H.indexOf('Email')], m.subject, m.html, ref, 'receipt');
+  sh.getRange(row, col_('Payments', 'Receipt sent')).setValue(state === 'Sent' ? new Date() : state);
+  if (HEADERS[tab] && col_(tab, 'Payment')) setCell_(ss, tab, ref, col_(tab, 'Payment'), 'Paid');
+}
+
+/* ---------- one-time setup ---------- */
+function setup() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  Object.keys(HEADERS).forEach(name => {
+    const sh = tab_(ss, name), H = HEADERS[name];
+    const cur = sh.getRange(1, 1, 1, H.length).getValues()[0];
+    if (cur.join('|') !== H.join('|')) {
+      if (sh.getLastRow() > 1) console.warn('Tab "' + name + '" already has rows in the old layout. Check them.');
+      sh.getRange(1, 1, 1, H.length).setValues([H]);
+    }
+    sh.getRange(1, 1, 1, H.length).setFontWeight('bold').setBackground('#15284B').setFontColor('#FFFFFF');
+    sh.setFrozenRows(1);
+  });
+  const pay = ss.getSheetByName('Payments');
+  pay.getRange(2, col_('Payments', 'Status'), 999, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(['To check', 'Confirmed', 'Problem', 'Invoice to send', 'Invoice sent'], true).build());
+  ss.getSheetByName('Emails').hideColumns(HEADERS.Emails.length);
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('onSheetEdit').forSpreadsheet(ss).onEdit().create();
+  ScriptApp.newTrigger('sendWaitingEmails').timeBased().everyHours(1).create();
+  DriveApp.getFolderById(FOLDER_ID).getName();
+  const me = Session.getEffectiveUser().getEmail();
+  if (me) MailApp.sendEmail({ to: me, subject: 'Toto Eve 2027: registration emails are working', name: SENDER_NAME,
+    htmlBody: page_('It works', 'This is how the confirmation emails look. Emails left today: ' + MailApp.getRemainingDailyQuota() + '.', 'TE27-TEST-0000', DAY_ROWS, '') });
+  console.log('Setup done. Emails left today: ' + MailApp.getRemainingDailyQuota());
+}
+
+/* emails that waited for the daily limit */
+function sendWaitingEmails() {
+  const ss = SpreadsheetApp.openById(SHEET_ID), sh = ss.getSheetByName('Emails'), H = HEADERS.Emails;
+  if (!sh || sh.getLastRow() < 2) return;
+  sh.getRange(2, 1, sh.getLastRow() - 1, H.length).getValues().forEach((v, i) => {
+    if (v[5] !== 'Waiting' || MailApp.getRemainingDailyQuota() < 1) return;
+    MailApp.sendEmail({ to: v[2], subject: v[3], htmlBody: v[7], name: SENDER_NAME, replyTo: REPLY_TO });
+    sh.getRange(i + 2, 6, 1, 2).setValues([['Sent', new Date()]]);
+  });
+}
+
+/* ---------- email texts ---------- */
+const DAY_ROWS = [['Date', 'Monday 28 December 2026'], ['Doors open', '10:30'], ['Place', 'BK Arena, Remera, Kigali']];
+const H3 = 'font-family:Arial,sans-serif;font-size:17px;color:#15284B;margin:22px 0 8px';
+
+function schoolMail_(d, f, people, pupils, later) {
+  const rows = DAY_ROWS.concat([['School', f.schoolName], ['Pupils', pupils.length || f.pupilsPlanned], ['Teachers', people.length], ['Teacher in charge', (people[0] || {}).name || '']]);
+  let extra = '<h3 style="' + H3 + '">Please bring</h3><ul style="margin:0;padding-left:20px">' +
+    '<li>Every pupil in school uniform</li><li>The teachers you listed, who stay all day</li><li>Your school bus</li><li>This reference number</li></ul>';
+  if (later) extra += '<p style="margin:18px 0 0">We still need your pupil list, by 21 December.</p>' + btn_('Upload the pupil list', SITE_URL + '?ref=' + d.ref + '&list=1#register');
+  return { subject: 'Your school is registered for Toto Eve 2027 (' + d.ref + ')',
+    html: page_('Your school is registered', 'Hello ' + esc_(f.headName) + ', <b>' + esc_(f.schoolName) + '</b> is registered for Toto Eve 2027. We will confirm your place by phone or email.', d.ref, rows, extra) };
+}
+function orgMail_(d, f, people, pupils, later) {
+  const rows = DAY_ROWS.concat([['Organisation', f.orgName], ['Children', pupils.length || f.children], ['Caregivers', people.length]]);
+  let extra = '<p style="margin:18px 0 0">We will call you to confirm your seats and any contribution.</p>';
+  if (later) extra += '<p style="margin:12px 0 0">Please send the children list by 21 December.</p>' + btn_('Upload the children list', SITE_URL + '?ref=' + d.ref + '&list=1#register');
+  return { subject: 'You are registered for Toto Eve 2027 (' + d.ref + ')',
+    html: page_('You are registered', 'Hello ' + esc_(f.contactName) + ', <b>' + esc_(f.orgName) + '</b> is registered for Toto Eve 2027.', d.ref, rows, extra) };
+}
+function familyMail_(d, f, people) {
+  const rows = DAY_ROWS.concat([['Children', people.map(p => p.name + ' (' + p.age + ')').join(', ')], ['School Kits', Number(f.kits) || 0], ['To pay', rwf_(d.amount)]]);
+  return { subject: 'Your Toto Eve 2027 place is saved (' + d.ref + ')',
+    html: page_('Your place is saved', 'Hello ' + esc_(f.parentName) + ', thank you for registering. Your place is confirmed once we receive your payment.', d.ref, rows, payBlock_(d.ref, d.amount, f.email)) };
+}
+function companyMail_(d, f) {
+  const rows = DAY_ROWS.concat([['Company', f.company], ['Staff families', f.families], ['School Kits', Number(f.kits) || 0], ['To pay', rwf_(d.amount)]]);
+  return { subject: 'Toto Eve 2027: ' + f.company + ' is registered (' + d.ref + ')',
+    html: page_('Your company is registered', 'Hello ' + esc_(f.contactName) + ', thank you for bringing your staff families. Please send us their names by 21 December.', d.ref, rows,
+      payBlock_(d.ref, d.amount, f.email) + '<p style="margin:14px 0 0">Need an invoice instead? Reply to this email.</p>') };
+}
+function guestMail_(d, f) {
+  const yes = String(f.attending || '').indexOf('Yes') === 0;
+  return { subject: yes ? 'See you at Toto Eve 2027 (' + d.ref + ')' : 'Thank you for letting us know',
+    html: page_(yes ? 'We look forward to welcoming you' : 'Thank you for your reply', 'Dear ' + esc_(f.fullName) + ', ' + (yes ? 'your attendance is confirmed. Your seat details will follow.' : 'we are sorry you cannot join us this time.'), d.ref, yes ? DAY_ROWS : [], '') };
+}
+function payAckMail_(d, name) {
+  return { subject: 'We received your payment details (' + d.ref + ')',
+    html: page_('Payment received for checking', 'Hello ' + esc_(name) + ', we received your MoMo payment details. We check them and send your receipt, usually within one working day.', d.ref,
+      [['Amount', rwf_(d.amount)], ['MoMo transaction ID', d.txn], ['Phone used', d.phone]], '') };
+}
+function invoiceAckMail_(d, name) {
+  return { subject: 'Your invoice is on its way (' + d.ref + ')',
+    html: page_('Invoice requested', 'Hello ' + esc_(name) + ', we will email your invoice within one working day. Your seats are confirmed when payment arrives.', d.ref, [['Amount', rwf_(d.amount)]], '') };
+}
+function receiptMail_(ref, name, amount, txn) {
+  return { subject: 'Payment confirmed: see you at Toto Eve 2027 (' + ref + ')',
+    html: page_('Payment confirmed', 'Hello ' + esc_(name) + ', we received your payment. Your place at Toto Eve 2027 is confirmed.', ref,
+      [['Amount paid', rwf_(amount)], ['MoMo transaction ID', txn]].concat(DAY_ROWS), '<p style="margin:18px 0 0">Show this email or your reference number at the gate.</p>') };
+}
+function payBlock_(ref, amount, email) {
+  let h = '<h3 style="' + H3 + '">How to pay</h3>';
+  if (MOMO.code) {
+    const dial = MOMO.dial.replace('{code}', MOMO.code).replace('{amount}', amount);
+    h += '<ol style="margin:0;padding-left:20px"><li>Dial <b>' + esc_(dial) + '</b></li><li>Check that the name on your screen is <b>' + esc_(MOMO.name) + '</b></li><li>Enter <b>' + Number(amount).toLocaleString('en-US') + '</b>, then your PIN</li></ol>';
+  } else {
+    h += '<p style="margin:0">We will send you the MoMo payment details shortly.</p>';
+  }
+  return h + btn_('I have paid: confirm my payment', SITE_URL + '?ref=' + ref + '&pay=' + amount + '&e=' + encodeURIComponent(email || '') + '#register');
+}
+
+/* ---------- email layout ---------- */
+function page_(title, intro, ref, rows, extra) {
+  const table = rows.length ? '<table role="presentation" width="100%" style="border-collapse:collapse;margin-top:18px;font-size:15px">' +
+    rows.map(r => '<tr><td style="padding:9px 0;border-bottom:1px solid #E3E8F2;color:#64708A">' + esc_(r[0]) + '</td><td style="padding:9px 0;border-bottom:1px solid #E3E8F2;color:#15284B;font-weight:bold;text-align:right">' + esc_(r[1]) + '</td></tr>').join('') + '</table>' : '';
+  return '<div style="background:#EEF3FB;padding:24px 12px;font-family:Arial,sans-serif;color:#3B4762;line-height:1.55">' +
+    '<table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border-collapse:collapse">' +
+    '<tr><td style="background:#0B1530;padding:22px 26px"><img src="' + SITE_URL + 'assets/toto-white.png" alt="Toto" height="40" style="display:block;height:40px;width:auto"></td></tr>' +
+    '<tr><td style="padding:26px">' +
+    '<h1 style="font-family:Arial,sans-serif;font-size:24px;color:#15284B;margin:0 0 10px">' + esc_(title) + '</h1>' +
+    '<p style="margin:0">' + intro + '</p>' +
+    '<p style="margin:18px 0 4px;color:#64708A;font-size:14px">Your reference</p>' +
+    '<p style="margin:0;font-size:26px;font-weight:bold;color:#C81E6A;letter-spacing:1px">' + esc_(ref) + '</p>' +
+    table + (extra || '') +
+    '</td></tr><tr><td style="background:#F4B12A;padding:16px 26px;color:#15284B;font-size:14px">Questions? Call or WhatsApp <b>' + PHONE + '</b>, or reply to this email.<br>Toto Eve 2027 is organised by Casmir Foundation.</td></tr></table></div>';
+}
+function btn_(label, url) {
+  return '<p style="margin:18px 0 0"><a href="' + url + '" style="display:inline-block;background:#C81E6A;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px">' + esc_(label) + '</a></p>';
+}
+
+/* ---------- helpers ---------- */
+function sendMail_(ss, to, subject, html, ref, kind) {
+  to = String(to || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) return 'No email';
+  try {
+    if (MailApp.getRemainingDailyQuota() > 0) {
+      MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: SENDER_NAME, replyTo: REPLY_TO });
+      return 'Sent';
+    }
+  } catch (err) { console.error(err); }
+  add_(ss, 'Emails', [new Date(), ref, to, subject, kind, 'Waiting', '', html]);
+  return 'Waiting';
+}
+function saveFile_(ref, file) {
+  if (!file || !file.data) return '';
+  const blob = Utilities.newBlob(Utilities.base64Decode(file.data), file.type || 'application/octet-stream', ref + ' · ' + String(file.name || 'list').slice(0, 80));
+  return DriveApp.getFolderById(FOLDER_ID).createFile(blob).getUrl();
+}
+function addPupils_(ss, ref, label, pupils) {
+  addMany_(ss, 'Pupils', pupils.map((p, i) => [ref, label, i + 1, p.name, p.sex, p.age, p.cls, p.parent, tel_(p.phone), p.consent, p.teacher, p.medical, p.support, '']));
+}
+function find_(ss, tab, ref) {
+  const sh = ss.getSheetByName(tab);
+  if (!sh || sh.getLastRow() < 2) return 0;
+  const hit = sh.getRange(2, 1, sh.getLastRow() - 1, 1).createTextFinder(ref).matchEntireCell(true).findNext();
+  return hit ? hit.getRow() : 0;
+}
+function setCell_(ss, tab, ref, col, value) { const r = find_(ss, tab, ref); if (r && col) ss.getSheetByName(tab).getRange(r, col).setValue(value); }
 function tab_(ss, name) { return ss.getSheetByName(name) || ss.insertSheet(name); }
 function add_(ss, tab, row) { tab_(ss, tab).appendRow(row.map(clean_)); }
 function addMany_(ss, tab, rows) {
@@ -87,11 +307,15 @@ function addMany_(ss, tab, rows) {
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows.map(r => r.map(clean_)));
 }
 // Keeps phone numbers as text, and stops anything typed from running as a formula.
-function tel_(v) { return v ? "'" + String(v) : ''; }
+function tel_(v) { v = String(v || '').trim(); return v ? "'" + v : ''; }
 function clean_(v) {
-  if (v === undefined || v === null) return '';
   if (v instanceof Date || typeof v === 'number') return v;
-  const s = String(v).slice(0, 500);
-  return /^[=+\-@]/.test(s) && s.charAt(0) !== "'" ? "'" + s : s;
+  v = String(v == null ? '' : v);
+  if (v.charAt(0) === "'") return v.slice(0, 500);
+  if (v.charAt(0) === '<') return v;                       // email bodies in the Emails tab
+  v = v.slice(0, 500);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
 }
+function rwf_(n) { return 'RWF ' + Number(n || 0).toLocaleString('en-US'); }
+function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
