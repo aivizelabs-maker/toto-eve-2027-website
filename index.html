@@ -199,11 +199,13 @@ p{margin:0}img{max-width:100%;height:auto;display:block}a{color:var(--magt)}
 .gnav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}.gnav p{font-size:14.5px;color:var(--muted)}.gnav div{display:flex;gap:8px}
 .gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
 .parts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}.parts>b{font-weight:700;color:#fff;margin-right:6px}
-.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.logos li{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;padding:8px 16px;font-weight:600;color:#fff;font-size:15px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-.logos img{display:none;height:46px;width:auto;max-width:150px;object-fit:contain}
-.logos li.has{background:#fff;border-color:#fff;border-radius:16px;padding:8px 14px;min-height:62px}.logos li.has img{display:block}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.logos li{display:flex;align-items:center;color:#fff;font:600 21px/1.1 var(--fd)}
+.logos img{display:none;width:var(--w);height:auto;max-width:none;opacity:.94}
+.logos li.has img{display:block}
 .logos li.has span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.parts{gap:18px 28px}.parts>b{font-weight:500;color:var(--muted);margin:0}
+@media (max-width:600px){.logos{gap:18px 26px}.logos img{width:calc(var(--w)*.74)}.logos li{font-size:18px}}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}dialog.lb::backdrop{background:rgba(5,10,25,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 dialog.lb img{max-height:76vh;width:auto;border-radius:16px}dialog.lb p{color:#fff;margin-top:10px;font-size:16px}
 .lbbar{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.lbbar button{min-height:44px;padding:0 18px;border-radius:999px;border:0;font:700 15px var(--ft);cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
@@ -344,7 +346,7 @@ footer{background:var(--deep);color:#A9B6D0;padding:34px 0;font-size:15px}footer
       <img class="photo" src="assets/founder.jpg" alt="Casmir Foundation celebrating with children at a community event" loading="lazy">
     </div>
     <div class="gal"><div class="track" id="track"></div><div class="gnav"><p>Past Toto Eve days</p><div><button id="gPrev" aria-label="Previous photos"><svg class="i"><use href="#i-left"/></svg></button><button id="gNext" aria-label="Next photos"><svg class="i"><use href="#i-right"/></svg></button></div></div></div>
-    <div class="parts"><b>With</b><ul class="logos" aria-label="Partners"><li title="Ministry of Gender and Family Promotion"><img src="assets/partners/migeprof.png" alt="MIGEPROF"><span>MIGEPROF</span></li><li title="Ministry of Education"><img src="assets/partners/mineduc.png" alt="MINEDUC"><span>MINEDUC</span></li><li><img src="assets/partners/bk-arena.png" alt="BK Arena"><span>BK Arena</span></li><li><img src="assets/partners/chango.png" alt="Chango"><span>Chango</span></li><li><img src="assets/partners/sinc.png" alt="Sinc"><span>Sinc</span></li><li><img src="assets/partners/holy-graphics.png" alt="Holy Graphics"><span>Holy Graphics</span></li><li><img src="assets/partners/kigali-protocol.png" alt="Kigali Protocol"><span>Kigali Protocol</span></li></ul></div>
+    <div class="parts"><b>With</b><ul class="logos" aria-label="Partners"><li title="Ministry of Gender and Family Promotion"><img src="assets/partners/migeprof.png" alt="MIGEPROF" width="87" height="96" style="--w:87px"><span>MIGEPROF</span></li><li title="Ministry of Youth and Arts"><img src="assets/partners/moya.png" alt="MoYA" width="100" height="86" style="--w:100px"><span>MoYA</span></li><li title="Ministry of Education"><img src="assets/partners/mineduc.png" alt="MINEDUC" width="93" height="92" style="--w:93px"><span>MINEDUC</span></li><li><img src="assets/partners/bk-arena.png" alt="BK Arena" width="156" height="55" style="--w:156px"><span>BK Arena</span></li><li title="Rwanda Broadcasting Agency"><img src="assets/partners/rba.png" alt="RBA" width="220" height="39" style="--w:220px"><span>RBA</span></li><li><img src="assets/partners/chango.png" alt="Chango" width="186" height="46" style="--w:186px"><span>Chango</span></li><li><img src="assets/partners/sinc.png" alt="Sinc" width="144" height="60" style="--w:144px"><span>Sinc</span></li><li><img src="assets/partners/kigali-protocol.png" alt="Kigali Protocol" width="91" height="94" style="--w:91px"><span>Kigali Protocol</span></li><li><span>Holy Graphics</span></li></ul></div>
   </div>
 </section>
 <dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><div class="lbbar"><button id="lbPrev">Previous</button><button id="lbNext">Next</button><button id="lbClose" style="background:var(--gold);color:#15284B">Close</button></div></dialog>
@@ -463,7 +465,6 @@ function startForm(){
  if(cur==="family"){FS.people=Array.from({length:s.n},()=>({}));FS.f.kits=String(s.k||"")}
  if(cur==="company"){FS.f.families=String(s.n);FS.f.kits=s.k?String(s.n):""}
  step=3;render();
-document.querySelectorAll(".logos img").forEach(img=>{const ok=()=>img.parentNode.classList.add("has"),bad=()=>img.remove();if(img.complete)(img.naturalWidth?ok():bad());else{img.addEventListener("load",ok);img.addEventListener("error",bad)}});$("#register").scrollIntoView({behavior:"smooth"});
 }
 function field(x){
  const v=FS.f[x.id]??"",e=FS.err[x.id],id="f_"+x.id,rq=x.req?'<span class="rq">Required</span>':"";
@@ -619,6 +620,7 @@ $("#panel").addEventListener("click",e=>{
  if(t.closest("[data-again]")){step=2;FS=null;render();$("#register").scrollIntoView({behavior:"smooth"})}
 });
 render();
+document.querySelectorAll(".logos img").forEach(img=>{const ok=()=>img.parentNode.classList.add("has"),bad=()=>img.remove();if(img.complete)(img.naturalWidth?ok():bad());else{img.addEventListener("load",ok);img.addEventListener("error",bad)}});$("#register").scrollIntoView({behavior:"smooth"});
 
 /* donate */
 const A=[5000,10000,30000,50000,100000,"Other"];let amt=50000;
