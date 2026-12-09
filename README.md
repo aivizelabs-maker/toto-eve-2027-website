@@ -56,7 +56,9 @@ The amount, the number of children and the badge are always worked out by `Code.
 
 The Fill the Arena section shows a seat map, seven unlocks on the way to a full arena (no money figures), the newest badges, this week's momentum and the Wall of Badges. Every minute the page asks `Code.gs` for the totals (`?action=stats`): children and badges from every **Confirmed** gift, plus the **Board** tab. Individuals show as first name and initial ("Aline U."); Champions and up show their Sponsors' Wall name. Type a name in **In honour of** on a Sponsors row to show "in honour of …".
 
-The **Board** tab has four settings: **Extra children** and **Extra badges** (gifts received another way), **Encore open** (TRUE shows the second goal, Toto School) and **Encore progress** (0 to 1). Changes show on the site within a minute.
+The board also shows **Schools on board** (rows in the Schools tab) and **Cheers sent** (each tap on the Cheer button, counted by `Code.gs` with `?action=cheer`).
+
+The **Board** tab has five settings: **Extra children**, **Extra badges** and **Extra schools** (confirmed another way), **Encore open** (TRUE shows the second goal, Toto School) and **Encore progress** (0 to 1). Changes show on the site within a minute. Running **setup** again adds any new setting and keeps your values.
 
 ## Confirm gifts and send thank-you posters
 
@@ -113,7 +115,7 @@ Upload `index.html`, `404.html`, `robots.txt` and the `assets` folder to the web
 
 ## Partner logos
 
-Logos live in `assets/partners/` as navy PNGs with a transparent background: `migeprof.png`, `moya.png`, `mineduc.png`, `ncda.png`, `bk-arena.png`, `sinc.png`, `kigali-protocol.png`.
+Logos live in `assets/partners/` as navy PNGs with a transparent background: `migeprof.png`, `moya.png`, `ncda.png`, `bk-arena.png`, `sinc.png`, `kigali-protocol.png`.
 
 To add a partner, put its logo in that folder and copy one `<li>` in the Partners list of `index.html`. When you replace a logo file, raise the `?v=` number in its link so browsers fetch the new one.
 

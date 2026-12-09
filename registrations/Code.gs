@@ -6,7 +6,8 @@
  * When a sponsor's gift arrives, pick "Confirmed" in the Gift status column of the Sponsors tab:
  * the sponsor gets a thank-you email with their badge poster and the challenge caption, and their
  * name joins the Wall of Badges and the live board on the website (within a minute).
- * The Board tab adds gifts received another way and switches on the second goal.
+ * The Board tab adds gifts and schools confirmed another way and switches on the second goal.
+ * The live board also counts registered schools and the cheers people send with its Cheer button.
  * Online giving with Chango plugs in below (see "Chango") once their API details arrive.
  *
  * Setup (once, about 5 minutes, on a computer):
@@ -86,6 +87,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
+  if (p.action === 'cheer') return json_(cheer_());
   return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.' });
 }
 
@@ -312,16 +314,37 @@ function stats_() {
     wall.push({ name: shown, tier: p.tier, at: at.toISOString(), honour: String(o['In honour of'] || ''), co: !!(o["Sponsors' Wall"] || o['Company']) });
   });
   wall.sort((x, y) => y.at < x.at ? -1 : 1);
-  const b = board_();
-  const out = { ok: true, children: children + b.extraChildren, badges: badges + b.extraBadges, wall: wall.slice(0, 300),
+  const b = board_(), sc = ss.getSheetByName('Schools');
+  const schools = (sc ? Math.max(0, sc.getLastRow() - 1) : 0) + b.extraSchools;
+  const cheers = Number(PropertiesService.getScriptProperties().getProperty('CHEERS') || 0) + Number(cache.get('cheers_pending') || 0);
+  const out = { ok: true, children: children + b.extraChildren, badges: badges + b.extraBadges, schools: schools, cheers: cheers, wall: wall.slice(0, 300),
     encore: { open: b.encoreOpen, progress: b.encoreProgress } };
   cache.put('stats', JSON.stringify(out), 60);
   return out;
+}
+// The Cheer button on the live board. Cheers are counted in memory and saved at most every 30 seconds,
+// with their own lock, so a crowd cheering never slows down registrations.
+function cheer_() {
+  const cache = CacheService.getScriptCache(), lock = LockService.getUserLock();
+  const minute = 'cheers_' + Math.floor(Date.now() / 60000), inMin = Number(cache.get(minute) || 0);
+  if (inMin > 3000) return { ok: true };   // ignore floods
+  if (!lock.tryLock(1500)) return { ok: true };
+  try {
+    cache.put(minute, String(inMin + 1), 120);
+    const pending = Number(cache.get('cheers_pending') || 0) + 1, last = Number(cache.get('cheers_saved') || 0);
+    if (Date.now() - last > 30000) {
+      const props = PropertiesService.getScriptProperties();
+      props.setProperty('CHEERS', String(Number(props.getProperty('CHEERS') || 0) + pending));
+      cache.put('cheers_pending', '0', 21600); cache.put('cheers_saved', String(Date.now()), 21600);
+    } else cache.put('cheers_pending', String(pending), 21600);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
 }
 function short_(n) { const p = String(n || '').trim().split(/\s+/); return p[0] + (p[1] ? ' ' + p[1][0] + '.' : ''); }
 const BOARD_DEFAULTS = [
   ['Extra children', 0, 'Children sponsored outside the website (cash, bank, partners). Added to the live board.'],
   ['Extra badges', 0, 'Badges earned outside the website. Added to the badge count.'],
+  ['Extra schools', 0, 'Schools confirmed outside the website. Added to "Schools on board".'],
   ['Encore open', false, 'TRUE shows the second goal (Toto School) on the board, even before the arena is full.'],
   ['Encore progress', 0, 'Progress of the second goal, from 0 to 1 (0.5 = halfway).']
 ];
@@ -329,7 +352,7 @@ function board_() {
   const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Board'), m = {};
   if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(r => { m[String(r[0]).trim()] = r[1]; });
   const num = k => Math.max(0, Number(m[k]) || 0);
-  return { extraChildren: Math.round(num('Extra children')), extraBadges: Math.round(num('Extra badges')),
+  return { extraChildren: Math.round(num('Extra children')), extraBadges: Math.round(num('Extra badges')), extraSchools: Math.round(num('Extra schools')),
     encoreOpen: m['Encore open'] === true || /^(true|yes|1)$/i.test(String(m['Encore open'] || '')), encoreProgress: Math.min(1, num('Encore progress')) };
 }
 
@@ -428,7 +451,9 @@ function setup() {
   spn.getRange(2, col_('Sponsors', 'Gift (RWF)'), 4999, 1).setNumberFormat('#,##0');
   posterKey_('TE27-SPN-TEST');   // creates the private key that protects poster links
   const bd = ss.getSheetByName('Board');
-  if (bd.getLastRow() < 2) bd.getRange(2, 1, BOARD_DEFAULTS.length, 3).setValues(BOARD_DEFAULTS);
+  const have = bd.getLastRow() > 1 ? bd.getRange(2, 1, bd.getLastRow() - 1, 1).getValues().map(r => String(r[0]).trim()) : [];
+  const missing = BOARD_DEFAULTS.filter(r => have.indexOf(r[0]) < 0);   // adds new settings, keeps your values
+  if (missing.length) bd.getRange(bd.getLastRow() + 1, 1, missing.length, 3).setValues(missing);
   ss.getSheetByName('Emails').hideColumns(HEADERS.Emails.length);
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('onSheetEdit').forSpreadsheet(ss).onEdit().create();
