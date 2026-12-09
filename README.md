@@ -1,6 +1,6 @@
 # Toto Eve 2027 website
 
-Registration, payment, confirmation emails and donations for **Toto Eve 2027**: a day just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026. Organised by Casmir Foundation.
+Registration, sponsorship, confirmation emails and thank-you posters for **Toto Eve 2027**: a day just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026. Organised by Casmir Foundation.
 
 It is a plain static site: one `index.html` and an `assets` folder. There is nothing to install and no build step.
 
@@ -8,7 +8,7 @@ It is a plain static site: one `index.html` and an `assets` folder. There is not
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole website: registration, payment step, donations, story, questions, help |
+| `index.html` | The whole website: sponsorship levels, registration, the gift step, thank-you posters, story, questions, help |
 | `assets/` | Photos, the arena picture, the children cut-out, logos, the share picture and the icon |
 | `assets/partners/` | Partner logos (see below). A partner without a file shows its name instead |
 | `registrations/Code.gs` | The Google Apps Script that saves registrations into the Google Sheet |
@@ -25,30 +25,52 @@ All settings are at the top of the script in `index.html`. Search for `const CON
 | Setting | What to put there |
 |---|---|
 | `submitUrl` | The Apps Script web app link (ends in `/exec`). Without it, nothing is saved and the form asks people to call |
-| `momo.code` | Your MoMo Pay merchant code |
-| `momo.name` | The exact name people see on their phone when they pay, for example `Cirq 360 Ltd` |
-| `momo.dial` | The code people dial. `{code}` and `{amount}` are filled in for them |
-| `payGroups` | Who pays after registering: `family` and `company`. Schools, organisations and guests do not |
-| `donate` | The Chango campaign page |
-
-Put the same `MOMO` values at the top of `registrations/Code.gs`, so the emails show the same payment steps.
+| `chango.live` | `false` until Chango's payment API is connected in `Code.gs`. Then `true` (and `CHANGO.live = true` in `Code.gs`) |
+| `phone` | The help number shown on the giving step and in messages: +250 789 870 584 |
 
 ## How registration works
 
-1. The visitor taps who they are: a school, a family, a company, an organisation, or "I have an invitation".
-2. They answer one short question per screen. A school can upload its pupil list now or later.
-3. Their answers go into the Google Sheet **Toto Eve 2027 · Registrations**, and they get a confirmation email with their reference number, such as `TE27-FAM-7K2P`.
-4. Families and companies then see the payment step: the amount, the name that will appear on MoMo, and a **Pay with MoMo** button. They type the MoMo transaction ID and press **I have paid**. Companies can ask for an invoice instead.
-5. Their payment appears in the **Payments** tab as "To check".
+Toto Eve is free for schools. Everyone else joins by **sponsoring children from public schools**. RWF 30,000 brings one child for the whole day, and each level comes with seats as a thank-you:
 
-Links in the emails bring people back to the right step: `?ref=TE27-FAM-7K2P&pay=130000` opens the payment step, and `?ref=TE27-SCH-7K2P&list=1` opens the list upload.
+| Level | Gift | Children sponsored | Thank-you |
+|---|---|---|---|
+| Toto Friend | RWF 30,000 | 1 | Seats for 1 adult + 1 child |
+| Toto Family | RWF 60,000 | 2 | Seats for 1 adult + 2 children |
+| Toto Champion | RWF 150,000 | 5 | Seats for 2 adults + up to 3 children, name on the Sponsors' Wall |
+| Company Sponsorship | RWF 300,000 per 10 children | 10, 20, 30… | Seats for 10 staff families per pack, company name on the Sponsors' Wall |
 
-## Every day: confirm payments
+All levels also get the Passport to 2050, a certificate and photos from the day, and a thank-you poster.
 
-1. Open the **Payments** tab.
-2. For each "To check" row, find the MoMo transaction ID in your MoMo statement and check the amount.
-3. Change the Status to **Confirmed**. The person gets a receipt email straight away, and their row in Families or Companies changes to "Paid".
-4. Use **Problem** if something does not match, and call them.
+1. The visitor taps **Register your school** (free), one of the four levels, or "I have an invitation".
+2. They answer one short screen at a time: their details, who is coming on the day (or "I'm only sponsoring"), then a last check.
+3. Their answers go into the Google Sheet **Toto Eve 2027 · Registrations** (the **Sponsors** tab for sponsors), and they get a confirmation email with their reference number, such as `TE27-SPN-7K2P`.
+4. The last screen is the gift. Until Chango is connected, it says online giving opens very soon and offers Call and WhatsApp buttons (the WhatsApp message already includes their level, amount and reference).
+5. A blurred preview of their thank-you poster shows what they get once the gift is in.
+
+The amount saved is always worked out by `Code.gs` from the level, never taken from the browser.
+
+## Confirm gifts and send thank-you posters
+
+1. Open the **Sponsors** tab.
+2. When a sponsor's money arrives (MoMo, bank or Chango), change **Gift status** to **Confirmed**. You can type the transaction ID in its column first.
+3. The sponsor gets a thank-you email straight away, with a **Get your thank-you poster** button.
+4. The poster opens on the website with their name, their level's colour and the number of children they sponsor. They can share it straight to WhatsApp or Instagram, or save it. Each poster link carries a private key, so only that sponsor's link opens their poster, and only after the gift is confirmed.
+
+Confirming the same row twice never sends a second email.
+
+## When Chango is ready
+
+`Code.gs` has a **Chango** section with the steps. In short:
+
+1. Add Chango's API key in Apps Script under **Project Settings › Script Properties** as `CHANGO_KEY`.
+2. Fill in `changoStart_` and `changoCheck_` with Chango's real addresses and fields.
+3. Give Chango the notification address: the web app link followed by `?chango=1`.
+4. Set `CHANGO.live = true` in `Code.gs` and `chango:{live:true}` in `index.html`. Deploy a new version and push.
+5. Run `sendGivingLinks` once: every sponsor still waiting gets an email with a link to give online.
+
+From then on, the gift step asks for mobile money or card, sends them to Chango, and when Chango confirms, the thank-you email and poster go out automatically.
+
+Links in the emails bring people back to the right place: `?ref=TE27-SCH-7K2P&list=1` opens the school's list upload, `?ref=TE27-SPN-7K2P&give=60000&t=family&n=2` opens the gift step, and `?thanks=TE27-SPN-7K2P&k=…` opens the poster.
 
 ## Capacity
 
@@ -61,8 +83,8 @@ Every registration gets a confirmation email, sent from the Google account that 
 ## Connect the Google Sheet (once, about 5 minutes)
 
 1. Open the [Registrations Sheet](https://docs.google.com/spreadsheets/d/1vbCiL-taLA7Uf3xM-YMJ-xSP5PWlo5j0bGVR4HCtfGw/edit) with an account that can edit it.
-2. Go to **Extensions › Apps Script**. Delete what is there, paste `registrations/Code.gs`, fill in `MOMO` and save.
-3. At the top, pick **setup** and press **Run**. Allow access. If Google says the app is not verified, choose **Advanced › Go to project**. It prepares the tabs, switches on receipts and sends you a test email.
+2. Go to **Extensions › Apps Script**. Delete what is there, paste `registrations/Code.gs` and save.
+3. At the top, pick **setup** and press **Run**. Allow access. If Google says the app is not verified, choose **Advanced › Go to project**. It prepares the tabs (including **Sponsors**), switches on the thank-you emails and sends you a test email.
 4. Go to **Deploy › New deployment**, click the gear icon and choose **Web app**. Set *Execute as* to **Me** and *Who has access* to **Anyone**, then **Deploy**.
 5. Copy the web app URL (it ends in `/exec`) into `submitUrl` and push.
 
@@ -88,12 +110,11 @@ To add a partner, put its logo in that folder and copy one `<li>` in the Partner
 
 ## Check before going live
 
-- [ ] `submitUrl` is set. A test family registration appears in the Families tab, and the confirmation email arrives. Delete the test rows afterwards.
+- [ ] `submitUrl` is set. A test Toto Friend registration appears in the Sponsors tab, and the confirmation email arrives. Delete the test rows afterwards.
+- [ ] Marking that test row **Confirmed** sends the thank-you email, and its poster button opens the poster.
 - [ ] A test school registration with the sample pupil list fills the Schools, Pupils and Teachers tabs, and the list appears in **Uploaded lists**.
-- [ ] `momo.code` and `momo.name` are set, on the website and in `Code.gs`. A small real payment shows up in the Payments tab, and marking it **Confirmed** sends the receipt.
-- [ ] `donate` is set, and "Donate on Chango" opens the campaign.
-- [ ] The page works on a phone: register, pay, donate and WhatsApp.
+- [ ] The page works on a phone: register a school, sponsor, the Call and WhatsApp buttons, and the poster.
 
 ## Help
 
-Casmir Foundation · +250 789 914 381 · info@casmirfoundation.org
+Casmir Foundation · +250 789 870 584 · info@casmirfoundation.org

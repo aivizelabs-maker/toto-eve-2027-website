@@ -180,13 +180,53 @@ p{margin:0}img{max-width:100%;height:auto;display:block}a{color:var(--mag)}
 @media (max-width:460px){.book{aspect-ratio:auto;grid-template-columns:minmax(0,1fr)}.p1{display:none}.p2{aspect-ratio:1.5;border-radius:20px}}
 
 /* register */
-.reg{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:48px;align-items:start}
-.regintro{position:sticky;top:100px}
-.easy{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
-.easy li{display:flex;gap:14px;align-items:center;font-weight:700;color:var(--ink)}
-.easy b{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--mag);font:700 18px var(--fd);box-shadow:0 6px 14px -8px rgba(11,21,48,.35)}
-.callus{margin-top:26px;font-size:16px}.callus a{font-weight:800;color:var(--ink)}
-.wiz{background:#fff;border-radius:32px;box-shadow:0 30px 60px -34px rgba(11,21,48,.45);overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.rhead .lede{max-width:62ch}
+.oneday{background:var(--gold);color:var(--navy);border-radius:28px;padding:22px 26px;width:270px}
+.oneday small{display:block;font-weight:800;font-size:14.5px}
+.oneday b{display:block;font:700 46px/1 var(--fd);margin-top:8px;white-space:nowrap}
+.oneday span{display:block;font-size:15px;margin-top:10px;line-height:1.35}
+.callus{margin-top:26px;font-size:16px;text-align:center}.callus a{font-weight:800;color:var(--ink)}
+.wiz{background:#fff;border-radius:32px;box-shadow:0 30px 60px -34px rgba(11,21,48,.45);overflow:hidden;min-height:560px;display:flex;flex-direction:column;max-width:720px;margin:40px auto 0}
+.wiz.open{background:none;box-shadow:none;border-radius:0;overflow:visible;min-height:0;max-width:none}
+.wiz.open .wtop{display:none}.wiz.open .wbody{padding:0}
+.door{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #CFE0F7;border-radius:26px;padding:16px 18px}
+.door .ic{width:54px;height:54px;border-radius:17px;background:#2F7FE0;color:#fff;display:grid;place-items:center;flex:none}.door .ic .i{width:28px;height:28px}
+.door b{display:block;font:600 22px/1.15 var(--fd);color:var(--ink)}.door small{display:block;color:var(--muted);font-size:15.5px;margin-top:3px}
+.door .btn{margin-left:auto;flex:none;background:#2F7FE0;color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.tier{--cl:#FFE6F0;--cd:#A3124F;background:#fff;border:2px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
+.tier:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(11,21,48,.55)}
+.tier .chip{align-self:flex-start;font:800 13.5px/1 var(--ft);padding:7px 12px;border-radius:999px;background:var(--cl);color:var(--cd)}
+.wbody .tier h3{font-size:clamp(24px,2.1vw,28px);margin-top:14px}
+.tier .price{font:700 clamp(28px,2.4vw,32px)/1 var(--fd);color:var(--ink);margin-top:10px;white-space:nowrap}
+.tier .what{color:var(--muted);font-size:15.5px;margin-top:10px;line-height:1.4;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tier .ty{font-weight:800;color:var(--muted);font-size:14px;margin-top:14px}
+.tier ul{margin:8px 0 22px;padding-left:18px;display:grid;gap:6px;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.tier li:first-child{font-weight:800}
+.tier .btn{margin-top:auto;width:100%;background:var(--c);color:var(--ci,#fff);min-height:52px;padding:10px 16px}
+.tier.feat{border-color:#127A74;box-shadow:0 0 0 1px #127A74}
+.tier.dark{background:var(--navy);border-color:var(--navy);color:#C9D3E8}
+.tier.dark h3,.tier.dark .price,.tier.dark ul{color:#fff}.tier.dark .what,.tier.dark .ty{color:#C9D3E8;border-color:rgba(255,255,255,.16)}
+.guest{display:block;margin:18px auto 0}
+.seatbox{margin-top:18px;border:2px solid var(--line);border-radius:22px;padding:4px 16px 16px}
+.seatbox h4{font:600 19px var(--fd);color:var(--ink);margin-top:14px}
+.arow{margin-top:10px}
+.tsum{display:flex;gap:14px;align-items:center;margin-top:18px;border-radius:22px;padding:16px 18px;background:var(--c);color:var(--ci,#fff)}
+.tsum b{font:700 24px/1.1 var(--fd);display:block}.tsum small{display:block;font-size:15px;opacity:.9;margin-top:2px}
+.tsum .amt{margin-left:auto;font:700 28px/1 var(--fd);white-space:nowrap}
+.gv{margin-top:18px;border-radius:24px;background:var(--c);color:var(--ci,#fff);padding:22px}
+.gv small{font-weight:800;font-size:15px;opacity:.9}.gv .amt{font:700 clamp(36px,9vw,50px)/1 var(--fd);margin-top:6px;white-space:nowrap}.gv p{margin-top:8px;font-size:16.5px;color:inherit}
+.soon{margin-top:16px;border-radius:22px;background:#FFF8E6;padding:18px 20px;color:#5A4300}
+.soon>b{display:block;font:600 21px/1.2 var(--fd);color:var(--navy)}.soon p{margin-top:8px;font-size:16px}
+.soon .ways2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.soon .btn{min-height:52px;padding:10px 14px;font-size:16px}
+.spin{width:64px;height:64px;margin:26px auto 0;border-radius:50%;border:6px solid var(--ice);border-top-color:var(--mag);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.teaser{position:relative;width:170px;margin:22px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 18px 36px -22px rgba(11,21,48,.6);cursor:pointer;border:0;padding:0;background:var(--navy);display:block}
+.teaser img{display:block;width:100%;height:auto}
+.teaser.lock img{filter:blur(7px) saturate(1.1);transform:scale(1.08)}
+.teaser span{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(11,21,48,.86);color:#fff;border-radius:12px;padding:8px;font:700 13.5px/1.25 var(--ft);display:flex;gap:6px;align-items:center;justify-content:center}
+.teaser span .i{width:16px;height:16px;flex:none}
 .wtop{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
 .wtop .back{width:44px;height:44px;border-radius:50%;border:0;background:var(--ice);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
 .wtop .back[hidden]{display:none}
@@ -210,7 +250,7 @@ p{margin:0}img{max-width:100%;height:auto;display:block}a{color:var(--mag)}
 .in{width:100%;height:58px;border:2px solid var(--line);border-radius:16px;padding:0 16px;font:500 18px var(--ft);color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
 .in:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 4px rgba(79,163,255,.18)}
 select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2315284B' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:46px}
-.bad .in,.in.bad{border-color:#D93A3A;background:#FFF6F6}
+.bad .in,.in.bad{border-color:#D93A3A;background-color:#FFF6F6}
 .err{color:#C0262D;font-weight:700;font-size:15px;margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -225,6 +265,8 @@ select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 .row{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:end;margin-top:12px}
 .row.t{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 48px}
 .row .x{width:48px;height:58px;border-radius:16px;border:0;background:var(--ice);color:var(--ink);font-size:22px;cursor:pointer}
+.row:has(>.x[hidden]){grid-template-columns:minmax(0,1fr) 130px}
+select.in[data-k=age]{padding-left:14px;padding-right:36px;background-position:right 10px center}
 .row small{display:block;font-weight:800;color:var(--ink);font-size:14px;margin-bottom:6px}
 .add{margin-top:14px;background:none;border:2px dashed var(--line);border-radius:16px;width:100%;min-height:54px;font:700 16px var(--ft);color:var(--mag);cursor:pointer}
 .ticks{display:grid;gap:10px;margin-top:20px}
@@ -263,21 +305,20 @@ select.in{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 .done li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--ink)}.done li .i{color:var(--green);margin-top:2px}
 .note{margin-top:16px;background:#FFF8E6;color:#6A4D00;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
-@media (max-width:980px){.reg{grid-template-columns:minmax(0,1fr);gap:28px}.regintro{position:static}.easy{display:none}}
-@media (max-width:560px){.wiz{border-radius:26px;margin:0 -6px}.who{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 92px 44px}.row.t{grid-template-columns:minmax(0,1fr) 44px}.row.t .ph{grid-column:1/2}.row .x{width:44px}.wfoot{position:sticky;bottom:0;background:#fff;margin:0 -22px -22px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 20px -16px rgba(11,21,48,.4)}}
+@media (max-width:1100px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.rhead{grid-template-columns:minmax(0,1fr)}.oneday{width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;padding:16px 20px}.oneday small{grid-column:1/-1}.oneday b{font-size:34px;margin:0}.oneday span{margin:0}.door{flex-wrap:wrap}.door .btn{width:100%;margin-left:0}}
+@media (max-width:620px){.tiers{grid-template-columns:minmax(0,1fr)}.tier{padding:18px 18px 20px}.tier ul{margin-bottom:18px}.soon .ways2{grid-template-columns:minmax(0,1fr)}.tsum .amt{font-size:22px}}
+@media (max-width:560px){.wiz{border-radius:26px;margin:28px -6px 0}.wiz.open{margin:28px 0 0}.who{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 92px 44px}.row:has(>.x[hidden]){grid-template-columns:minmax(0,1fr) 108px}.row.t{grid-template-columns:minmax(0,1fr) 44px}.row.t .ph{grid-column:1/2}.row .x{width:44px}.wfoot{position:sticky;bottom:0;background:#fff;margin:0 -22px -22px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 20px -16px rgba(11,21,48,.4)}}
 
-/* donate */
-.don{background:var(--mag);color:#FFE3EF;overflow:hidden}
-.don h2{color:#fff}.don .lede{color:#FFE3EF}
-.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
-.amts button{font:700 19px var(--ft);min-height:62px;border-radius:20px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s var(--ease)}
-.amts button:hover{transform:translateY(-2px)}.amts button[aria-pressed=true]{background:#fff;color:var(--magd);border-color:#fff}
-.other{display:none;margin-top:10px}.other.on{display:block}.other input{width:100%;height:58px;border-radius:18px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font:700 20px var(--ft);padding:0 16px}
-.gift{background:var(--night);border-radius:32px;padding:30px;color:#C9D3E8;position:relative}
-.gift .big{font:600 clamp(42px,5vw,60px)/1 var(--fd);color:#fff;white-space:nowrap}.gift p{color:#fff;font-size:19px;margin-top:10px}
-.gift .btn{width:100%;margin-top:22px}.gift small{display:block;margin-top:12px;font-size:14.5px}
-@media (max-width:860px){.dg{grid-template-columns:minmax(0,1fr)}}
+/* thank-you poster */
+dialog.pst{border:0;padding:0;background:transparent;max-width:min(980px,96vw);width:100%;max-height:96vh;overflow:visible}
+dialog.pst::backdrop{background:rgba(5,10,25,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pstin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.pstimg{width:min(360px,46vh);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--navy);display:grid;place-items:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.pstimg img{width:100%;height:100%;display:block}.pstwait{color:#C9D3E8;font-weight:700}
+.pstside{color:#C9D3E8}.pstside h3{color:#fff;font-size:clamp(28px,3vw,38px)}.pstside p{margin-top:10px;font-size:17px;max-width:36ch}
+.pstbtns{display:grid;gap:10px;margin-top:22px;max-width:320px}.pstbtns .btn{width:100%}
+@media (max-width:700px){.pstin{grid-template-columns:minmax(0,1fr);gap:16px;justify-items:center;text-align:center}.pstimg{width:min(62vw,40vh)}.pstside p{margin:8px auto 0}.pstbtns{margin:16px auto 0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}.pstbtns .btn{min-height:50px;padding:8px 12px;font-size:16px}.pstbtns #pstClose{grid-column:1/-1}}
 
 /* past days: moving photo wall */
 .wall{overflow:hidden;margin-top:40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -351,18 +392,21 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 17V7M7 12l5-5 5 5"/><rect width="18" height="18" x="3" y="3" rx="4"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="11" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5 14.6 9l7.9.2-6.3 4.8 2.3 7.6L12 17.1l-6.5 4.5 2.3-7.6L1.5 9.2 9.4 9z"/></symbol>
 </svg>
 
 <header class="top" id="top">
   <div class="w">
     <a class="home" href="#home" aria-label="Toto Eve 2027, back to the top"><img class="logo" src="assets/toto-white.png" alt="Toto" width="302" height="160"><img src="assets/casmir-white.png" alt="Casmir Foundation" width="355" height="120"></a>
-    <nav aria-label="Main" id="nav"><a href="#day">The day</a><a href="#passport">Passport</a><a href="#register">Register</a><a href="#donate">Donate</a><a href="#faq">Questions</a></nav>
+    <nav aria-label="Main" id="nav"><a href="#day">The day</a><a href="#passport">Passport</a><a href="#register">Sponsor a child</a><a href="#faq">Questions</a></nav>
     <a class="btn bm" href="#register">Register</a>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
-<div class="drawer" id="drawer"><a href="#day">The day</a><a href="#passport">Passport to 2050</a><a href="#register">Register</a><a href="#donate">Donate</a><a href="#faq">Questions</a><a href="#help">Help</a><a class="btn bm" href="#register">Register now</a></div>
+<div class="drawer" id="drawer"><a href="#day">The day</a><a href="#passport">Passport to 2050</a><a href="#register">Sponsor a child</a><a href="#register" data-start="school">Register a school</a><a href="#faq">Questions</a><a href="#help">Help</a><a class="btn bm" href="#register">Register now</a></div>
 
 <section class="hero" id="home">
   <img class="arena" src="assets/bk-arena-photo.jpg" srcset="assets/bk-arena-photo-1080.jpg 1080w, assets/bk-arena-photo.jpg 1746w" sizes="(orientation:portrait) 220vw, 66vw" alt="BK Arena in Kigali at dusk" width="1746" height="932" fetchpriority="high">
@@ -372,7 +416,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
     <h1>Toto Eve 2027</h1>
     <p class="q">Who will you be in 2050?</p>
     <p class="lede">For the first time, BK Arena opens its doors to a day just for children.</p>
-    <div class="hacts"><a class="btn bm" href="#register">Register now</a><a class="btn bo" href="#day">See the day</a></div>
+    <div class="hacts"><a class="btn bm" href="#register">Sponsor a child</a><a class="btn bo" href="#register" data-start="school">Register a school</a></div>
   </div>
   <div class="badge" aria-hidden="true">
     <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text font-family="Fredoka, sans-serif" font-weight="600" font-size="14.5" fill="#fff" letter-spacing="1.2"><textPath href="#circ" textLength="322" lengthAdjust="spacingAndGlyphs">First time at BK Arena ✦ Just for children ✦</textPath></text></svg>
@@ -384,7 +428,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
   <div class="w">
     <div class="fact"><svg class="i"><use href="#i-cal"/></svg><div>Monday 28 December<small>Doors open at 10:30</small></div></div>
     <div class="fact"><svg class="i"><use href="#i-pin"/></svg><div>BK Arena, Kigali<small>Remera, next to Amahoro Stadium</small></div></div>
-    <div class="fact"><svg class="i"><use href="#i-kids"/></svg><div>Children aged 6 to 15<small>With their school or family</small></div></div>
+    <div class="fact"><svg class="i"><use href="#i-kids"/></svg><div>Children aged 6 to 15<small>With their school or a sponsor</small></div></div>
     <div class="count" id="count" aria-live="polite"><div><b id="cd">–</b><small>days</small></div><div><b id="ch">–</b><small>hours</small></div><div><b id="cm">–</b><small>min</small></div></div>
   </div>
 </div>
@@ -425,29 +469,19 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 </section>
 
 <section class="sec ice" id="register">
-  <div class="w reg">
-    <div class="regintro">
-      <h2>Register in a few minutes</h2>
-      <p class="lede">Pick who you are and answer a few short questions. You get a confirmation email straight away.</p>
-      <ul class="easy"><li><b>1</b>Tell us who is coming</li><li><b>2</b>Answer a few questions</li><li><b>3</b>Get your reference by email</li></ul>
-      <p class="callus">Prefer to talk? Call or WhatsApp <a href="tel:+250789914381">+250 789 914 381</a></p>
+  <div class="w">
+    <div class="rhead">
+      <div>
+        <h2>Sponsor a child's day at Toto Eve</h2>
+        <p class="lede">Toto Eve is free for schools. RWF 30,000 brings one child from a public school for the whole day: the school bus, meals, activities and their Passport to 2050. As a thank-you, your sponsorship comes with seats for you and your child.</p>
+      </div>
+      <div class="oneday"><small>One child's day</small><b>RWF 30,000</b><span>Bus, meals, activities and a Passport to 2050</span></div>
     </div>
-    <div class="wiz" id="wiz" aria-live="polite">
+    <div class="wiz open" id="wiz" aria-live="polite">
       <div class="wtop"><button class="back" id="wBack" type="button" aria-label="Go back" hidden><svg class="i"><use href="#i-left"/></svg></button><div class="prog"><small id="wStep">Start</small><div><i id="wBar" style="width:6%"></i></div></div></div>
       <div class="wbody" id="wBody"></div>
     </div>
-  </div>
-</section>
-
-<section class="sec don" id="donate">
-  <div class="w dg">
-    <div>
-      <h2>Help a child be there</h2>
-      <p class="lede">Many children, mostly from the countryside, can only come if someone helps. Pick an amount.</p>
-      <div class="amts" id="amts"></div>
-      <div class="other" id="other"><label class="sr" for="otherIn">Your amount in RWF</label><input id="otherIn" inputmode="numeric" placeholder="Your amount in RWF"></div>
-    </div>
-    <div class="gift"><div class="big" id="dAmt">RWF 50,000</div><p id="dTxt"></p><a class="btn bg" id="dBtn" href="#help"><svg class="i"><use href="#i-heart"/></svg>Donate on Chango</a><small>You confirm the amount on Chango, our giving partner.</small></div>
+    <p class="callus">Prefer to talk? Call or WhatsApp <a href="tel:+250789870584">+250 789 870 584</a></p>
   </div>
 </section>
 
@@ -475,30 +509,40 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 
 <section class="sec ice" id="faq">
   <div class="w fqw">
-    <div><h2>Questions</h2><p class="lede">Tap a question to see the answer.</p><input class="search" id="q" type="search" aria-label="Search the questions" placeholder="Try: bus, price, uniform"></div>
+    <div><h2>Questions</h2><p class="lede">Tap a question to see the answer.</p><input class="search" id="q" type="search" aria-label="Search the questions" placeholder="Try: free, bus, give"></div>
     <div class="fq"><div id="fqList"></div><p class="none" id="none">No match. Call or WhatsApp us and we will answer.</p></div>
   </div>
 </section>
 
 <section class="sec help" id="help">
   <div class="w">
-    <div><h2>Need help?</h2><p class="lede" style="color:#2E3550">Call or WhatsApp us. We can also register you by phone.</p><p class="dnote" id="note">Online giving opens soon. Call or WhatsApp us to give today.</p></div>
+    <div><h2>Need help?</h2><p class="lede" style="color:#2E3550">Call or WhatsApp us. We can also register you by phone.</p><p class="dnote on" id="note">Online giving with Chango opens very soon. To give today, call or WhatsApp us.</p></div>
     <div class="ways">
-      <a class="btn bn" href="tel:+250789914381"><svg class="i"><use href="#i-phone"/></svg>Call +250 789 914 381</a>
-      <a class="btn wa" href="https://wa.me/250789914381?text=Hello%2C%20I%20need%20help%20with%20Toto%20Eve%202027"><svg class="i"><use href="#i-chat"/></svg>WhatsApp us</a>
+      <a class="btn bn" href="tel:+250789870584"><svg class="i"><use href="#i-phone"/></svg>Call +250 789 870 584</a>
+      <a class="btn wa" href="https://wa.me/250789870584?text=Hello%2C%20I%20need%20help%20with%20Toto%20Eve%202027"><svg class="i"><use href="#i-chat"/></svg>WhatsApp us</a>
       <a class="btn bw" href="mailto:info@casmirfoundation.org"><svg class="i"><use href="#i-mail"/></svg>info@casmirfoundation.org</a>
     </div>
   </div>
 </section>
 <footer><div class="w"><div style="display:flex;gap:18px;align-items:center"><img src="assets/toto-white.png" alt="Toto" width="302" height="160"><img src="assets/casmir-white.png" alt="Casmir Foundation" width="355" height="120"></div><p>Toto Eve 2027 at BK Arena, Kigali, on Monday 28 December 2026.<br>Organised by Casmir Foundation. Events by Cirq 360.</p></div></footer>
-<nav class="mbar" id="mbar" aria-label="Quick actions"><a class="btn bm" href="#register">Register</a><a class="btn bg" href="#donate">Donate</a><a class="btn wa" href="https://wa.me/250789914381" aria-label="Help on WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></nav>
+<dialog class="pst" id="pst" aria-labelledby="pstT">
+  <div class="pstin">
+    <div class="pstimg" id="pstBox"><p class="pstwait">Making your poster…</p></div>
+    <div class="pstside">
+      <h3 id="pstT">Your thank-you poster</h3>
+      <p id="pstTxt">Post it on your WhatsApp or Instagram story and invite others to sponsor a child.</p>
+      <div class="pstbtns"><button type="button" class="btn bm" id="pstShare"><svg class="i"><use href="#i-share"/></svg>Share</button><a class="btn bg" id="pstSave" download="Toto-Eve-2027-thank-you.jpg"><svg class="i"><use href="#i-down"/></svg>Save the image</a><button type="button" class="btn bw" id="pstClose">Close</button></div>
+    </div>
+  </div>
+</dialog>
+<nav class="mbar" id="mbar" aria-label="Quick actions"><a class="btn bm" href="#register">Sponsor a child</a><a class="btn bg" href="#register" data-start="school">Schools</a><a class="btn wa" href="https://wa.me/250789870584" aria-label="Help on WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></nav>
 <script>
 {
 /* Settings
    submitUrl: Google Apps Script web app link (ends in /exec). Saves registrations to the Sheet and sends the emails.
-   momo: MoMo Pay details shown on the payment step. dial uses {code} and {amount}.
-   payGroups: who pays after registering. donate: Chango campaign page. templateUrl: pupil list template. */
-const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx9tmUvM164G5TceKF7e44L9oSvGis6Fo81SXulfOWODwkkeBCEf3fYhaZv80tiKhsW/exec",momo:{code:"",name:"",dial:"*182*8*1*{code}#"},payGroups:["family","company"],donate:"",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
+   chango.live: switch to true once Chango's payment API is connected in the registration script (CHANGO.live there too).
+   phone: shown wherever people need help. templateUrl: pupil list template. */
+const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx9tmUvM164G5TceKF7e44L9oSvGis6Fo81SXulfOWODwkkeBCEf3fYhaZv80tiKhsW/exec",chango:{live:false},phone:"+250 789 870 584",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>"RWF "+Math.round(n||0).toLocaleString("en-US");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -519,7 +563,7 @@ const dr=$("#drawer"),mb=$("#menuBtn");
 const setMenu=o=>{dr.classList.toggle("open",o);mb.setAttribute("aria-expanded",String(o));mb.innerHTML=ic(o?"x":"menu");document.body.style.overflow=o?"hidden":""};
 mb.onclick=()=>setMenu(!dr.classList.contains("open"));dr.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
 const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-["day","passport","register","donate","faq"].forEach(id=>navIO.observe(document.getElementById(id)));
+["day","passport","register","faq"].forEach(id=>navIO.observe(document.getElementById(id)));
 
 /* countdown to 28 Dec 2026, 10:30 Kigali (UTC+2) */
 const T=Date.UTC(2026,11,28,8,30);
@@ -551,47 +595,80 @@ const bookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){
 
 /* ---------------- registration ---------------- */
 const DISTRICTS=["Gasabo","Kicukiro","Nyarugenge","Bugesera","Gatsibo","Kayonza","Kirehe","Ngoma","Nyagatare","Rwamagana","Burera","Gakenke","Gicumbi","Musanze","Rulindo","Gisagara","Huye","Kamonyi","Muhanga","Nyamagabe","Nyanza","Nyaruguru","Ruhango","Karongi","Ngororero","Nyabihu","Nyamasheke","Rubavu","Rusizi","Rutsiro"];
-const GROUPS={school:{code:"SCH",ic:"cap",c:"#2F7FE0",name:"My school",sub:"Free for pupils and teachers"},family:{code:"FAM",ic:"home",c:"#C81E6A",name:"My family",sub:"RWF 50,000 per child with one adult"},company:{code:"COM",ic:"office",c:"#15284B",name:"My company",sub:"Bring your staff's children"},organisation:{code:"ORG",ic:"heart",c:"#14A37F",name:"An organisation",sub:"Children in our care"},guest:{code:"VIP",ic:"ticket",c:"#B87900",name:"I have an invitation",sub:""}};
-const W={g:null,i:0,f:{},people:[],pupils:[],file:null,issues:[],warns:[],err:{},ref:"",sent:null,mode:"reg",busy:false,paid:false,dir:1};
+/* sponsorship levels: same amounts and thank-yous as the printed sheet */
+const TIERS={
+ friend:{name:"Toto Friend",amt:30000,kids:1,a:1,c:1,chip:"Sponsor 1 child",what:"Brings one public-school child to Toto Eve for the whole day.",perks:["Seats for 1 adult + 1 child","Passport to 2050 and every activity for your child","Thank-you certificate and photos from the day"],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F"},
+ family:{name:"Toto Family",amt:60000,kids:2,a:1,c:2,chip:"Sponsor 2 children",what:"Brings two public-school children to Toto Eve for the whole day.",perks:["Seats for 1 adult + 2 children","Passport to 2050 and every activity for your children","Thank-you certificate and photos from the day"],col:"#127A74",ink:"#fff",cl:"#DDF3F0",cd:"#0D5C57"},
+ champion:{name:"Toto Champion",amt:150000,kids:5,a:2,c:3,chip:"Sponsor 5 children",what:"Brings five public-school children to Toto Eve for the whole day.",perks:["Seats for 2 adults + up to 3 children","Your name on the Sponsors' Wall at BK Arena","Passport to 2050 and every activity for your children","Thank-you certificate and photos from the day"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200"},
+ company:{name:"Company Sponsorship",amt:300000,kids:10,chip:"Sponsor 10 children",what:"Brings ten public-school children to Toto Eve for the whole day.",perks:["Seats for 10 of your workers' families (1 adult + 1 child each)","Your company's name on the Sponsors' Wall","Thank-you certificate and photos from the day"],col:"#15284B",ink:"#fff",cl:"#F4B12A",cd:"#15284B"}};
+const GROUPS={school:{code:"SCH"},sponsor:{code:"SPN"},organisation:{code:"ORG"},guest:{code:"VIP"}};
+const TEL=CONFIG.phone.replace(/\s/g,""),WA=TEL.replace("+","");
+const W={g:null,i:0,f:{},people:[],adults:[],pupils:[],file:null,issues:[],warns:[],err:{},ref:"",sent:null,mode:"who",busy:false,paid:false,dir:1};
 const body=$("#wBody");
+const tier=()=>TIERS[W.f.tier]||TIERS.friend;
+const isCo=()=>W.f.tier==="company";
+const packs=()=>Math.max(1,Math.min(10,Math.round((+W.f.kidsCo||10)/10)));
+const amount=()=>W.g!=="sponsor"?0:isCo()?packs()*TIERS.company.amt:tier().amt;
+const kidsN=()=>isCo()?packs()*10:tier().kids;
+const kidsTxt=n=>n===1?"1 public-school child":`${n} public-school children`;
+const first=v=>String(v||"").trim().split(/\s+/)[0]||"";
 const minCarers=()=>Math.max(2,Math.ceil((+W.f[W.g==="school"?"pupilsPlanned":"children"]||1)/10));
-const pays=()=>CONFIG.payGroups.includes(W.g);
-const amount=()=>W.g==="family"?(+W.f.children||0)*50000+(+W.f.kits||0)*30000:W.g==="company"?(+W.f.families||0)*(50000+(W.f.kitsAll==="Yes"?30000:0)):0;
+const YES="Yes, we'll be there",NO="No, I'm only sponsoring",YESCO="Yes, they'll come",NOCO="No, we're only sponsoring";
+const coming=()=>W.f.coming===YES||W.f.coming===YESCO;
 
 /* field builders */
 const e=k=>W.err[k]?`<p class="err">${esc(W.err[k])}</p>`:"";
 const inp=(k,l,o={})=>`<div class="fld${W.err[k]?" bad":""}"><label for="f_${k}">${esc(l)}${o.opt?' <span class="opt">(optional)</span>':""}</label><input class="in" id="f_${k}" data-f="${k}" value="${esc(W.f[k]||"")}" ${o.t==="tel"?'type="tel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567"':o.t==="email"?'type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"':'type="text"'} ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.ac?`autocomplete="${o.ac}"`:""}>${o.hint?`<p class="hint" style="font-size:14.5px;margin-top:6px">${o.hint}</p>`:""}${e(k)}</div>`;
 const sel=(k,l,opts,o={})=>`<div class="fld${W.err[k]?" bad":""}"><label for="f_${k}">${esc(l)}${o.opt?' <span class="opt">(optional)</span>':""}</label><select class="in" id="f_${k}" data-f="${k}"><option value="">Choose…</option>${opts.map(x=>`<option${W.f[k]===x?" selected":""}>${esc(x)}</option>`).join("")}</select>${e(k)}</div>`;
 const chips=(k,l,opts)=>`<div class="fld${W.err[k]?" bad":""}"><span class="lab">${esc(l)}</span><div class="chips" role="group" aria-label="${esc(l)}">${opts.map(x=>`<button type="button" data-chip="${k}" data-v="${esc(x)}" aria-pressed="${W.f[k]===x}">${esc(x)}</button>`).join("")}</div>${e(k)}</div>`;
-const stepper=(k,l,min,max,hint)=>`<div class="fld"><span class="lab">${esc(l)}</span><div class="stepper" data-min="${min}" data-max="${max}"><button type="button" data-st="${k}" data-d="-1" aria-label="Fewer" ${+W.f[k]<=min?"disabled":""}>−</button><output id="o_${k}" aria-live="polite">${+W.f[k]||0}</output><button type="button" data-st="${k}" data-d="1" aria-label="More" ${+W.f[k]>=max?"disabled":""}>+</button></div>${hint?`<p class="hint" style="font-size:15px">${hint}</p>`:""}</div>`;
+const stepper=(k,l,min,max,hint,step=1)=>`<div class="fld"><span class="lab">${esc(l)}</span><div class="stepper" data-min="${min}" data-max="${max}"><button type="button" data-st="${k}" data-d="${-step}" aria-label="Fewer" ${+W.f[k]<=min?"disabled":""}>−</button><output id="o_${k}" aria-live="polite">${+W.f[k]||0}</output><button type="button" data-st="${k}" data-d="${step}" aria-label="More" ${+W.f[k]>=max?"disabled":""}>+</button></div>${hint?`<p class="hint" style="font-size:15px">${hint}</p>`:""}</div>`;
 const ticks=list=>`<div class="ticks">${list.map(([k,l])=>`<label class="${W.err[k]?"bad":""}"><input type="checkbox" data-f="${k}" ${W.f[k]?"checked":""}>${esc(l)}</label>`).join("")}</div>${list.some(([k])=>W.err[k])?'<p class="err">Please tick every box.</p>':""}`;
 const rows=(kind)=>{const P=W.people,kid=kind==="kids";
- return `${P.map((p,i)=>`<div class="row${kid?"":" t"}"><div><small>${kid?`Child ${i+1}`:i===0?(W.g==="school"?"Teacher in charge":"Caregiver in charge"):`${W.g==="school"?"Teacher":"Caregiver"} ${i+1}`}</small><input class="in${W.err.rows&&!String(p.name||"").trim()?" bad":""}" data-r="${i}" data-k="name" value="${esc(p.name||"")}" placeholder="Full name" aria-label="Full name"></div>${kid?`<div><small>Age</small><select class="in${W.err.rows&&!p.age?" bad":""}" data-r="${i}" data-k="age" aria-label="Age"><option value="">Age</option>${[6,7,8,9,10,11,12,13,14,15].map(a=>`<option${+p.age===a?" selected":""}>${a}</option>`).join("")}</select></div>`:`<div class="ph"><small>Phone</small><input class="in${W.err.rows&&!telOk(p.phone)?" bad":""}" data-r="${i}" data-k="phone" value="${esc(p.phone||"")}" type="tel" inputmode="tel" placeholder="078 123 4567" aria-label="Phone"></div>`}<button type="button" class="x" data-rm="${i}" aria-label="Remove" ${P.length<=1||kid?"hidden":""}>×</button></div>`).join("")}${kid?"":`<button type="button" class="add" data-add="1">+ Add another ${W.g==="school"?"teacher":"caregiver"}</button>`}${W.err.rows?`<p class="err">${esc(W.err.rows)}</p>`:""}`};
+ return `${P.map((p,i)=>`<div class="row${kid?"":" t"}"><div><small>${kid?`Child ${i+1}`:i===0?(W.g==="school"?"Teacher in charge":"Caregiver in charge"):`${W.g==="school"?"Teacher":"Caregiver"} ${i+1}`}</small><input class="in${W.err.rows&&!String(p.name||"").trim()?" bad":""}" data-r="${i}" data-k="name" value="${esc(p.name||"")}" placeholder="Full name" aria-label="${kid?`Child ${i+1} full name`:"Full name"}"></div>${kid?`<div><small>Age</small><select class="in${W.err.rows&&!p.age?" bad":""}" data-r="${i}" data-k="age" aria-label="Child ${i+1} age"><option value="">Age</option>${[6,7,8,9,10,11,12,13,14,15].map(a=>`<option${+p.age===a?" selected":""}>${a}</option>`).join("")}</select></div>`:`<div class="ph"><small>Phone</small><input class="in${W.err.rows&&!telOk(p.phone)?" bad":""}" data-r="${i}" data-k="phone" value="${esc(p.phone||"")}" type="tel" inputmode="tel" placeholder="078 123 4567" aria-label="Phone"></div>`}<button type="button" class="x" data-rm="${i}" aria-label="Remove" ${P.length<=1||kid?"hidden":""}>×</button></div>`).join("")}${kid?"":`<button type="button" class="add" data-add="1">+ Add another ${W.g==="school"?"teacher":"caregiver"}</button>`}${W.err.rows?`<p class="err">${esc(W.err.rows)}</p>`:""}`};
 const sumRows=list=>`<div class="sum">${list.filter(r=>r[1]!==""&&r[1]!=null).map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>`;
 const req=(ks,E)=>ks.forEach(k=>{if(!String(W.f[k]??"").trim())E[k]="Please fill this in."});
 const chkTel=(k,E)=>{if(String(W.f[k]||"").trim()&&!telOk(W.f[k]))E[k]="Write a Rwandan mobile number, like 078 123 4567."};
 const chkMail=(k,E)=>{if(String(W.f[k]||"").trim()&&!mailOk(W.f[k]))E[k]="This email address looks wrong. Check it again."};
 const chkTicks=(ks,E)=>ks.forEach(k=>{if(!W.f[k])E[k]=1});
 const fitPeople=(n,blank)=>{while(W.people.length<n)W.people.push(blank());while(W.people.length>n)W.people.pop()};
+const fitAdults=n=>{while(W.adults.length<n)W.adults.push({name:W.adults.length?"":(W.f.fullName||"")});while(W.adults.length>n)W.adults.pop()};
 const DATA=["c_data","Casmir Foundation may keep these details safely, only to organise Toto Eve 2027."];
+const tsum=()=>{const t=tier();return `<div class="tsum" style="--c:${t.col};--ci:${t.ink}"><div><b>${esc(t.name)}</b><small>Brings ${kidsTxt(kidsN())}</small></div><span class="amt">${fmt(amount())}</span></div>`};
+
+/* the seats that come with a sponsorship */
+function seatsView(){const t=tier();let h=chips("coming","Will you come on the day?",[YES,NO]);
+ if(W.f.coming===YES){
+  if(t.a>1)h+=stepper("nA","Adults coming",1,t.a);
+  if(t.c>1)h+=stepper("nC","Children coming",1,t.c,"Aged 6 to 15.");
+  fitAdults(+W.f.nA||1);fitPeople(+W.f.nC||1,()=>({}));
+  h+=`<div class="seatbox"><h4>${W.adults.length>1?"The adults":"The adult"}</h4>${W.adults.map((p,i)=>`<div class="arow"><input class="in${W.err.rows&&!String(p.name||"").trim()?" bad":""}" data-ad="${i}" value="${esc(p.name||"")}" placeholder="Full name" aria-label="Adult ${i+1} full name" autocomplete="${i?"off":"name"}"></div>`).join("")}<h4>${W.people.length>1?"The children":"The child"}</h4>${rows("kids")}</div>`}
+ else if(W.f.coming===NO)h+=`<p class="note">No problem. Your gift still brings ${kidsTxt(kidsN())} to Toto Eve.</p>`;
+ return h}
 
 /* the questions, one screen at a time */
+const PERSON=[
+ {t:"About you",h:"Your name goes on your thank-you poster.",
+  v:()=>tsum()+inp("fullName","Your full name",{ac:"name"})+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`+(W.f.tier==="champion"?inp("wall","Name for the Sponsors' Wall",{opt:1,ph:"For example: The Mugisha family"}):""),
+  c:()=>{const E={};req(["fullName","phone","email"],E);chkTel("phone",E);chkMail("email",E);return E}},
+ {t:"Who is coming on the day?",h:()=>`Your ${tier().name} comes with ${tier().perks[0].replace("Seats","seats")}.`,
+  v:seatsView,
+  c:()=>{const E={};if(!W.f.coming)E.coming="Choose one.";else if(W.f.coming===YES&&(W.adults.some(p=>!String(p.name||"").trim())||W.people.some(p=>!String(p.name||"").trim()||!p.age)))E.rows="Write every name, and each child's age.";return E}},
+ {t:"Last check",h:"Check the details, then save your place.",go:()=>`Save and give ${fmt(amount())}`,
+  v:()=>tsum()+sumRows([["Your name",W.f.fullName],["Phone",W.f.phone],["Email",W.f.email],["Sponsors' Wall",W.f.tier==="champion"?(W.f.wall||W.f.fullName):""],["Coming on the day",coming()?[...W.adults.map(p=>p.name),...W.people.map(p=>`${p.name} (${p.age})`)].join(", "):"Not using the seats"]])+ticks([...(coming()?[["c_stay","An adult stays with the children all day."]]:[]),DATA]),
+  c:()=>{const E={};chkTicks([...(coming()?["c_stay"]:[]),"c_data"],E);return E}}];
+const COMPANY=[
+ {t:"Your company",h:"Every RWF 300,000 brings ten public-school children, with seats for ten of your staff families.",
+  v:()=>inp("company","Company name",{ac:"organization"})+stepper("kidsCo","Children you sponsor",10,100,"",10)+`<div class="total" id="tot"><span>Your gift</span><b>${fmt(amount())}</b></div>`+`<div class="two">${inp("wall","Name on the Sponsors' Wall",{opt:1,ph:"Your company name"})}${inp("tin","TIN, for your receipt",{opt:1})}</div>`,
+  c:()=>{const E={};req(["company"],E);return E}},
+ {t:"Who can we talk to?",h:"We send the confirmation and your thank-you poster to this person.",
+  v:()=>`<div class="two">${inp("contactName","Full name",{ac:"name"})}${inp("jobTitle","Job title",{opt:1})}</div><div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Work email",{t:"email"})}</div>`,
+  c:()=>{const E={};req(["contactName","phone","email"],E);chkTel("phone",E);chkMail("email",E);return E}},
+ {t:"Last check",h:"Check the details, then save your place.",go:()=>`Save and give ${fmt(amount())}`,
+  v:()=>tsum()+chips("coming",`Will your staff families come? (${kidsN()} families, 1 adult + 1 child each)`,[YESCO,NOCO])+(W.f.coming===YESCO?`<p class="note">We will email you a short form for the families' names. Please send it by 21 December.</p>`:"")+sumRows([["Company",W.f.company],["Sponsors' Wall",W.f.wall||W.f.company],["Contact",W.f.contactName],["Email",W.f.email],["TIN",W.f.tin]])+ticks([DATA]),
+  c:()=>{const E={};if(!W.f.coming)E.coming="Choose one.";chkTicks(["c_data"],E);return E}}];
 const FLOWS={
- family:[
-  {t:"How many children are coming?",h:"Each child comes with one grown-up. One Family Pass is RWF 50,000 for both.",
-   v:()=>stepper("children","Children aged 6 to 15",1,6)+stepper("kits","Add School Kits",0,+W.f.children||1,"RWF 30,000 each: notebooks, pens and materials for January.")+`<div class="total" id="tot"><span>Total</span><b>${fmt(amount())}</b></div>`,
-   c:()=>({})},
-  {t:"What are their names?",h:"Write each child's name and age.",
-   v:()=>{fitPeople(+W.f.children,()=>({}));return rows("kids")},
-   c:()=>{const E={};if(W.people.some(p=>!String(p.name||"").trim()||!p.age))E.rows="Write every child's name and choose their age.";return E}},
-  {t:"Who is the grown-up coming?",h:"We send the confirmation and payment details to this person.",
-   v:()=>inp("parentName","Full name",{ac:"name"})+chips("relationship","They are the child's",["Mother","Father","Guardian","Other relative"])+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`,
-   c:()=>{const E={};req(["parentName","relationship","phone","email"],E);chkTel("phone",E);chkMail("email",E);return E}},
-  {t:"All good?",h:"Check the details, then register.",go:"Register",
-   v:()=>sumRows([["Children",W.people.map(p=>`${p.name} (${p.age})`).join(", ")],["School Kits",+W.f.kits||"None"],["Grown-up",W.f.parentName],["Phone",W.f.phone],["Email",W.f.email],["To pay",fmt(amount())]])+ticks([["c_stay","An adult stays with each child all day."],DATA]),
-   c:()=>{const E={};chkTicks(["c_stay","c_data"],E);return E}}],
  school:[
-  {t:"Which school is coming?",h:"Schools are confirmed first. It's free for pupils and teachers.",
+  {t:"Which school is coming?",h:"Toto Eve is free for pupils and their teachers.",
    v:()=>inp("schoolName","School name")+`<div class="two">${sel("district","District",DISTRICTS)}${inp("sector","Sector",{opt:1})}</div>`,
    c:()=>{const E={};req(["schoolName","district"],E);return E}},
   {t:"Who is the head teacher?",h:"We send the confirmation to the school email.",
@@ -602,42 +679,13 @@ const FLOWS={
   {t:"Which teachers are coming?",h:"They stay with the pupils all day. The first one is in charge.",
    v:()=>{if(!W.people.length)fitPeople(minCarers(),()=>({}));return rows("carers")},
    c:()=>{const E={},P=W.people.filter(p=>String(p.name||"").trim());if(W.people.some(p=>!String(p.name||"").trim()||!telOk(p.phone)))E.rows="Write each teacher's name and phone, or remove the empty row.";else if(P.length<minCarers())E.rows=`Add at least ${minCarers()} teachers.`;return E}},
-  {t:"Your school bus",h:"Pupils come and go back on the school's own bus.",
+  {t:"Your school bus",h:"Pupils come and go back by bus.",
    v:()=>inp("busPlate","Bus plate number",{ph:"RAB 123 C"})+`<div class="two">${inp("busDriver","Driver's name")}${inp("driverPhone","Driver's phone",{t:"tel"})}</div>`,
    c:()=>{const E={};req(["busPlate","busDriver","driverPhone"],E);chkTel("driverPhone",E);return E}},
   {t:"The pupil list",h:"One row per pupil, with a parent's phone and consent.",v:()=>listChoice(),c:()=>listCheck()},
   {t:"Last check",h:"Tick each box, then register your school.",go:"Register my school",
    v:()=>sumRows([["School",W.f.schoolName],["District",W.f.district],["Pupils",W.pupils.length||W.f.pupilsPlanned],["Teachers",W.people.length],["Bus",W.f.busPlate],["Pupil list",W.f.listLater==="Later"?"Sending it later":W.file?W.file.name:""]])+ticks([["c_uniform","All pupils come in school uniform."],["c_teachers","Our teachers stay with the pupils all day and ride back with them."],["c_consent","We hold a signed parent consent for every pupil."],DATA]),
    c:()=>{const E={};chkTicks(["c_uniform","c_teachers","c_consent","c_data"],E);return E}}],
- company:[
-  {t:"Which company?",h:"Bring the children of your team, from guards to cleaners, in your colours.",
-   v:()=>inp("company","Company name")+inp("tin","TIN, for the invoice",{opt:1}),c:()=>{const E={};req(["company"],E);return E}},
-  {t:"Who can we talk to?",h:"We send the confirmation to this person.",
-   v:()=>`<div class="two">${inp("contactName","Full name",{ac:"name"})}${inp("jobTitle","Job title",{opt:1})}</div><div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Work email",{t:"email"})}</div>`,
-   c:()=>{const E={};req(["contactName","phone","email"],E);chkTel("phone",E);chkMail("email",E);return E}},
-  {t:"How many staff families?",h:"One Family Pass is one child and one parent: RWF 50,000.",
-   v:()=>stepper("families","Families",1,500)+chips("kitsAll","Add a School Kit for each child? (RWF 30,000)",["Yes","No"])+`<div class="total" id="tot"><span>Total</span><b>${fmt(amount())}</b></div><p class="hint" style="font-size:15px;margin-top:10px">From 20 families, your logo goes on the arena screens.</p>`,c:()=>({})},
-  {t:"All good?",h:"Check the details, then register.",go:"Register",
-   v:()=>sumRows([["Company",W.f.company],["Contact",W.f.contactName],["Email",W.f.email],["Families",W.f.families],["School Kits",W.f.kitsAll==="Yes"?"Yes, one per child":"No"],["To pay",fmt(amount())]])+ticks([["c_list","We send the families' names by 21 December."],DATA]),
-   c:()=>{const E={};chkTicks(["c_list","c_data"],E);return E}}],
- organisation:[
-  {t:"Which organisation?",h:"For NGOs and homes bringing children in their care.",
-   v:()=>inp("orgName","Organisation name")+chips("orgType","Type",["NGO","Children's home","Faith-based","Community group","Other"]),
-   c:()=>{const E={};req(["orgName","orgType"],E);return E}},
-  {t:"Who can we talk to?",h:"We send the confirmation to this person.",
-   v:()=>inp("contactName","Full name",{ac:"name"})+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`,
-   c:()=>{const E={};req(["contactName","phone","email"],E);chkTel("phone",E);chkMail("email",E);return E}},
-  {t:"How many children?",h:"Aged 6 to 15.",v:()=>stepper("children","Children",1,300)+`<div class="total"><span>Caregivers you need</span><b id="tneed">${minCarers()} or more</b></div>`,c:()=>({})},
-  {t:"Which caregivers are coming?",h:"They stay with the children all day. The first one is in charge.",
-   v:()=>{if(!W.people.length)fitPeople(minCarers(),()=>({}));return rows("carers")},
-   c:()=>{const E={},P=W.people.filter(p=>String(p.name||"").trim());if(W.people.some(p=>!String(p.name||"").trim()||!telOk(p.phone)))E.rows="Write each caregiver's name and phone, or remove the empty row.";else if(P.length<minCarers())E.rows=`Add at least ${minCarers()} caregivers.`;return E}},
-  {t:"Transport",h:"You bring the children on your own transport.",
-   v:()=>`<div class="two">${inp("vehiclePlate","Vehicle plate number",{ph:"RAB 123 C"})}${inp("driverPhone","Driver's phone",{t:"tel"})}</div>`,
-   c:()=>{const E={};req(["vehiclePlate","driverPhone"],E);chkTel("driverPhone",E);return E}},
-  {t:"The children list",h:"Same template as schools: one row per child.",v:()=>listChoice(),c:()=>listCheck()},
-  {t:"Last check",h:"Tick each box, then register.",go:"Register",
-   v:()=>sumRows([["Organisation",W.f.orgName],["Contact",W.f.contactName],["Children",W.pupils.length||W.f.children],["Caregivers",W.people.length],["Children list",W.f.listLater==="Later"?"Sending it later":W.file?W.file.name:""]])+ticks([["c_transport","We use our own transport, there and back."],["c_stay","Our caregivers stay with the children all day."],["c_consent","We hold guardian consent for every child."],DATA]),
-   c:()=>{const E={};chkTicks(["c_transport","c_stay","c_consent","c_data"],E);return E}}],
  guest:[
   {t:"Welcome, our guest",h:"Your invitation code is in your invitation letter or message.",
    v:()=>inp("code","Invitation code",{ph:"VIP-000"})+inp("fullName","Full name",{ac:"name"})+`<div class="two">${inp("title","Title or position",{opt:1})}${inp("organisation","Organisation",{opt:1})}</div>`,
@@ -669,43 +717,136 @@ async function readList(file){W.parsing=true;delete W.err.up;const box=$("#upres
  }catch(x){W.file=null;W.pupils=[];W.issues=[];W.warns=[];W.err.up=x.message==="big"?"The file is too big. Keep it under 3 MB.":"We could not read this file. Use the template, save it as Excel (.xlsx) and try again."}
  W.parsing=false;draw()}
 
+
+/* thank-you poster: 1080 x 1920, for WhatsApp and Instagram stories */
+const PST={
+ friend:{name:"Toto Friend",bg:["#E23A84","#9E0F4C"],ink:"#FFFFFF",soft:"#FFE1EE",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(200,30,106,.62)",foot:"#7E0B3C"},
+ family:{name:"Toto Family",bg:["#1B958C","#0A4C48"],ink:"#FFFFFF",soft:"#D3F3EE",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(18,122,116,.62)",foot:"#083F3B"},
+ champion:{name:"Toto Champion",bg:["#FFCB52","#F0A012"],ink:"#15284B",soft:"#4A3608",acc:"#C81E6A",accInk:"#FFFFFF",tint:"rgba(244,177,42,.55)",foot:"#15284B",footInk:"#FFFFFF",logo:"#15284B"},
+ company:{name:"Company Sponsor",bg:["#24427A","#0B1530"],ink:"#FFFFFF",soft:"#C9D3E8",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(21,40,75,.6)",foot:"#060D20"}};
+const PIMG={};const pImg=src=>PIMG[src]||(PIMG[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete PIMG[src];no(new Error("img"))};i.src=src}));
+async function makePoster(d){
+ const S=PST[d.tier]||PST.friend,kids=Math.max(1,+d.kids||1),name=String(d.name||"").trim()||"Our sponsor",W=1080,H=1920;
+ const FD='"Fredoka","Baloo 2",ui-rounded,system-ui,sans-serif',FT='"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif';
+ try{await Promise.all(["700 120px Fredoka","600 80px Fredoka",'700 44px "Atkinson Hyperlegible Next"','500 44px "Atkinson Hyperlegible Next"'].map(f=>document.fonts.load(f)))}catch(x){}
+ const [logo,kidsImg,arena]=await Promise.all([pImg("assets/toto-white.png"),pImg("assets/kids-1600.webp"),pImg("assets/bk-arena-photo-1080.jpg")]);
+ const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const font=(w,s,f)=>{x.font=`${w} ${s}px ${f}`};
+ // background
+ let g=x.createLinearGradient(0,0,W*.35,H);g.addColorStop(0,S.bg[0]);g.addColorStop(.62,S.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ // soft light from the top right
+ g=x.createRadialGradient(W*.88,H*.1,0,W*.88,H*.1,W*.9);g.addColorStop(0,"rgba(255,255,255,.22)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+ // BK Arena behind the children, tinted in the level's colour
+ const ay=930,aw=1340,ah=Math.round(aw*arena.height/arena.width),ax=(W-aw)/2;
+ x.save();x.drawImage(arena,ax,ay,aw,ah);x.globalCompositeOperation="multiply";x.fillStyle=S.tint;x.fillRect(0,ay,W,ah);x.restore();
+ g=x.createLinearGradient(0,ay,0,ay+260);g.addColorStop(0,S.bg[1]);g.addColorStop(1,"rgba(0,0,0,0)");
+ x.save();x.globalCompositeOperation="source-over";
+ const fade=x.createLinearGradient(0,ay-2,0,ay+300);fade.addColorStop(0,hexA(mix(S.bg[0],S.bg[1],.75),1));fade.addColorStop(1,hexA(mix(S.bg[0],S.bg[1],.75),0));x.fillStyle=fade;x.fillRect(0,ay-2,W,302);x.restore();
+ // confetti dots, fixed pattern
+ const dots=[[118,420,9,S.acc],[640,250,7,"#fff"],[1012,470,10,S.acc],[560,120,6,"#fff"],[44,1010,8,"#fff"],[1036,1000,11,S.acc],[980,620,6,"#fff"]];
+ x.save();x.globalAlpha=.85;dots.forEach(([px,py,r,col])=>{x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill()});x.restore();
+ // children, standing on a soft shadow
+ const kw=1056,kh=Math.round(kw*kidsImg.height/kidsImg.width),kx=(W-kw)/2,ky=1748-kh;
+ x.save();x.fillStyle="rgba(0,0,0,.28)";x.filter="blur(18px)";x.beginPath();x.ellipse(W/2,1738,520,34,0,0,7);x.fill();x.restore();
+ x.drawImage(kidsImg,kx,ky,kw,kh);
+ // footer band
+ x.fillStyle=S.foot;x.fillRect(0,1748,W,H-1748);
+ const fi=S.footInk||"#fff";
+ x.fillStyle=fi;font(600,46,FD);x.textBaseline="alphabetic";x.fillText("Monday 28 December 2026",80,1826);
+ font(500,34,FT);x.globalAlpha=.85;x.fillText("BK Arena, Kigali",80,1876);x.globalAlpha=1;
+ x.textAlign="right";x.fillStyle=S.foot===S.acc?fi:S.acc;font(600,44,FD);x.fillText("#TotoEve2027",W-80,1826);
+ font(500,32,FT);x.fillStyle=fi;x.globalAlpha=.85;x.fillText("cirq360.com",W-80,1876);x.globalAlpha=1;x.textAlign="left";
+ // logo (tinted navy on gold)
+ const lh=104,lw=Math.round(lh*logo.width/logo.height);
+ if(S.logo){const o=document.createElement("canvas");o.width=lw*2;o.height=lh*2;const ox=o.getContext("2d");ox.drawImage(logo,0,0,o.width,o.height);ox.globalCompositeOperation="source-in";ox.fillStyle=S.logo;ox.fillRect(0,0,o.width,o.height);x.drawImage(o,80,86,lw,lh)}
+ else x.drawImage(logo,80,86,lw,lh);
+ font(600,34,FD);x.fillStyle=S.ink;x.globalAlpha=.9;x.fillText("Toto Eve 2027",80+lw+26,150);x.globalAlpha=1;
+ // sticker: level name around, children in the middle
+ sticker(x,880,262,150,S,S.name,kids,FD);
+ // words
+ let y=540;
+ x.fillStyle=S.acc===S.ink?S.ink:(S.logo?S.acc:S.acc);font(600,84,FD);x.fillText("Thank you,",80,y);
+ // the name: as big as fits, up to two lines
+ let size=150,lines;
+ for(;size>=70;size-=4){font(700,size,FD);lines=wrap(x,name,W-160);if(lines.length<=2&&lines.every(l=>x.measureText(l).width<=W-160))break}
+ if(lines.length>2){lines=lines.slice(0,2);lines[1]=clip(x,lines[1]+"…",W-160)}
+ x.fillStyle=S.ink;y+=size*1.02;lines.forEach((l,i)=>{x.fillText(l,80,y+i*size*1.0)});y+=(lines.length-1)*size*1.0;
+ // the sentence
+ font(700,46,FT);x.fillStyle=S.ink;x.globalAlpha=.95;
+ const sent=`You're bringing ${kids===1?"a child from a public school":kids+" children from public schools"} to Toto Eve 2027. Thank you for giving them a day to dream.`;
+ const sl=wrap(x,sent,W-170);y+=88;sl.forEach((l,i)=>x.fillText(l,80,y+i*60));x.globalAlpha=1;
+ return c;
+ function wrap(cx,t,max){const ws=t.split(/\s+/),out=[];let cur="";ws.forEach(w=>{const tr=cur?cur+" "+w:w;if(cx.measureText(tr).width>max&&cur){out.push(cur);cur=w}else cur=tr});if(cur)out.push(cur);return out}
+ function clip(cx,t,max){while(cx.measureText(t).width>max&&t.length>2)t=t.slice(0,-2)+"…";return t}
+}
+function sticker(x,cx,cy,r,S,label,kids,FD){
+ x.save();x.translate(cx,cy);x.rotate(.17);
+ x.fillStyle="rgba(0,0,0,.18)";x.beginPath();x.arc(6,10,r,0,7);x.fill();
+ x.fillStyle=S.acc;x.beginPath();x.arc(0,0,r,0,7);x.fill();
+ x.strokeStyle=S.accInk;x.globalAlpha=.35;x.lineWidth=3;x.setLineDash([2,9]);x.lineCap="round";x.beginPath();x.arc(0,0,r-60,0,7);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+ // text around the ring
+ const ring=`${label} ✦ Toto Eve 2027 ✦ `,R=r-30;x.fillStyle=S.accInk;x.textAlign="center";x.textBaseline="middle";
+ x.font=`600 30px ${FD}`;const w30=[...ring].reduce((s,ch)=>s+x.measureText(ch).width,0),fs=Math.max(22,Math.min(38,30*(2*Math.PI*R*.86)/w30));x.font=`600 ${fs}px ${FD}`;
+ const total=[...ring].reduce((s,ch)=>s+x.measureText(ch).width,0),k=(2*Math.PI*R)/total;let a=-Math.PI/2;
+ [...ring].forEach(ch=>{const w=x.measureText(ch).width*k;x.save();x.rotate(a+w/(2*R)+Math.PI/2);x.translate(0,-R);x.fillText(ch,0,0);x.restore();a+=w/R});
+ x.font=`700 ${kids>9?92:104}px ${FD}`;x.fillText(String(kids),0,-10);
+ x.font=`600 30px ${FD}`;x.fillText(kids===1?"child":"children",0,52);
+ x.restore();x.textAlign="left";x.textBaseline="alphabetic"}
+function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function hexA(h,a){const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return `rgba(${v[0]},${v[1]},${v[2]},${a})`}
+
 /* drawing */
-const flow=()=>W.mode==="list"?[{t:"Upload your list",h:"Your reference: "+W.ref,go:"Send the list",v:()=>{W.f.listLater="Upload it now";return listChoice()},c:()=>listCheck()}]:FLOWS[W.g]||[];
-function draw(){const F=flow(),scr=W.mode==="who"?null:W.mode==="pay"||W.mode==="done"?null:F[W.i];
- const total=F.length+(W.mode==="list"?0:pays()?1:0);
- $("#wBack").hidden=W.mode==="who"||W.mode==="done"||W.mode==="list"||W.busy||(W.mode==="pay"&&!!W.ref);
- const n=W.mode==="who"?0:W.mode==="pay"?F.length+1:W.mode==="done"?total:W.i+1;
+const flow=()=>W.mode==="list"?[{t:"Upload your list",h:"Your reference: "+W.ref,go:"Send the list",v:()=>{W.f.listLater="Upload it now";return listChoice()},c:()=>listCheck()}]:W.g==="sponsor"?(isCo()?COMPANY:PERSON):FLOWS[W.g]||[];
+const val=v=>typeof v==="function"?v():v;
+function whoView(){
+ return `<div class="door"><span class="ic">${ic("cap")}</span><div><b>Are you a school?</b><small>Toto Eve is free for pupils and their teachers.</small></div><button type="button" class="btn" data-g="school">Register your school</button></div>
+ <div class="tiers">${Object.entries(TIERS).map(([k,t])=>`<article class="tier${k==="family"?" feat":""}${k==="company"?" dark":""}" style="--c:${k==="company"?"#F4B12A":t.col};--ci:${k==="company"?"#15284B":t.ink};--cl:${t.cl};--cd:${t.cd}"><span class="chip">${t.chip}</span><h3>${esc(t.name)}</h3><p class="price">${fmt(t.amt)}</p><p class="what">${t.what}</p><p class="ty">Your thank-you</p><ul>${t.perks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn" data-tier="${k}">${t.chip}</button></article>`).join("")}</div>
+ <button type="button" class="guest" data-g="guest">I have an invitation</button>`}
+function draw(){const F=flow(),scr=["who","give","wait","done"].includes(W.mode)?null:F[W.i];
+ $("#wiz").classList.toggle("open",W.mode==="who");
+ const total=F.length+(W.g==="sponsor"&&W.mode!=="list"?1:0);
+ $("#wBack").hidden=["who","done","list","wait","give"].includes(W.mode)||W.busy;
+ const n=W.mode==="give"||W.mode==="wait"?total:W.mode==="done"?total:W.i+1;
  $("#wStep").textContent=W.mode==="who"?"Start":W.mode==="done"?"Done":`Step ${n} of ${total}`;
  $("#wBar").style.width=(W.mode==="who"?6:W.mode==="done"?100:Math.max(8,n/total*100))+"%";
  let h;
- if(W.mode==="who")h=`<h3>Who is registering?</h3><p class="hint">Tap one to start.</p><div class="who">${["school","family","company","organisation"].map(k=>{const g=GROUPS[k];return `<button type="button" class="${k==="school"?"pri":""}" data-g="${k}" style="--c:${g.c}"><span class="ic">${ic(g.ic)}</span><b>${g.name}</b><small>${g.sub}</small></button>`}).join("")}</div><button type="button" class="guest" data-g="guest">I have an invitation</button>`;
- else if(W.mode==="pay")h=payView();
+ if(W.mode==="who")h=whoView();
+ else if(W.mode==="give")h=giveView();
+ else if(W.mode==="wait")h=waitView();
  else if(W.mode==="done")h=doneView();
- else h=`<h3>${esc(scr.t)}</h3>${scr.h?`<p class="hint">${esc(scr.h)}</p>`:""}<p class="err" id="topErr" role="alert">${W.err._?esc(W.err._):""}</p>${scr.v()}<div class="wfoot"><button type="button" class="btn bm" id="wNext" ${W.busy?"disabled":""}>${W.busy?"Sending…":esc(scr.go||"Next")}</button></div>`;
- body.innerHTML=`<div class="screen${W.dir<0?" rev":""}">${h}</div>`;
+ else{const go=val(scr.go);h=`<h3>${esc(val(scr.t))}</h3>${scr.h?`<p class="hint">${esc(val(scr.h))}</p>`:""}<p class="err" id="topErr" role="alert">${W.err._?esc(W.err._):""}</p>${scr.v()}<div class="wfoot"><button type="button" class="btn bm" id="wNext" ${W.busy?"disabled":""}>${W.busy?"Saving…":esc(go||"Next")}</button></div>`}
+ body.innerHTML=W.mode==="who"?h:`<div class="screen${W.dir<0?" rev":""}">${h}</div>`;
  const bad=body.querySelector(".bad .in,.in.bad,.ticks .bad input");if(bad&&Object.keys(W.err).length)bad.focus({preventScroll:false});
+ if(W.mode==="done"&&W.g==="sponsor")teaser();
 }
 const go=(d)=>{W.dir=d;W.err={};draw();const r=$("#wiz").getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-90,behavior:reduce?"auto":"smooth"})};
-const DEF={family:{children:1,kits:0},school:{pupilsPlanned:45},company:{families:10,kitsAll:"No"},organisation:{children:20},guest:{}};
-const start=g=>{Object.assign(W,{g,i:0,f:{...DEF[g]},people:[],pupils:[],file:null,issues:[],warns:[],err:{},ref:"",sent:null,mode:"reg",paid:false});go(1)};
+const DEF={school:{pupilsPlanned:45},sponsor:{nA:1,nC:1,kidsCo:10},guest:{}};
+const start=(g,t)=>{Object.assign(W,{g,i:0,f:{...DEF[g],...(t?{tier:t,nC:TIERS[t].c||1}:{})},people:[],adults:[],pupils:[],file:null,issues:[],warns:[],err:{},ref:"",sent:null,mode:"reg",paid:false,poster:null,payAmount:0,kids:0});go(1)};
 
-/* payment */
-function payView(){const a=W.payAmount||amount(),m=CONFIG.momo,dial=m.code?m.dial.replace("{code}",m.code).replace("{amount}",a):"";
- if(!m.code)return `<h3>Last step: payment</h3><p class="hint">Your place is saved. To confirm it, pay ${fmt(a)}.</p><div class="pay"><div class="amt">${fmt(a)}</div><p style="margin-top:10px;color:#fff">We email you the MoMo payment details within 24 hours. Use your reference <b>${esc(W.ref)}</b> when you pay.</p></div><div class="wfoot"><button type="button" class="btn bm" data-fin="later">Finish</button></div>`;
- return `<h3>Last step: pay with MoMo</h3><p class="hint">Your place is saved as <b>${esc(W.ref)}</b>. Pay now to confirm it.</p>
- <div class="pay"><div class="amt">${fmt(a)}</div><ol><li><span>Tap the button below, or dial <span class="code">${esc(dial)}</span> <button type="button" class="copyb" data-copy="${esc(dial)}">Copy</button></span></li><li><span>Check that the name on your screen is <b>${esc(m.name||"Cirq 360")}</b>.</span></li><li><span>Enter <b>${a.toLocaleString("en-US")}</b> as the amount, then your PIN.</span></li></ol><a class="btn bg" href="tel:${encodeURIComponent(dial)}">${ic("phone")}Pay with MoMo</a></div>
- ${inp("txn","Transaction ID from your MoMo message",{ph:"For example 12345678901",hint:"It is in the text message MoMo sends you after paying."})}${inp("payPhone","Phone number you paid from",{t:"tel"})}
- <p class="err" role="alert">${W.err._?esc(W.err._):""}</p>
- <div class="wfoot"><button type="button" class="btn bm" id="wPaid" ${W.busy?"disabled":""}>${W.busy?"Sending…":"I have paid"}</button><button type="button" class="link" data-fin="later">I'll pay later</button>${W.g==="company"?`<button type="button" class="link" data-fin="invoice">Send us an invoice</button>`:""}</div>`}
+/* giving: Chango plugs in here (CONFIG.chango.live) */
+function giveView(){const t=tier(),a=W.payAmount||amount(),n=W.kids||kidsN();
+ let h=`<h3>${W.ref&&W.sent?"Last step: your gift":"Your gift"}</h3><p class="hint">Your place is saved as <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:${t.col};--ci:${t.ink}"><small>${esc(t.name)}</small><div class="amt">${fmt(a)}</div><p>Brings ${kidsTxt(n)} to Toto Eve.</p></div>`;
+ if(CONFIG.chango.live)return h+chips("gm","How would you like to give?",["Mobile money","Card"])+(W.f.gm==="Mobile money"?inp("gphone","Mobile money number",{t:"tel"}):"")+`<p class="err" role="alert">${W.err._?esc(W.err._):""}</p><div class="wfoot"><button type="button" class="btn bm" id="wGive" ${W.busy?"disabled":""}>${W.busy?"Connecting to Chango…":"Give "+fmt(a)}</button><button type="button" class="link" data-fin="later">Give later</button></div>`;
+ const msg=encodeURIComponent(`Hello Toto Eve, I would like to give my ${t.name} sponsorship today (${fmt(a)}). My reference is ${W.ref}.`);
+ return h+`<div class="soon"><b>Online giving with Chango opens very soon</b><p>Thank you for your patience. We will email you${W.mail?` at <b>${esc(W.mail)}</b>`:""} as soon as it is ready.</p><p>Want to give today? Call or WhatsApp us and we will help you right away.</p><div class="ways2"><a class="btn bn" href="tel:${TEL}">${ic("phone")}Call ${esc(CONFIG.phone)}</a><a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${ic("chat")}WhatsApp us</a></div></div><div class="wfoot"><button type="button" class="btn bm" data-fin="later">Finish</button></div>`}
+const waitView=()=>`<div class="done"><div class="spin" aria-hidden="true"></div><h3 style="margin-top:20px">Check your phone</h3><p class="hint" style="margin-top:10px">Approve ${fmt(W.payAmount||amount())} with your PIN. This page updates by itself.</p></div>`;
 
 /* done */
-function doneView(){const g=W.g,f=W.f,mail=f.email||W.mail||"";let title="You're registered!",L=[];
- if(W.mode==="done"&&W.listDone){title="List received!";L=[`${W.pupils.length} names saved for ${esc(W.ref)}`,"We'll call you if anything needs fixing"]}
+function doneView(){const g=W.g,f=W.f,mail=f.email||W.mail||"";let title="You're registered!",L=[],extra="";
+ if(W.listDone){title="List received!";L=[`${W.pupils.length} names saved for ${esc(W.ref)}`,"We'll call you if anything needs fixing"]}
  else if(g==="school"){title="Your school is registered!";L=["Bring: school uniform, your teachers and your school bus",f.listLater==="Later"?"Upload the pupil list from the link in your email, by 21 December":`${W.pupils.length} pupils on your list`,"We confirm your place by phone or email"]}
- else if(g==="organisation"){L=["We call you to confirm seats and any contribution",f.listLater==="Later"?"Upload the children list from the link in your email":`${W.pupils.length} children on your list`]}
  else if(g==="guest"){title=f.attending&&f.attending.startsWith("Yes")?"See you there!":"Thank you for letting us know";L=["Your seat details come by email"]}
- else{title=W.paid?"Thank you! Payment sent":"Your place is saved";L=W.paid?["We check your payment and email your receipt","Show your reference at the gate on 28 December"]:W.invoice?["We email your invoice within one working day","Your seats are confirmed when payment arrives"]:["Pay any time with the MoMo details in your email","Your place is confirmed when payment arrives"]}
- return `<div class="done"><div class="ok">${ic("check")}</div><h3 style="margin-top:18px">${esc(title)}</h3><p class="hint" style="margin-top:12px">Your reference number</p><div class="ref" id="refv">${esc(W.ref)}</div><div><button type="button" class="link" data-copy="${esc(W.ref)}">Copy it</button></div><ul>${L.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}${mail?`<li>${ic("mail")}<span>We sent everything to <b>${esc(mail)}</b>. Check your spam folder if you don't see it.</span></li>`:""}</ul>${(!CONFIG.submitUrl&&PREVIEW)?`<p class="note">Preview: on the live website this is saved in the Google Sheet and the email is sent. Nothing was saved here.</p>`:""}<div class="wfoot" style="justify-content:center"><button type="button" class="btn bn" data-again="1">Register someone else</button></div></div>`}
+ else if(g==="sponsor"){const nm=isCo()?f.company:first(f.fullName),n=W.kids||kidsN();
+  title=W.paid?`Thank you${nm?", "+nm:""}!`:`Thank you${nm?", "+nm:""}! Your place is saved`;
+  L=W.paid?[`Your gift brings ${kidsTxt(n)} to Toto Eve`,"Your receipt is on its way to your email"]:[`Your gift: ${fmt(W.payAmount||amount())} for ${kidsTxt(n)}`,CONFIG.chango.live?"Give any time from the link in your email":"We email you as soon as online giving opens. To give today, call or WhatsApp us","Your thank-you poster comes by email once your gift is in"];
+  extra=`<div id="tz"></div>`}
+ return `<div class="done"><div class="ok">${ic("check")}</div><h3 style="margin-top:18px">${esc(title)}</h3><p class="hint" style="margin-top:12px">Your reference number</p><div class="ref" id="refv">${esc(W.ref)}</div><div><button type="button" class="link" data-copy="${esc(W.ref)}">Copy it</button></div>${extra}<ul>${L.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}${mail?`<li>${ic("mail")}<span>We sent everything to <b>${esc(mail)}</b>. Check your spam folder if you don't see it.</span></li>`:""}</ul>${(!CONFIG.submitUrl&&PREVIEW)?`<p class="note">Preview: on the live website this is saved in the Google Sheet and the email is sent. Nothing was saved here.</p>`:""}<div class="wfoot" style="justify-content:center"><button type="button" class="btn bn" data-again="1">Register someone else</button></div></div>`}
+/* the poster preview on the done screen: open after the gift, blurred until then */
+function posterData(){return W.poster||{name:isCo()?(W.f.company||""):(W.f.fullName||""),tier:W.f.tier||"friend",kids:W.kids||kidsN()}}
+async function teaser(){const box=$("#tz");if(!box)return;const open=W.paid||PREVIEW;
+ try{const c=await makePoster(posterData());if(!$("#tz"))return;const url=c.toDataURL("image/jpeg",.7);
+  box.innerHTML=open?`<button type="button" class="teaser" data-poster="1" aria-label="Open your thank-you poster"><img src="${url}" alt="Your thank-you poster"><span>${ic("share")}${W.paid?"Open your poster":"Preview your poster"}</span></button>`:`<div class="teaser lock"><img src="${url}" alt=""><span>${ic("lock")}Unlocks when your gift is in</span></div>`}
+ catch(x){box.innerHTML=""}}
 
 /* sending */
 const newRef=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=new Uint8Array(4);crypto.getRandomValues(b);return "TE27-"+GROUPS[W.g].code+"-"+[...b].map(x=>A[x%A.length]).join("")};
@@ -717,29 +858,38 @@ async function post(payload){
  payload.rid=payload.rid||rid();let last;
  for(let a=0;a<3;a++){let j=null;
   try{const r=await fetch(CONFIG.submitUrl,{method:"POST",body:JSON.stringify(payload)});j=await r.json()}catch(x){last=x}
-  if(j){if(j.ok)return j;if(!/busy|Server error/.test(j.error||""))throw new Error(j.error||"save");last=new Error(j.error)}
+  if(j){if(j.ok)return j;if(!/busy|Server error/.test(j.error||""))throw Object.assign(new Error(j.error||"save"),{server:true});last=new Error(j.error)}
   if(a<2)await sleep(2500*(a+1))}
  throw last||new Error("save")}
-const failMsg=x=>x.message==="off"?"Online registration is not switched on yet. Please call or WhatsApp +250 789 914 381 and we will register you.":"We could not send it. Check your internet and try again, or call +250 789 914 381.";
+const failMsg=x=>x.message==="off"?`Online registration is not switched on yet. Please call or WhatsApp ${CONFIG.phone} and we will register you.`:x.server?x.message:`We could not send it. Check your internet and try again, or call ${CONFIG.phone}.`;
 async function register(){
  const f={};for(const k in W.f){const v=W.f[k];f[k]=typeof v==="string"?v.trim():v}
  ["phone","headPhone","driverPhone"].forEach(k=>{if(f[k])f[k]=telNorm(f[k])});
- if(W.g==="family")f.kits=String(f.kits||0);if(W.g==="company")f.kits=W.f.kitsAll==="Yes"?String(f.families):"0";
+ const sp=W.g==="sponsor";
+ if(sp){f.coming=coming()?"Yes":"No";if(isCo()){f.kidsCo=String(kidsN());f.wall=f.wall||f.company}else if(f.tier==="champion")f.wall=f.wall||f.fullName;else delete f.wall;delete f.nA;delete f.nC;if(!isCo())delete f.kidsCo}
  const ref=newRef();
  const payload={action:"register",ref,group:W.g,submittedAt:new Date().toISOString(),fields:f,amount:amount(),
-  people:W.people.filter(p=>String(p.name||"").trim()).map(p=>({name:String(p.name).trim(),phone:telNorm(p.phone),age:p.age||""})),
+  people:(sp&&!coming())?[]:W.people.filter(p=>String(p.name||"").trim()).map(p=>({name:String(p.name).trim(),phone:telNorm(p.phone),age:p.age||""})),
+  adults:sp&&coming()&&!isCo()?W.adults.map(p=>String(p.name||"").trim()).filter(Boolean):[],
   pupils:W.pupils.map(({bad,...p})=>({...p,phone:telNorm(p.phone)})),file:W.f.listLater==="Upload it now"?W.file:null};
  W.busy=true;draw();
  try{await post(payload)}catch(x){W.busy=false;W.err={_:failMsg(x)};draw();return}
  W.busy=false;W.ref=ref;W.sent=payload;W.mail=f.email;
- if(pays()&&amount()>0){W.mode="pay";W.payAmount=amount();go(1)}else{W.mode="done";go(1);party()}}
-async function paid(method){
- const E={};if(method==="momo"){if(String(W.f.txn||"").replace(/\s/g,"").length<6)E.txn="Write the transaction ID from the MoMo message.";if(!telOk(W.f.payPhone))E.payPhone="Write the phone number you paid from.";}
+ if(sp){W.mode="give";W.payAmount=amount();W.kids=kidsN();go(1)}else{W.mode="done";go(1);party()}}
+/* Chango, once switched on: the script starts the payment, then we wait for Chango's confirmation */
+async function give(){const E={};if(!W.f.gm)E.gm="Choose one.";else if(W.f.gm==="Mobile money"&&!telOk(W.f.gphone))E.gphone="Write the mobile money number to charge.";
  if(Object.keys(E).length){W.err=E;draw();return}
- W.busy=true;draw();
- try{await post({action:"payment",ref:W.ref,method,txn:String(W.f.txn||"").trim(),phone:telNorm(W.f.payPhone),amount:W.payAmount||amount(),email:W.mail||W.f.email||""})}
+ W.busy=true;draw();let r;
+ try{r=await post({action:"give",ref:W.ref,method:W.f.gm==="Card"?"card":"momo",phone:telNorm(W.f.gphone),back:location.origin+location.pathname})}
  catch(x){W.busy=false;W.err={_:failMsg(x)};draw();return}
- W.busy=false;W.paid=method==="momo";W.invoice=method==="invoice";W.mode="done";go(1);party()}
+ W.busy=false;
+ if(r.checkoutUrl){location.href=r.checkoutUrl;return}
+ W.mode="wait";go(1);watch()}
+async function watch(){
+ for(let k=0;k<45;k++){await sleep(k?4000:2500);let s;try{s=await post({action:"give_status",ref:W.ref})}catch(x){continue}
+  if(s.paid){W.paid=true;W.poster=s.poster||null;if(s.poster){W.f.tier=s.poster.tier;W.kids=s.poster.kids}W.mode="done";go(1);party();return}
+  if(s.failed){W.mode="give";go(-1);W.err={_:"The payment did not go through. Try again, or call us."};draw();return}}
+ W.mode="give";go(-1);W.err={_:"We are still waiting for Chango to confirm. If you approved it, your thank-you email arrives shortly."};draw()}
 async function sendList(){
  const E=listCheck();if(Object.keys(E).length){W.err=E;draw();return}
  W.busy=true;draw();
@@ -750,56 +900,83 @@ async function sendList(){
 /* events */
 const wiz=$("#wiz");
 wiz.addEventListener("click",ev=>{const t=ev.target;
+ const tb=t.closest("[data-tier]");if(tb){start("sponsor",tb.dataset.tier);return}
  const g=t.closest("[data-g]");if(g){start(g.dataset.g);return}
- if(t.closest("#wBack")){if(W.mode==="pay"){W.mode="reg";W.i=flow().length-1;go(-1);return}if(W.i>0){W.i--;go(-1)}else{W.mode="who";go(-1)}return}
- const c=t.closest("[data-chip]");if(c){W.f[c.dataset.chip]=c.dataset.v;delete W.err[c.dataset.chip];if(c.dataset.chip==="listLater"){W.err={};}draw();return}
+ if(t.closest("#wBack")){if(W.i>0){W.i--;go(-1)}else{W.mode="who";go(-1)}return}
+ const c=t.closest("[data-chip]");if(c){W.f[c.dataset.chip]=c.dataset.v;delete W.err[c.dataset.chip];if(c.dataset.chip==="listLater"||c.dataset.chip==="coming")W.err={};draw();body.querySelector(".screen").style.animation="none";return}
  const st=t.closest("[data-st]");if(st){const k=st.dataset.st,b=st.closest(".stepper"),min=+b.dataset.min,max=+b.dataset.max;W.f[k]=Math.min(max,Math.max(min,(+W.f[k]||0)+(+st.dataset.d)));
-  if(k==="children"&&W.g==="family"&&+W.f.kits>+W.f.children)W.f.kits=W.f.children;
-  if((k==="pupilsPlanned"||k==="children")&&W.g!=="family")W.people=[];
-  const sc=body.querySelector(".screen");draw();body.querySelector(".screen").style.animation="none";return}
+  if(k==="pupilsPlanned")W.people=[];
+  draw();body.querySelector(".screen").style.animation="none";return}
  if(t.closest("[data-add]")){W.people.push({});delete W.err.rows;draw();body.querySelector(".screen").style.animation="none";const ins=body.querySelectorAll('[data-k="name"]');ins[ins.length-1].focus();return}
  const rm=t.closest("[data-rm]");if(rm){W.people.splice(+rm.dataset.rm,1);draw();body.querySelector(".screen").style.animation="none";return}
  if(t.closest("#wNext")){const F=flow(),E=F[W.i].c();if(Object.keys(E).length){W.err=E;draw();body.querySelector(".screen").style.animation="none";return}
   if(W.mode==="list"){sendList();return}
   if(W.i<F.length-1){W.i++;go(1)}else register();return}
- if(t.closest("#wPaid")){paid("momo");return}
- const fin=t.closest("[data-fin]");if(fin){if(fin.dataset.fin==="invoice")paid("invoice");else{W.mode="done";go(1);party()}return}
+ if(t.closest("#wGive")){give();return}
+ if(t.closest("[data-fin]")){W.mode="done";go(1);party();return}
+ if(t.closest("[data-poster]")){openPoster(posterData());return}
  const cp=t.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>{cp.textContent="Copied"}).catch(()=>{});return}
- if(t.closest("[data-again]")){W.mode="who";W.ref="";history.replaceState(null,"",location.pathname+location.hash);go(-1)}
+ if(t.closest("[data-again]")){W.mode="who";W.g=null;W.ref="";W.paid=false;W.poster=null;history.replaceState(null,"",location.pathname+location.hash);go(-1)}
 });
 wiz.addEventListener("input",ev=>{const t=ev.target;
- if(t.dataset.f&&t.type!=="checkbox"&&t.type!=="file"){W.f[t.dataset.f]=t.value;const w=t.closest(".fld");if(w&&w.classList.contains("bad")){w.classList.remove("bad");const m=w.querySelector(".err");m&&m.remove();delete W.err[t.dataset.f]}}
- if(t.dataset.r!==undefined){W.people[+t.dataset.r][t.dataset.k]=t.value;t.classList.remove("bad")}});
+ if(t.dataset.f&&t.type!=="checkbox"&&t.type!=="file"){W.f[t.dataset.f]=t.value;const w=t.closest(".fld");if(w&&w.classList.contains("bad")){w.classList.remove("bad");const m=w.querySelector(".err");m&&m.remove();delete W.err[t.dataset.f]}
+  if(t.dataset.f==="fullName"&&W.adults[0]&&!W.adults[0].edited)W.adults[0].name=t.value}
+ if(t.dataset.r!==undefined){W.people[+t.dataset.r][t.dataset.k]=t.value;t.classList.remove("bad")}
+ if(t.dataset.ad!==undefined){W.adults[+t.dataset.ad].name=t.value;W.adults[+t.dataset.ad].edited=1;t.classList.remove("bad")}});
 wiz.addEventListener("change",ev=>{const t=ev.target;
  if(t.type==="checkbox"&&t.dataset.f){W.f[t.dataset.f]=t.checked;t.closest("label").classList.remove("bad")}
  if(t.tagName==="SELECT"&&t.dataset.f)W.f[t.dataset.f]=t.value;
  if(t.tagName==="SELECT"&&t.dataset.r!==undefined)W.people[+t.dataset.r][t.dataset.k]=t.value;
  if(t.id==="file"&&t.files&&t.files[0])readList(t.files[0])});
-wiz.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.matches("input.in")){ev.preventDefault();const b=$("#wNext")||$("#wPaid");b&&b.click()}});
+wiz.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.matches("input.in")){ev.preventDefault();const b=$("#wNext")||$("#wGive");b&&b.click()}});
+/* buttons elsewhere on the page that open a flow directly */
+document.addEventListener("click",ev=>{const a=ev.target.closest("a[data-start]");if(!a)return;ev.preventDefault();setMenu(false);start(a.dataset.start);setTimeout(()=>$("#register").scrollIntoView({behavior:reduce?"auto":"smooth"}),30)});
 
-/* links from the confirmation email: ?ref=…&pay=AMOUNT or ?ref=…&list=1 */
+/* links from emails:
+   ?ref=…&list=1            upload the pupil list (schools)
+   ?ref=…&give=AMOUNT&t=…&n=…  give for a saved sponsorship (sent once Chango is live)
+   ?ref=…&gave=1            back from Chango's checkout page
+   ?thanks=REF&k=KEY         the thank-you poster, after the gift is confirmed */
 const QS=new URLSearchParams(location.search),qref=(QS.get("ref")||"").toUpperCase();
-if(/^TE27-(SCH|FAM|ORG|COM|VIP)-[A-Z0-9]{4,6}$/.test(qref)){const code=qref.split("-")[1],g=Object.keys(GROUPS).find(k=>GROUPS[k].code===code);
- Object.assign(W,{g,ref:qref,f:{},mail:QS.get("e")||"",people:[],pupils:[]});
+if(/^TE27-(SCH|ORG|SPN)-[A-Z0-9]{4,6}$/.test(qref)){const code=qref.split("-")[1],g=Object.keys(GROUPS).find(k=>GROUPS[k].code===code);
+ Object.assign(W,{g,ref:qref,f:{},mail:QS.get("e")||"",people:[],adults:[],pupils:[]});
  if(QS.get("list")&&(g==="school"||g==="organisation"))W.mode="list";
- else if(QS.get("pay")&&+QS.get("pay")>0){W.mode="pay";W.payAmount=+QS.get("pay")}
+ else if(g==="sponsor"&&(QS.get("give")||QS.get("gave"))){W.f.tier=TIERS[QS.get("t")]?QS.get("t"):"friend";W.payAmount=+QS.get("give")||0;W.kids=+QS.get("n")||0;
+  if(QS.get("gave")){W.mode="wait";setTimeout(watch,50)}else W.mode="give"}
  else W.mode="who";
  setTimeout(()=>$("#register").scrollIntoView(),300)}
 else W.mode="who";
 draw();
+
+/* thank-you poster window */
+const pst=$("#pst");let pstBlob=null,pstUrl="";
+const pstFile=()=>new File([pstBlob],"Toto-Eve-2027-thank-you.jpg",{type:"image/jpeg"});
+function pstOpen(){try{if(!pst.open)pst.showModal()}catch(x){pst.setAttribute("open","")}}
+function pstMsg(t){pstOpen();$("#pstBox").innerHTML=`<p class="pstwait" style="padding:20px;text-align:center">${esc(t)}</p>`;$("#pstShare").hidden=true;$("#pstSave").hidden=true}
+async function openPoster(d){pstOpen();$("#pstBox").innerHTML='<p class="pstwait">Making your poster…</p>';$("#pstShare").hidden=true;$("#pstSave").hidden=true;
+ try{const c=await makePoster(d);pstBlob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("blob")),"image/jpeg",.92));
+  if(pstUrl)URL.revokeObjectURL(pstUrl);pstUrl=URL.createObjectURL(pstBlob);
+  $("#pstBox").innerHTML=`<img src="${pstUrl}" alt="Thank-you poster for ${esc(d.name)}, ${esc((TIERS[d.tier]||TIERS.friend).name)}">`;
+  $("#pstSave").href=pstUrl;$("#pstSave").hidden=false;
+  $("#pstShare").hidden=!(navigator.canShare&&navigator.canShare({files:[pstFile()]}));
+ }catch(x){pstMsg("We could not make the poster. Close this and try again.")}}
+$("#pstShare").onclick=async()=>{if(!pstBlob)return;try{await navigator.share({files:[pstFile()],text:`I'm sponsoring children at Toto Eve 2027, BK Arena. Join me: ${CONFIG.site} #TotoEve2027`})}catch(x){}};
+$("#pstClose").onclick=()=>pst.close();pst.addEventListener("click",ev=>{if(ev.target===pst)pst.close()});
+{const th=(QS.get("thanks")||"").toUpperCase(),demo=QS.get("poster");
+ if(/^TE27-SPN-[A-Z0-9]{4,6}$/.test(th)){
+  if(!CONFIG.submitUrl)pstMsg("Posters open on the live website.");
+  else(async()=>{pstMsg("Finding your poster…");
+   try{const r=await fetch(`${CONFIG.submitUrl}?action=poster&ref=${encodeURIComponent(th)}&k=${encodeURIComponent(QS.get("k")||"")}`);const j=await r.json();
+    if(j.ok&&j.poster)openPoster(j.poster);else pstMsg(j.error||"We could not find your poster.")}
+   catch(x){pstMsg("We could not load your poster. Check your internet and open the link again.")}})()}
+ else if(PREVIEW&&TIERS[demo])openPoster({name:QS.get("name")||"Aline Uwase",tier:demo,kids:+QS.get("kids")||TIERS[demo].kids})}
+
 
 /* confetti on success */
 function party(){if(reduce)return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const x=c.getContext("2d"),D=devicePixelRatio||1;c.width=innerWidth*D;c.height=innerHeight*D;x.scale(D,D);
  const col=["#C81E6A","#F4B12A","#4FA3FF","#14A37F","#FFFFFF"],P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*360,s:5+Math.random()*7,c:col[Math.random()*5|0]}));let t=0;
  (function f(){x.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=8;x.save();x.translate(p.x,p.y);x.rotate(p.r*Math.PI/180);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++t<120)requestAnimationFrame(f);else c.remove()})()}
 
-/* donate */
-const AM=[5000,10000,30000,50000,100000,"Other"];let amt=50000;
-const dTxt=()=>{const v=amt||0,m=Math.floor(v/5000);let t;if(v>=50000)t=`brings ${Math.floor(v/50000)} child${v>=100000?"ren":""} and a guardian: travel, meals and activities.`;else if(v>=30000)t="gives a child a School Kit for January.";else if(m>=1)t=`feeds ${m} child${m>1?"ren":""} for the day.`;else t="Every amount helps.";$("#dAmt").textContent=fmt(v);$("#dTxt").textContent=v?"Your gift "+t:t};
-const dRender=()=>{$("#amts").innerHTML=AM.map(a=>`<button type="button" data-a="${a}" aria-pressed="${a==="Other"?!AM.includes(amt):a===amt}">${a==="Other"?"Other":fmt(a).replace("RWF ","")}</button>`).join("");dTxt()};
-$("#amts").addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;$("#other").classList.toggle("on",a==="Other");if(a==="Other"){amt=parseInt($("#otherIn").value.replace(/\D/g,""))||0;setTimeout(()=>$("#otherIn").focus(),0)}else amt=+a;dRender()});
-$("#otherIn").addEventListener("input",ev=>{amt=parseInt(ev.target.value.replace(/\D/g,""))||0;dTxt()});dRender();
-const dBtn=$("#dBtn");if(CONFIG.donate){dBtn.href=CONFIG.donate;dBtn.target="_blank";dBtn.rel="noopener"}else{dBtn.addEventListener("click",ev=>{ev.preventDefault();$("#note").classList.add("on");$("#help").scrollIntoView({behavior:"smooth"})});$("#note").classList.add("on")}
 
 /* photo wall + lightbox */
 const PH=[["past-crowd.jpg","Children cheering at Toto Eve with the City of Kigali"],["past-cheering.jpg","In the stands. Photo ©2022 IGIHE"],["past-stage.jpg","A singer on stage for the children"],["past-stand.jpg","Clapping in school uniform. Photo ©2022 IGIHE"],["past-community.jpg","Gift bags at a community celebration"],["past-facepaint.jpg","Face paint and smiles. Photo ©2022 IGIHE"],["career-village-3d.jpg","Coming this year: the Career Village (3D drawing)"]];
@@ -810,8 +987,20 @@ $("#wall").addEventListener("click",ev=>{const b=ev.target.closest("[data-i]");i
 $("#lbPrev").onclick=()=>show(li-1);$("#lbNext").onclick=()=>show(li+1);$("#lbClose").onclick=()=>lb.close();lb.addEventListener("click",ev=>{if(ev.target===lb)lb.close()});
 lb.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight")show(li+1);if(ev.key==="ArrowLeft")show(li-1)});
 
+
 /* questions */
-const FQ=[["Is it free?","Free for pupils who come with their school, and for their teachers. Families pay RWF 50,000 per Family Pass (one child and one adult), lunch included."],["Who can come?","Children aged 6 to 15: with their school, a parent, an organisation or a company."],["Can a child register?","Yes. A child can fill in the form with a grown-up's phone and email, because a grown-up comes along on the day."],["How do I pay?","With MTN MoMo, on the last step of the form. The confirmation email also explains how to pay later."],["My child's school is not registered.","Ask the head teacher to register here, or come with a Family Pass."],["How do children get there?","Schools and organisations use their own bus. Families come on their own. BK Arena is in Remera, Kigali."],["What should children wear and bring?","School groups wear school uniform. Bring your reference number. Food and water are provided."],["When does registration close?","21 December 2026, or earlier if seats run out. Schools come first."],["My child has a disability. Can they come?","Yes. Tell us on the form or call us so we can prepare."],["I cannot fill the form online.","Call or WhatsApp +250 789 914 381 and we register you by phone."]];
+const FQ=[["Is it free?","Free for schools: pupils and their teachers. Everyone else joins by sponsoring children from public schools, from RWF 30,000. Your sponsorship comes with seats for you and your child."],
+ ["What does my sponsorship pay for?","RWF 30,000 brings one child from a public school for the whole day: the school bus, meals, activities and their Passport to 2050."],
+ ["How do I give?","Online giving with Chango opens very soon, and we will email you when it does. To give today, call or WhatsApp "+CONFIG.phone+"."],
+ ["What do I get as a thank-you?","Seats for you and your child (as listed for your level), a thank-you poster to share on your story, and a certificate and photos from the day. Champions and companies also get their name on the Sponsors' Wall."],
+ ["Who can come?","Children aged 6 to 15: with their school, or with the adult named on a sponsorship."],
+ ["Can a child register?","Yes. A child can fill in the form with a grown-up's phone and email, because a grown-up comes along on the day."],
+ ["My child's school is not registered.","Ask the head teacher to register here, for free. You can also come with a sponsorship."],
+ ["How do children get there?","Schools come by bus. Sponsors and their children come on their own. BK Arena is in Remera, Kigali."],
+ ["What should children wear and bring?","School groups wear school uniform. Bring your reference number. Food and water are provided."],
+ ["When does registration close?","21 December 2026, or earlier if seats run out. Schools come first."],
+ ["My child has a disability. Can they come?","Yes. Tell us on the form or call us so we can prepare."],
+ ["I cannot fill the form online.","Call or WhatsApp "+CONFIG.phone+" and we register you by phone."]];
 $("#fqList").innerHTML=FQ.map(()=>`<details><summary></summary><p></p></details>`).join("");
 $$("#fqList details").forEach((d,i)=>{d.querySelector("summary").textContent=FQ[i][0];d.querySelector("p").textContent=FQ[i][1]});
 $("#q").addEventListener("input",ev=>{const w=ev.target.value.trim().toLowerCase();let n=0;$$("#fqList details").forEach((d,i)=>{const hit=!w||(FQ[i][0]+" "+FQ[i][1]).toLowerCase().includes(w);d.style.display=hit?"":"none";if(hit)n++;d.open=!!w&&hit});$("#none").style.display=n?"none":"block"});
