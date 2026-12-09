@@ -30,31 +30,40 @@ All settings are at the top of the script in `index.html`. Search for `const CON
 
 ## How registration works
 
-Toto Eve is free for schools. Everyone else joins by **sponsoring children from public schools**. RWF 30,000 brings one child for the whole day, and each level comes with seats as a thank-you:
+Toto Eve is free for schools. Everyone else joins **Fill the Arena**: they pick a badge, give, post their badge poster and tag three friends, who have 48 hours to do the same.
 
-| Level | Gift | Children sponsored | Thank-you |
+| Badge | Gift (RWF) | Children | Seats on the day |
 |---|---|---|---|
-| Toto Friend | RWF 30,000 | 1 | Seats for 1 adult + 1 child |
-| Toto Family | RWF 60,000 | 2 | Seats for 1 adult + 2 children |
-| Toto Champion | RWF 150,000 | 5 | Seats for 2 adults + up to 3 children, name on the Sponsors' Wall |
-| Company Sponsorship | RWF 300,000 per 10 children | 10, 20, 30… | Seats for 10 staff families per pack, company name on the Sponsors' Wall |
+| Toto Spark | 5,000 | a child's lunch | none |
+| Toto Buddy | 15,000 | half a child's day | none |
+| Toto Friend (Inshuti) | 30,000 | 1 | 1 adult + 1 child |
+| Toto Family (Umuryango) | 60,000 | 2 | 1 adult + 2 children |
+| Toto Champion | 150,000 | 5 | 2 adults + up to 3 children, Sponsors' Wall |
+| Toto Hero (Intwari) | 300,000 per 10 children | 10, 20… | 10 staff families per pack, Sponsors' Wall |
+| Bus Captain | 1,350,000 | 45 | 2 adults + 2 children, name on the bus window |
+| Arena Pillar (Inkingi) | 3,000,000 | 100 | 3 adults + 3 children, thanked from the stage |
+| Indatwa Circle | 15,000,000 | 500 | 5 adults + 5 children, stage and big screen |
+| Go beyond | any amount from 5,000 | 1 per 30,000 | the badge the amount reaches |
 
-All levels also get the Passport to 2050, a certificate and photos from the day, and a thank-you poster.
+1. The visitor taps **Register your school** (free), a badge, **Go beyond**, or "I have an invitation".
+2. They answer one short screen at a time. Badges without seats skip the "who is coming" screen.
+3. Their answers go into the **Sponsors** tab of the Google Sheet, and they get a confirmation email with their reference, such as `TE27-SPN-7K2P`.
+4. The last screen is the gift. Until Chango is connected, it says online giving opens very soon and offers Call and WhatsApp buttons.
 
-1. The visitor taps **Register your school** (free), one of the four levels, or "I have an invitation".
-2. They answer one short screen at a time: their details, who is coming on the day (or "I'm only sponsoring"), then a last check.
-3. Their answers go into the Google Sheet **Toto Eve 2027 · Registrations** (the **Sponsors** tab for sponsors), and they get a confirmation email with their reference number, such as `TE27-SPN-7K2P`.
-4. The last screen is the gift. Until Chango is connected, it says online giving opens very soon and offers Call and WhatsApp buttons (the WhatsApp message already includes their level, amount and reference).
-5. A blurred preview of their thank-you poster shows what they get once the gift is in.
+The amount, the number of children and the badge are always worked out by `Code.gs`, never taken from the browser.
 
-The amount saved is always worked out by `Code.gs` from the level, never taken from the browser.
+## The live board and the Wall of Badges
+
+The Fill the Arena section shows a seat map, seven unlocks on the way to a full arena (no money figures), the newest badges, this week's momentum and the Wall of Badges. Every minute the page asks `Code.gs` for the totals (`?action=stats`): children and badges from every **Confirmed** gift, plus the **Board** tab. Individuals show as first name and initial ("Aline U."); Champions and up show their Sponsors' Wall name. Type a name in **In honour of** on a Sponsors row to show "in honour of …".
+
+The **Board** tab has four settings: **Extra children** and **Extra badges** (gifts received another way), **Encore open** (TRUE shows the second goal, Toto School) and **Encore progress** (0 to 1). Changes show on the site within a minute.
 
 ## Confirm gifts and send thank-you posters
 
 1. Open the **Sponsors** tab.
 2. When a sponsor's money arrives (MoMo, bank or Chango), change **Gift status** to **Confirmed**. You can type the transaction ID in its column first.
-3. The sponsor gets a thank-you email straight away, with a **Get your thank-you poster** button.
-4. The poster opens on the website with their name, their level's colour and the number of children they sponsor. They can share it straight to WhatsApp or Instagram, or save it. Each poster link carries a private key, so only that sponsor's link opens their poster, and only after the gift is confirmed.
+3. The sponsor gets a thank-you email straight away, with a **Get your badge poster** button and a ready-made caption that passes the challenge on. Their badge joins the Wall of Badges and the live board within a minute.
+4. The poster opens on the website with their name, their badge medal and what their gift does. They can share it straight to WhatsApp or Instagram, or save it. Each poster link carries a private key, so only that sponsor's link opens their poster, and only after the gift is confirmed.
 
 Confirming the same row twice never sends a second email.
 

@@ -2,8 +2,11 @@
  * Toto Eve 2027 · registration receiver
  * Saves every registration from www.cirq360.com into the Google Sheet "Toto Eve 2027 · Registrations"
  * and sends each person a confirmation email. Schools register for free; everyone else sponsors children.
+ * Sponsors pick a Fill the Arena badge (Toto Spark RWF 5,000 up to Indatwa Circle) or their own amount.
  * When a sponsor's gift arrives, pick "Confirmed" in the Gift status column of the Sponsors tab:
- * the sponsor gets a thank-you email with a link to their personal thank-you poster.
+ * the sponsor gets a thank-you email with their badge poster and the challenge caption, and their
+ * name joins the Wall of Badges and the live board on the website (within a minute).
+ * The Board tab adds gifts received another way and switches on the second goal.
  * Online giving with Chango plugs in below (see "Chango") once their API details arrive.
  *
  * Setup (once, about 5 minutes, on a computer):
@@ -28,13 +31,35 @@ const PHONE = '+250 789 870 584';
 const SENDER_NAME = 'Toto Eve 2027';
 const MOMO = { code: '', name: '', dial: '*182*8*1*{code}#' };      // older pay-by-MoMo links only
 const CHANGO = { live: false };   // true once Chango is connected (see "Chango" below); set chango.live on the website too
-// Sponsorship levels. The website shows the same amounts; the amount saved is always worked out here.
+// Fill the Arena badges. The website shows the same amounts; the amount saved is always worked out here.
+// a / c: seats (adults / children) that come with the badge. wall: name goes on the Sponsors' Wall.
 const TIERS = {
-  friend: { name: 'Toto Friend', amount: 30000, kids: 1 },
-  family: { name: 'Toto Family', amount: 60000, kids: 2 },
-  champion: { name: 'Toto Champion', amount: 150000, kids: 5 },
-  company: { name: 'Company Sponsorship', amount: 300000, kids: 10 }
+  spark: { name: 'Toto Spark', amount: 5000, kids: 0, a: 0, c: 0 },
+  buddy: { name: 'Toto Buddy', amount: 15000, kids: 0, a: 0, c: 0 },
+  friend: { name: 'Toto Friend', amount: 30000, kids: 1, a: 1, c: 1 },
+  family: { name: 'Toto Family', amount: 60000, kids: 2, a: 1, c: 2 },
+  champion: { name: 'Toto Champion', amount: 150000, kids: 5, a: 2, c: 3, wall: 1 },
+  company: { name: 'Toto Hero', amount: 300000, kids: 10, a: 2, c: 3, wall: 1 },
+  bus: { name: 'Bus Captain', amount: 1350000, kids: 45, a: 2, c: 2, wall: 1 },
+  pillar: { name: 'Arena Pillar', amount: 3000000, kids: 100, a: 3, c: 3, wall: 1 },
+  circle: { name: 'Indatwa Circle', amount: 15000000, kids: 500, a: 5, c: 5, wall: 1 }
 };
+const OLD_NAMES = { 'Company Sponsorship': 'company' };   // rows saved before the badges
+const MIN_GIFT = 5000, CHILD_DAY = 30000;
+function levelFor_(a) { let k = 'spark'; Object.keys(TIERS).forEach(x => { if (a >= TIERS[x].amount) k = x; }); return k; }
+function tierKey_(name) { return Object.keys(TIERS).find(k => TIERS[k].name === name) || OLD_NAMES[name] || 'friend'; }
+// what a gift does, in words (the same wording as the website)
+function giftTxt_(n, a) {
+  n = Number(n) || 0; a = Number(a) || 0;
+  if (n >= 1) return 'brings ' + kidsTxt_(n) + ' to Toto Eve';
+  if (a >= 15000) return "brings half of a child's day to Toto Eve";
+  if (a >= 10000) return 'gives ' + Math.floor(a / 5000) + ' children lunch at Toto Eve';
+  return 'gives a child lunch at Toto Eve';
+}
+function caption_(badge, kids, amt) {
+  return 'I just earned my ' + TIERS[badge].name + ' badge for Toto Eve 2027! My gift ' + giftTxt_(kids, amt) + '. For the first time, BK Arena opens its doors to a day just for children, and we are filling it together.\n\n' +
+    'I challenge you, (tag 3 friends here), to earn your badge in the next 48 hours. Every gift counts, from RWF 5,000.\n' + SITE_URL + '\n#FillTheArena #TotoEve2027';
+}
 
 const GROUPS = { school: 'Schools', sponsor: 'Sponsors', family: 'Families', organisation: 'Organisations', company: 'Companies', guest: 'Guests' };
 const CODES = { SCH: 'school', SPN: 'sponsor', FAM: 'family', ORG: 'organisation', COM: 'company', VIP: 'guest' };
@@ -43,7 +68,8 @@ const HEADERS = {
   Pupils: ['Reference', 'School or organisation', 'No.', 'Name', 'Sex', 'Age', 'Class', 'Parent or guardian', 'Parent phone', 'Consent', 'Teacher in charge', 'Medical needs', 'Support needs', 'Notes'],
   Teachers: ['Reference', 'School or organisation', 'Name', 'Phone', 'Role', 'Notes'],
   Sponsors: ['Reference', 'Registered at', 'Level', 'Gift (RWF)', 'Children sponsored', 'Name', 'Company', 'Job title', 'Phone', 'Email', 'TIN', "Sponsors' Wall", 'Coming on the day', 'Adults', 'Children (age)',
-    'Gift status', 'Paid with', 'Transaction ID', 'Gift confirmed at', 'Confirmation email', 'Giving link sent', 'Thank-you email', 'Notes'],
+    'Gift status', 'Paid with', 'Transaction ID', 'Gift confirmed at', 'Confirmation email', 'Giving link sent', 'Thank-you email', 'Notes', 'In honour of'],
+  Board: ['Setting', 'Value', 'What it does'],
   Families: ['Reference', 'Registered at', 'Grown-up', 'Relationship', 'Phone', 'Email', 'Children', 'Names and ages', 'Family Passes', 'School Kits', 'Amount (RWF)', 'Payment', 'Confirmation email', 'Status', 'Notes'],
   Organisations: ['Reference', 'Registered at', 'Organisation', 'Type', 'Contact', 'Phone', 'Email', 'Children planned', 'Children on list', 'Caregivers', 'Vehicle plate', 'Driver phone', 'Children list file', 'List status', 'Confirmation email', 'Status', 'Notes'],
   Companies: ['Reference', 'Registered at', 'Company', 'Contact', 'Job title', 'Phone', 'Email', 'Families', 'School Kits', 'Amount (RWF)', 'TIN', 'Payment', 'Confirmation email', 'Status', 'Notes'],
@@ -59,6 +85,7 @@ const NAME_HEAD = { Schools: 'Head teacher', Sponsors: 'Name', Families: 'Grown-
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'poster') return json_(poster_(p));
+  if (p.action === 'stats') return json_(stats_());
   return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.' });
 }
 
@@ -115,17 +142,27 @@ function register_(ss, d) {
       fileUrl, later ? 'To send' : 'Received', '', 'New', ''];
     mail = orgMail_(d, f, people, pupils, later);
   } else if (g === 'sponsor') {
-    const t = TIERS[f.tier], co = f.tier === 'company';
-    if (!t) return { ok: false, error: 'Please choose a sponsorship level.' };
+    const custom = f.tier === 'custom', co = f.tier === 'company';
+    if (!custom && !TIERS[f.tier]) return { ok: false, error: 'Please choose a badge.' };
     if (!String(co ? f.company : f.fullName || '').trim()) return { ok: false, error: 'Please write your name.' };
-    const packs = co ? Math.max(1, Math.min(10, Math.round((Number(f.kidsCo) || 10) / 10))) : 1;
-    const amt = t.amount * packs, kids = t.kids * packs, yes = f.coming === 'Yes';
-    const adults = yes && !co ? (d.adults || []).slice(0, 2).map(String) : [];
-    const kidsList = yes && !co ? people.slice(0, 3).map(p => p.name + (p.age ? ' (' + p.age + ')' : '')).join(', ') : '';
+    let amt, kids, badge;
+    if (custom) {
+      amt = Math.round(Number(String(f.amt || '').replace(/[^\d]/g, '')) || 0);
+      if (amt < MIN_GIFT) return { ok: false, error: 'The smallest gift is RWF 5,000.' };
+      if (amt > 1000000000) return { ok: false, error: 'For a gift this size, please call ' + PHONE + '.' };
+      kids = Math.floor(amt / CHILD_DAY); badge = levelFor_(amt);
+    } else if (co) {
+      const packs = Math.max(1, Math.min(10, Math.round((Number(f.kidsCo) || 10) / 10)));
+      amt = TIERS.company.amount * packs; kids = TIERS.company.kids * packs; badge = levelFor_(amt);
+    } else { amt = TIERS[f.tier].amount; kids = TIERS[f.tier].kids; badge = f.tier; }
+    const t = TIERS[badge], seats = !co && t.a > 0, yes = f.coming === 'Yes' && (co || seats);
+    const adults = yes && !co ? (d.adults || []).slice(0, t.a).map(String) : [];
+    const kidsList = yes && !co ? people.slice(0, t.c).map(p => p.name + (p.age ? ' (' + p.age + ')' : '')).join(', ') : '';
+    const wall = co || t.wall ? String(f.wall || f.company || f.fullName || '') : '';
     row = [d.ref, now, t.name, amt, kids, co ? f.contactName : f.fullName, co ? f.company : '', f.jobTitle || '', tel_(f.phone), f.email, f.tin || '',
-      co || f.tier === 'champion' ? (f.wall || f.company || f.fullName) : '', yes ? (co ? 'Yes, ' + kids + ' staff families' : 'Yes') : 'No', adults.join(', '), kidsList,
-      'Awaiting gift', '', '', '', '', '', '', ''];
-    mail = sponsorMail_(d, f, t, amt, kids, adults, kidsList);
+      wall, yes ? (co ? 'Yes, ' + kids + ' staff families' : 'Yes') : 'No', adults.join(', '), kidsList,
+      'Awaiting gift', '', '', '', '', '', '', custom ? 'Own amount (Go beyond)' : '', ''];
+    mail = sponsorMail_(d, f, t, badge, amt, kids, adults, kidsList, yes);
   } else if (g === 'family') {
     const kids = people.map(p => p.name + (p.age ? ' (' + p.age + ')' : '')).join(', ');
     row = [d.ref, now, f.parentName, f.relationship, tel_(f.phone), f.email, people.length, kids, people.length, Number(f.kits) || 0, Number(d.amount) || 0, 'Not paid', '', 'New', ''];
@@ -224,14 +261,15 @@ function confirmGift_(ss, r, method, txn) {
     return sh.getRange(r, 1, 1, H.length).getValues()[0];
   });
   if (!v) return 'Already sent';
+  CacheService.getScriptCache().remove('stats');   // the live board shows the new badge within a minute
   const o = rowObj_('Sponsors', v), m = thankMail_(o);
   const state = sendMail_(ss, o['Email'], m.subject, m.html, o['Reference'], 'thank-you');
   sh.getRange(r, C('Thank-you email')).setValue(state === 'Sent' ? new Date() : state);
   return state;
 }
 function posterData_(o) {
-  const tier = Object.keys(TIERS).find(k => TIERS[k].name === o['Level']) || 'friend';
-  return { name: String(o['Company'] || o['Name'] || ''), tier: tier, kids: Number(o['Children sponsored']) || TIERS[tier].kids };
+  const tier = tierKey_(o['Level']), kids = Number(o['Children sponsored']);
+  return { name: String(o['Company'] || o['Name'] || ''), tier: tier, kids: isFinite(kids) ? kids : TIERS[tier].kids, amt: Number(o['Gift (RWF)']) || TIERS[tier].amount };
 }
 // Poster links carry a key made from the reference and a private secret, so nobody can open someone else's poster by guessing.
 function posterKey_(ref) {
@@ -253,6 +291,46 @@ function poster_(p) {
 function giveLink_(o) {
   const p = posterData_(o);
   return SITE_URL + '?ref=' + o['Reference'] + '&give=' + Number(o['Gift (RWF)']) + '&t=' + p.tier + '&n=' + p.kids + '&e=' + encodeURIComponent(o['Email'] || '') + '#register';
+}
+
+/* ---------- the live board on the website (Fill the Arena) ----------
+ * The website asks for these totals every minute. They come from the confirmed gifts in the Sponsors tab,
+ * plus the numbers in the Board tab (gifts received another way, and the second goal). Kept for 60 seconds,
+ * so thousands of visitors never slow the Sheet down. Individuals show as first name + initial ("Aline U.");
+ * Champions and up show the name they chose for the Sponsors' Wall. */
+function stats_() {
+  const cache = CacheService.getScriptCache(), hit = cache.get('stats');
+  if (hit) return JSON.parse(hit);
+  const ss = SpreadsheetApp.openById(SHEET_ID), sh = ss.getSheetByName('Sponsors'), H = HEADERS.Sponsors;
+  let children = 0, badges = 0; const wall = [];
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, H.length).getValues().forEach(v => {
+    const o = rowObj_('Sponsors', v);
+    if (o['Gift status'] !== 'Confirmed') return;
+    const p = posterData_(o), at = o['Gift confirmed at'] instanceof Date ? o['Gift confirmed at'] : new Date();
+    children += p.kids; badges++;
+    const shown = o["Sponsors' Wall"] ? String(o["Sponsors' Wall"]) : o['Company'] ? String(o['Company']) : short_(o['Name']);
+    wall.push({ name: shown, tier: p.tier, at: at.toISOString(), honour: String(o['In honour of'] || ''), co: !!(o["Sponsors' Wall"] || o['Company']) });
+  });
+  wall.sort((x, y) => y.at < x.at ? -1 : 1);
+  const b = board_();
+  const out = { ok: true, children: children + b.extraChildren, badges: badges + b.extraBadges, wall: wall.slice(0, 300),
+    encore: { open: b.encoreOpen, progress: b.encoreProgress } };
+  cache.put('stats', JSON.stringify(out), 60);
+  return out;
+}
+function short_(n) { const p = String(n || '').trim().split(/\s+/); return p[0] + (p[1] ? ' ' + p[1][0] + '.' : ''); }
+const BOARD_DEFAULTS = [
+  ['Extra children', 0, 'Children sponsored outside the website (cash, bank, partners). Added to the live board.'],
+  ['Extra badges', 0, 'Badges earned outside the website. Added to the badge count.'],
+  ['Encore open', false, 'TRUE shows the second goal (Toto School) on the board, even before the arena is full.'],
+  ['Encore progress', 0, 'Progress of the second goal, from 0 to 1 (0.5 = halfway).']
+];
+function board_() {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Board'), m = {};
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(r => { m[String(r[0]).trim()] = r[1]; });
+  const num = k => Math.max(0, Number(m[k]) || 0);
+  return { extraChildren: Math.round(num('Extra children')), extraBadges: Math.round(num('Extra badges')),
+    encoreOpen: m['Encore open'] === true || /^(true|yes|1)$/i.test(String(m['Encore open'] || '')), encoreProgress: Math.min(1, num('Encore progress')) };
 }
 
 /* ---------- Chango (online giving) ----------
@@ -320,7 +398,7 @@ function sendGivingLinks() {
   sh.getRange(2, 1, sh.getLastRow() - 1, H.length).getValues().forEach((v, i) => {
     const o = rowObj_('Sponsors', v);
     if (o['Gift status'] !== 'Awaiting gift' || o['Giving link sent']) return;
-    const html = page_('You can now give online', 'Hello ' + esc_(first_(o['Name'])) + ', online giving with Chango is open. Your ' + esc_(o['Level']) + ' gift of <b>' + rwf_(o['Gift (RWF)']) + '</b> brings ' + kidsTxt_(o['Children sponsored']) + ' to Toto Eve 2027.', o['Reference'], [], btn_('Give ' + rwf_(o['Gift (RWF)']) + ' now', giveLink_(o)));
+    const html = page_('You can now give online', 'Hello ' + esc_(first_(o['Name'])) + ', online giving with Chango is open. Your ' + esc_(o['Level']) + ' gift of <b>' + rwf_(o['Gift (RWF)']) + '</b> ' + giftTxt_(o['Children sponsored'], o['Gift (RWF)']) + '.', o['Reference'], [], btn_('Give ' + rwf_(o['Gift (RWF)']) + ' now', giveLink_(o)));
     const state = sendMail_(ss, o['Email'], 'Give online now: your Toto Eve 2027 sponsorship (' + o['Reference'] + ')', html, o['Reference'], 'giving link');
     sh.getRange(i + 2, col_('Sponsors', 'Giving link sent')).setValue(state === 'Sent' ? new Date() : state);
     n++;
@@ -349,6 +427,8 @@ function setup() {
     SpreadsheetApp.newDataValidation().requireValueInList(['Awaiting gift', 'Confirmed', 'Cancelled'], true).build());
   spn.getRange(2, col_('Sponsors', 'Gift (RWF)'), 4999, 1).setNumberFormat('#,##0');
   posterKey_('TE27-SPN-TEST');   // creates the private key that protects poster links
+  const bd = ss.getSheetByName('Board');
+  if (bd.getLastRow() < 2) bd.getRange(2, 1, BOARD_DEFAULTS.length, 3).setValues(BOARD_DEFAULTS);
   ss.getSheetByName('Emails').hideColumns(HEADERS.Emails.length);
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('onSheetEdit').forSpreadsheet(ss).onEdit().create();
@@ -406,33 +486,37 @@ function guestMail_(d, f) {
   return { subject: yes ? 'See you at Toto Eve 2027 (' + d.ref + ')' : 'Thank you for letting us know',
     html: page_(yes ? 'We look forward to welcoming you' : 'Thank you for your reply', 'Dear ' + esc_(f.fullName) + ', ' + (yes ? 'your attendance is confirmed. Your seat details will follow.' : 'we are sorry you cannot join us this time.'), d.ref, yes ? DAY_ROWS : [], '') };
 }
-function sponsorMail_(d, f, t, amt, kids, adults, kidsList) {
-  const co = f.tier === 'company', who = co ? f.contactName : f.fullName, yes = f.coming === 'Yes';
-  const rows = [['Sponsorship', t.name], ['Your gift', rwf_(amt)], ['Children you sponsor', kids]];
-  if (co) rows.push(['Company', f.company]);
-  if (f.wall) rows.push(["Sponsors' Wall", f.wall]);
+function sponsorMail_(d, f, t, badge, amt, kids, adults, kidsList, yes) {
+  const co = f.tier === 'company', who = co ? f.contactName : f.fullName;
+  const rows = [['Your badge', t.name], ['Your gift', rwf_(amt)]];
+  if (kids) rows.push(['Children you sponsor', kids]);
+  if (co) rows.push(['Company or group', f.company]);
+  if (f.wall && (co || t.wall)) rows.push(["Sponsors' Wall", f.wall]);
   if (yes) rows.push(['Coming on the day', co ? kids + ' staff families (1 adult + 1 child each)' : adults.concat(kidsList ? [kidsList] : []).join(', ')]);
-  let extra = giveBlock_(d.ref, amt, f.tier, kids, f.email);
+  let extra = giveBlock_(d.ref, amt, badge, kids, f.email);
   if (yes && co) extra += '<p style="margin:14px 0 0">We will send you a short form for your staff families' + "'" + ' names. Please send it by 21 December.</p>';
   if (yes) extra += '<h3 style="' + H3 + '">The day</h3>' + DAY_ROWS.map(r => '<p style="margin:0">' + esc_(r[0]) + ': <b>' + esc_(r[1]) + '</b></p>').join('');
-  return { subject: 'Thank you for sponsoring children at Toto Eve 2027 (' + d.ref + ')',
-    html: page_('Your place is saved', 'Hello ' + esc_(first_(who)) + ', thank you for choosing <b>' + esc_(t.name) + '</b>. Your gift of <b>' + rwf_(amt) + '</b> brings ' + kidsTxt_(kids) + ' to Toto Eve 2027: the school bus, meals, activities and a Passport to 2050.', d.ref, rows, extra) };
+  return { subject: 'Thank you for joining Fill the Arena (' + d.ref + ')',
+    html: page_(yes ? 'Your place is saved' : 'Your pledge is saved', 'Hello ' + esc_(first_(who)) + ', thank you for choosing the <b>' + esc_(t.name) + '</b> badge. Your gift of <b>' + rwf_(amt) + '</b> ' + giftTxt_(kids, amt) + '.', d.ref, rows, extra) };
 }
 function giveBlock_(ref, amt, tier, kids, email) {
   let h = '<h3 style="' + H3 + '">How to give</h3>';
   if (CHANGO.live) h += '<p style="margin:0">Give online with mobile money or a card, through Chango.</p>' + btn_('Give ' + rwf_(amt) + ' now', SITE_URL + '?ref=' + ref + '&give=' + amt + '&t=' + tier + '&n=' + kids + '&e=' + encodeURIComponent(email || '') + '#register');
   else h += '<p style="margin:0">Online giving with Chango opens very soon. We will email you the link as soon as it is ready.</p><p style="margin:10px 0 0">Want to give today? Call or WhatsApp <b>' + PHONE + '</b> and mention your reference.</p>';
-  return h + '<p style="margin:14px 0 0">Once your gift is in, we send your receipt and your thank-you poster to share on your story.</p>';
+  return h + '<p style="margin:14px 0 0">Once your gift is in, we send your receipt and your badge poster to post on your story, and your name joins the Wall of Badges.</p>';
 }
 function thankMail_(o) {
-  const ref = o['Reference'], name = o['Company'] || first_(o['Name']), coming = String(o['Coming on the day']).indexOf('Yes') === 0;
-  const rows = [['Sponsorship', o['Level']], ['Gift received', rwf_(o['Gift (RWF)'])], ['Children you sponsor', o['Children sponsored']]];
+  const ref = o['Reference'], p = posterData_(o), name = o['Company'] || first_(o['Name']), coming = String(o['Coming on the day']).indexOf('Yes') === 0;
+  const rows = [['Your badge', o['Level']], ['Gift received', rwf_(o['Gift (RWF)'])]];
+  if (p.kids) rows.push(['Children you sponsor', p.kids]);
   if (o['Transaction ID']) rows.push(['Transaction ID', o['Transaction ID']]);
   if (o['Company'] && o['TIN']) rows.push(['TIN', o['TIN']]);
-  let extra = btn_('Get your thank-you poster', posterLink_(ref)) + '<p style="margin:12px 0 0">Post it on your WhatsApp or Instagram story and invite others to sponsor a child.</p>';
+  let extra = btn_('Get your badge poster', posterLink_(ref)) +
+    '<h3 style="' + H3 + '">Pass the challenge on</h3><p style="margin:0">Post your badge poster on your WhatsApp or Instagram story and tag three friends. They have 48 hours to earn a badge and pass it on. Here is a caption you can copy:</p>' +
+    '<div style="white-space:pre-wrap;background:#EEF3FB;border-radius:12px;padding:14px;margin-top:10px;font-size:15px;line-height:1.45;color:#15284B">' + esc_(caption_(p.tier, p.kids, p.amt)) + '</div>';
   if (coming) extra += '<h3 style="' + H3 + '">See you at BK Arena</h3>' + DAY_ROWS.map(r => '<p style="margin:0">' + esc_(r[0]) + ': <b>' + esc_(r[1]) + '</b></p>').join('') + '<p style="margin:10px 0 0">Show this email or your reference at the gate.</p>';
-  return { subject: 'Thank you! Your gift for Toto Eve 2027 is in (' + ref + ')',
-    html: page_('Thank you, ' + name + '!', 'Your gift is in. You are bringing ' + kidsTxt_(o['Children sponsored']) + ' to Toto Eve 2027. Thank you for giving them a day to dream about who they will be in 2050.', ref, rows, extra) };
+  return { subject: 'Your ' + o['Level'] + ' badge is ready! (' + ref + ')',
+    html: page_('Thank you, ' + name + '!', 'Your gift is in, and you earned the <b>' + esc_(o['Level']) + '</b> badge. Your gift ' + giftTxt_(p.kids, p.amt) + '. Your name is now on the Wall of Badges.', ref, rows, extra) };
 }
 function payAckMail_(d, name) {
   return { subject: 'We received your payment details (' + d.ref + ')',

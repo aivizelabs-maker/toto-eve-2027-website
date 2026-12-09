@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toto Eve 2027</title>
-<meta name="description" content="A day just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026. Register your school or family in a few minutes.">
+<meta name="claude:search" content="The website of a children's day at an indoor arena in Kigali, with the day's programme, a passport of careers, a photo wall and registration for schools. Its sponsorship section is a community challenge: visitors pick a badge from a lunch to a whole section of seats, give, post their badge poster and tag three friends to go next, while a seat map of the arena fills up. Also known as an event landing page, donation drive or sponsor-a-child page.">
+<meta name="description" content="A day just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026. Register your school for free, or earn a badge by sponsoring children and help fill the arena.">
 <meta name="theme-color" content="#0B1530">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -367,6 +368,63 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 .mbar.on{transform:none}.mbar .btn{min-height:50px;padding:8px;font-size:16px}.mbar .wa{border-radius:50%;padding:0}
 @media (max-width:900px){.help .w,.fqw{grid-template-columns:minmax(0,1fr)}.mbar{display:grid}footer{padding-bottom:110px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.stamp{opacity:.92;transform:rotate(var(--r))}}
+
+/* fill the arena: seat map, challenge steps, badge shelf, wall of badges */
+.meter{background:var(--night);color:#C9D3E8;border-radius:28px;padding:16px 18px 14px;width:380px}
+.meter svg{display:block;width:100%;height:auto}.meter circle.on{animation:seat .5s var(--ease) both;animation-delay:calc(var(--k)*3ms)}@keyframes seat{from{opacity:0}}
+.meter .mn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;text-align:center}
+.meter .mn b{display:block;font:700 28px/1 var(--fd);color:#fff;font-variant-numeric:tabular-nums}.meter .mn div:nth-child(2) b{color:var(--gold)}
+.meter .mn small{display:block;font-size:13.5px;line-height:1.25;margin-top:5px;color:#AFC0DC}.meter p{font-size:13.5px;color:#8FA1C2;margin-top:10px;text-align:center;line-height:1.35}
+.chal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.chal>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:22px;padding:16px 18px}
+.chal .n{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--mag)}.chal .n .i{width:24px;height:24px}
+.chal b{display:block;font:600 20px/1.15 var(--fd);color:var(--ink)}.chal small{display:block;font-size:15px;color:var(--muted);margin-top:4px;line-height:1.4}
+.tgrp{margin-top:30px}.tgrp>h4{font:600 23px/1.15 var(--fd);color:var(--ink);margin:0}.tgrp>p{color:var(--muted);font-size:15.5px;margin-top:3px}
+.tgrp .tiers{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:12px}
+.tier canvas{width:112px;height:112px;align-self:center;margin:0 0 8px}.tier .rw{color:var(--muted);font-size:14.5px;margin-top:3px}
+.tier .unl{margin:14px 0 2px;padding:12px 14px;border-radius:16px;background:var(--cl);color:var(--cd)}.tier .unl b{display:block;font:800 13.5px/1 var(--ft);margin-bottom:7px}
+.tier .unl ul{margin:0;padding-left:18px;color:inherit;font-size:15px;gap:4px}.tier .unl li:first-child{font-weight:400}
+.tier.dark .unl{background:rgba(255,255,255,.09);color:#fff}.tier.dark .unl ul{color:#fff}.tier.dark .rw{color:#C9D3E8}
+.tier.beyond{border:2px dashed #9FB3D6;background:#FBFCFF}.tier .price.big{font-size:clamp(25px,2vw,28px)}
+.quick{margin-top:12px}.quick button{min-height:46px;padding:8px 16px;font-size:15.5px}
+.amtres{margin-top:16px;display:flex;gap:14px;align-items:center;border-radius:20px;padding:14px 16px;background:var(--ice)}.amtres canvas{width:76px;height:76px;flex:none}
+.amtres b{display:block;font:600 21px/1.15 var(--fd);color:var(--ink)}.amtres small{display:block;color:var(--body);font-size:15.5px;margin-top:3px;line-height:1.4}
+.cap{margin-top:20px;text-align:left;background:var(--ice);border-radius:22px;padding:18px}.cap>b{display:block;font:600 21px var(--fd);color:var(--ink)}.cap>small{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+.capt{white-space:pre-wrap;background:#fff;border-radius:14px;padding:14px;margin-top:12px;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.cap .ways2{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.cap .ways2 .btn{min-height:50px;padding:10px 20px;font-size:16px}
+.wallb{margin-top:44px}.wallb h3{font-size:clamp(26px,3vw,34px)}.wallb>p{color:var(--muted);margin-top:4px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.wcard{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px}.wcard canvas{width:48px;height:48px;flex:none}.wcard b{display:block;color:var(--ink);font:600 17px/1.2 var(--fd)}.wcard small{color:var(--muted);font-size:14px}
+.wempty{margin-top:16px;border:2px dashed #C3D1E8;border-radius:22px;padding:22px;text-align:center;color:var(--muted)}
+@media (max-width:900px){.chal{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.meter{width:auto}}
+
+/* live board */
+.board{margin-top:30px;background:var(--night);color:#C9D3E8;border-radius:32px;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden;isolation:isolate}
+.board::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 75% at 24% 46%,rgba(244,177,42,.16),transparent 70%),radial-gradient(40% 60% at 90% 0%,rgba(200,30,106,.22),transparent 70%)}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.bhead b{font:600 clamp(24px,2.6vw,32px)/1.1 var(--fd);color:#fff}.bhead small{margin-left:auto;color:#8FA1C2;font-size:14.5px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,77,109,.14);color:#FF8FA6;font:800 14px/1 var(--ft)}
+.live i,.livechip i{width:10px;height:10px;border-radius:50%;background:#FF4D6D;flex:none;animation:pulse 1.8s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,109,.65)}70%{box-shadow:0 0 0 10px rgba(255,77,109,0)}100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:18px;align-items:center}
+.bmap svg{width:100%;height:auto;display:block}.bmap circle.on{animation:seat .6s var(--ease) both;animation-delay:calc(var(--k)*2ms)}@keyframes seat{from{opacity:0}}
+.bmap p{text-align:center;margin-top:8px;font:600 19px var(--fd);color:var(--gold)}
+.ladder{list-style:none;margin:0;padding:0}.ladder li{text-align:left;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:8px 0;position:relative}
+.ladder li:not(:last-child)::after{content:"";position:absolute;left:17px;top:46px;bottom:-6px;width:2px;background:#2E4068}.ladder li.lok:not(:last-child)::after{background:#14A37F}
+.ladder .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid #34466F;color:#8FA1C2;font:700 16px var(--fd);background:var(--night);position:relative;z-index:1}.ladder .dot .i{width:20px;height:20px;stroke-width:2.6}
+.ladder li.lok .dot{background:#14A37F;border-color:#14A37F;color:#fff}.ladder li.lnow .dot{background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:0 0 0 6px rgba(244,177,42,.2)}
+.ladder b{display:block;color:#fff;font:600 18px/1.2 var(--fd);padding-top:7px}.ladder li.llater b{color:#A6B3CB}.ladder small{display:block;color:#AFC0DC;font-size:14.5px;line-height:1.35;margin-top:2px}
+.lbar{height:12px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:9px;overflow:hidden}.lbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#F4B12A,#FFD66E);transition:width 1.4s var(--ease)}
+.ladder .mood{display:inline-block;margin-top:7px;font:800 13.5px var(--ft);color:var(--gold)}
+.encore{margin-top:12px;border:2px dashed #3A4C77;border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}.encore .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#C9D3E8}
+.encore b{display:block;color:#fff;font:600 18px/1.2 var(--fd)}.encore small{display:block;color:#AFC0DC;font-size:14.5px;line-height:1.35;margin-top:2px}.encore.open{border-style:solid;border-color:var(--gold)}.encore.open .ic{background:var(--gold);color:var(--navy)}
+.bfoot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.feed,.mom{background:rgba(255,255,255,.06);border-radius:22px;padding:16px 18px}.feed h5,.mom h5{margin:0 0 10px;font:600 18px var(--fd);color:#fff;display:flex;align-items:center;gap:9px}
+.feed ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.feed li{display:flex;align-items:center;gap:11px;font-size:15.5px;color:#DCE4F3;line-height:1.3}.feed li canvas{width:36px;height:36px;flex:none}.feed li b{color:#fff}.feed li time{margin-left:auto;color:#8FA1C2;font-size:13.5px;white-space:nowrap;padding-left:8px}
+.feed li.new{animation:newin 1s var(--ease) both}@keyframes newin{from{opacity:0;transform:translateY(-8px)}}.feed .fnone{display:block;color:#AFC0DC;font-size:15.5px;margin:0}
+.mom .bars{display:flex;align-items:flex-end;gap:8px;height:96px}.mom .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}.mom .bars i{display:block;width:100%;max-width:34px;border-radius:9px 9px 3px 3px;background:#3B4F80;min-height:5px}.mom .bars i.up{background:var(--mag)}.mom .bars div:last-child i.up{background:var(--gold)}.mom .bars small{color:#8FA1C2;font-size:13px}.mom p{color:#AFC0DC;font-size:14.5px;margin-top:10px;line-height:1.35}
+.livechip{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:11px 18px 11px 14px;border-radius:999px;background:rgba(8,16,38,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-size:15.5px;line-height:1.3;max-width:100%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.livechip b{color:var(--gold);font-weight:800}.livechip:hover{background:rgba(8,16,38,.82)}
+.toast{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:75;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 32px));background:var(--night);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);font-size:15.5px;animation:newin .6s var(--ease) both}.toast canvas{width:34px;height:34px;flex:none}
+@media (max-width:900px){.bgrid,.bfoot{grid-template-columns:minmax(0,1fr)}.bhead small{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -417,6 +475,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
     <p class="q">Who will you be in 2050?</p>
     <p class="lede">For the first time, BK Arena opens its doors to a day just for children.</p>
     <div class="hacts"><a class="btn bm" href="#register">Sponsor a child</a><a class="btn bo" href="#register" data-start="school">Register a school</a></div>
+    <a class="livechip" id="liveChip" href="#board"><i aria-hidden="true"></i><span>Fill the Arena is live</span></a>
   </div>
   <div class="badge" aria-hidden="true">
     <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text font-family="Fredoka, sans-serif" font-weight="600" font-size="14.5" fill="#fff" letter-spacing="1.2"><textPath href="#circ" textLength="322" lengthAdjust="spacingAndGlyphs">First time at BK Arena ✦ Just for children ✦</textPath></text></svg>
@@ -472,15 +531,21 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
   <div class="w">
     <div class="rhead">
       <div>
-        <h2>Sponsor a child's day at Toto Eve</h2>
-        <p class="lede">Toto Eve is free for schools. RWF 30,000 brings one child from a public school for the whole day: the school bus, meals, activities and their Passport to 2050. As a thank-you, your sponsorship comes with seats for you and your child.</p>
+        <h2>Fill the Arena</h2>
+        <p class="lede"><b>These children are ours.</b> For the first time, BK Arena opens its doors to a day just for children, and it is up to us, the community, to fill it. Toto Eve is free for schools. Your gift brings children from public schools for the whole day, earns you a badge to post, and passes the challenge on to three friends.</p>
       </div>
-      <div class="oneday"><small>One child's day</small><b>RWF 30,000</b><span>Bus, meals, activities and a Passport to 2050</span></div>
+    </div>
+    <div class="board" id="board" aria-live="polite"></div>
+    <div class="chal">
+      <div><span class="n"><svg class="i"><use href="#i-heart"/></svg></span><div><b>Pick your badge</b><small>From RWF 5,000 for a child's lunch. RWF 30,000 brings one child for the whole day.</small></div></div>
+      <div><span class="n" style="background:#127A74"><svg class="i"><use href="#i-check"/></svg></span><div><b>Give</b><small>Your badge poster unlocks as soon as your gift is in, and your name joins the Wall of Badges.</small></div></div>
+      <div><span class="n" style="background:var(--gold);color:var(--navy)"><svg class="i"><use href="#i-share"/></svg></span><div><b>Post it and tag 3 friends</b><small>Tag them in your caption or the comments. They have 48 hours to earn a badge and pass it on.</small></div></div>
     </div>
     <div class="wiz open" id="wiz" aria-live="polite">
       <div class="wtop"><button class="back" id="wBack" type="button" aria-label="Go back" hidden><svg class="i"><use href="#i-left"/></svg></button><div class="prog"><small id="wStep">Start</small><div><i id="wBar" style="width:6%"></i></div></div></div>
       <div class="wbody" id="wBody"></div>
     </div>
+    <div class="wallb" id="bwall"></div>
     <p class="callus">Prefer to talk? Call or WhatsApp <a href="tel:+250789870584">+250 789 870 584</a></p>
   </div>
 </section>
@@ -529,9 +594,9 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
   <div class="pstin">
     <div class="pstimg" id="pstBox"><p class="pstwait">Making your poster…</p></div>
     <div class="pstside">
-      <h3 id="pstT">Your thank-you poster</h3>
-      <p id="pstTxt">Post it on your WhatsApp or Instagram story and invite others to sponsor a child.</p>
-      <div class="pstbtns"><button type="button" class="btn bm" id="pstShare"><svg class="i"><use href="#i-share"/></svg>Share</button><a class="btn bg" id="pstSave" download="Toto-Eve-2027-thank-you.jpg"><svg class="i"><use href="#i-down"/></svg>Save the image</a><button type="button" class="btn bw" id="pstClose">Close</button></div>
+      <h3 id="pstT">Your badge poster</h3>
+      <p id="pstTxt">Post it on your WhatsApp status, Instagram or Facebook, and tag three friends in your caption. They have 48 hours to earn a badge and pass it on.</p>
+      <div class="pstbtns"><button type="button" class="btn bm" id="pstShare"><svg class="i"><use href="#i-share"/></svg>Share</button><a class="btn bg" id="pstSave" download="Toto-Eve-2027-badge.jpg"><svg class="i"><use href="#i-down"/></svg>Save the image</a><button type="button" class="btn bw" id="pstCap">Copy the caption</button><button type="button" class="btn bw" id="pstClose">Close</button></div>
     </div>
   </div>
 </dialog>
@@ -543,6 +608,17 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
    chango.live: switch to true once Chango's payment API is connected in the registration script (CHANGO.live there too).
    phone: shown wherever people need help. templateUrl: pupil list template. */
 const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx9tmUvM164G5TceKF7e44L9oSvGis6Fo81SXulfOWODwkkeBCEf3fYhaZv80tiKhsW/exec",chango:{live:false},phone:"+250 789 870 584",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
+/* Fill the Arena. Update these as gifts are confirmed:
+   children: children sponsored so far. badges: badges earned so far.
+   wall: everyone whose gift is in, newest first, as {name:"Aline Uwase",tier:"champion",at:"2026-12-10T09:30"}. "at" (when it came in) feeds the live feed and the momentum bars.
+   tier is one of: spark, buddy, friend, family, champion, company, bus, pillar, circle. */
+const FILL={children:0,badges:0,goal:5000,wall:[],
+ /* already done before the challenge started */
+ done:[["BK Arena is booked for the children","A first for Kigali's children"],["Protocol and safety team on board","Kigali Protocol, ready for the day"]],
+ /* the unlocks on the way to a full arena: [children sponsored, title, what it means] */
+ steps:[[45,"The first school bus is full","A whole public school's group gets its day"],[450,"Ten schools are coming","Children from ten public schools, by bus"],[1250,"A quarter of the seats light up","One in four children's seats, filled"],[2500,"Half the arena is ours","Half of the children's seats, filled"],[5000,"A full arena","Every child's seat at BK Arena, filled"]],
+ /* the second goal, shown locked until the arena is full. progress: 0 to 1 */
+ encore:{title:"Encore: Toto School",text:"Notebooks and pens for 500 children who need them, for the new school year",open:false,progress:0}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>"RWF "+Math.round(n||0).toLocaleString("en-US");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -597,20 +673,37 @@ const bookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){
 const DISTRICTS=["Gasabo","Kicukiro","Nyarugenge","Bugesera","Gatsibo","Kayonza","Kirehe","Ngoma","Nyagatare","Rwamagana","Burera","Gakenke","Gicumbi","Musanze","Rulindo","Gisagara","Huye","Kamonyi","Muhanga","Nyamagabe","Nyanza","Nyaruguru","Ruhango","Karongi","Ngororero","Nyabihu","Nyamasheke","Rubavu","Rusizi","Rutsiro"];
 /* sponsorship levels: same amounts and thank-yous as the printed sheet */
 const TIERS={
- friend:{name:"Toto Friend",amt:30000,kids:1,a:1,c:1,chip:"Sponsor 1 child",what:"Brings one public-school child to Toto Eve for the whole day.",perks:["Seats for 1 adult + 1 child","Passport to 2050 and every activity for your child","Thank-you certificate and photos from the day"],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F"},
- family:{name:"Toto Family",amt:60000,kids:2,a:1,c:2,chip:"Sponsor 2 children",what:"Brings two public-school children to Toto Eve for the whole day.",perks:["Seats for 1 adult + 2 children","Passport to 2050 and every activity for your children","Thank-you certificate and photos from the day"],col:"#127A74",ink:"#fff",cl:"#DDF3F0",cd:"#0D5C57"},
- champion:{name:"Toto Champion",amt:150000,kids:5,a:2,c:3,chip:"Sponsor 5 children",what:"Brings five public-school children to Toto Eve for the whole day.",perks:["Seats for 2 adults + up to 3 children","Your name on the Sponsors' Wall at BK Arena","Passport to 2050 and every activity for your children","Thank-you certificate and photos from the day"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200"},
- company:{name:"Company Sponsorship",amt:300000,kids:10,chip:"Sponsor 10 children",what:"Brings ten public-school children to Toto Eve for the whole day.",perks:["Seats for 10 of your workers' families (1 adult + 1 child each)","Your company's name on the Sponsors' Wall","Thank-you certificate and photos from the day"],col:"#15284B",ink:"#fff",cl:"#F4B12A",cd:"#15284B"}};
+ spark:{name:"Toto Spark",amt:5000,kids:0,a:0,c:0,g:0,chip:"A child's lunch",what:"Gives one child lunch, a snack and water on the day.",unl:["Lunch, a snack and water for one child","Energy for a whole day of discovering"],perks:["Your badge poster to post","Your name on the Wall of Badges"],col:"#1A64BF",ink:"#fff",cl:"#E3EFFF",cd:"#174F99",m:{c:"#4FA3FF",d:"#1A64BF",ink:"#fff",face:"#fff",ico:"#1A64BF",icon:"spark"}},
+ buddy:{name:"Toto Buddy",amt:15000,kids:0,a:0,c:0,g:0,chip:"Half a child's day",what:"Half of a child's day. Pair up with one friend and together you bring a child.",unl:["Two Buddies bring one public-school child for the whole day","A shared badge moment with your friend"],perks:["Your badge poster to post","Your name on the Wall of Badges"],col:"#0B7258",ink:"#fff",cl:"#DDF5EC",cd:"#085A45",m:{c:"#14A37F",d:"#0B7258",ink:"#fff",face:"#fff",ico:"#0B7258",icon:"buddy"}},
+ friend:{name:"Toto Friend",rw:"Inshuti",amt:30000,kids:1,a:1,c:1,g:1,chip:"Sponsor 1 child",what:"Brings one public-school child to Toto Eve for the whole day.",unl:["The school bus there and home, safe","Lunch, a snack and water","The Career Village and a Passport to 2050","Their family pays nothing for the day"],perks:["Seats for 1 adult + 1 child","Passport to 2050 and every activity for your child","Thank-you certificate and photos from the day"],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"heart"}},
+ family:{name:"Toto Family",rw:"Umuryango",amt:60000,kids:2,a:1,c:2,g:1,chip:"Sponsor 2 children",what:"Brings two public-school children to Toto Eve for the whole day.",unl:["Two children's whole day: bus, meals and Career Village","Two Passports to 2050, stamped with their dreams","Two families who pay nothing for the day"],perks:["Seats for 1 adult + 2 children","Passport to 2050 and every activity for your children","Thank-you certificate and photos from the day"],col:"#127A74",ink:"#fff",cl:"#DDF3F0",cd:"#0D5C57",m:{c:"#127A74",d:"#0A4C48",ink:"#fff",face:"#fff",ico:"#127A74",icon:"home"}},
+ champion:{name:"Toto Champion",amt:150000,kids:5,a:2,c:3,g:1,wall:1,chip:"Sponsor 5 children",what:"Brings five public-school children to Toto Eve for the whole day.",unl:["Five children's whole day, from bus to bus","Five Passports to 2050 and five lunches","Five families who pay nothing for the day"],perks:["Seats for 2 adults + up to 3 children","Your name on the Sponsors' Wall at BK Arena","Passport to 2050 and every activity for your children","Thank-you certificate and photos from the day"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
+ company:{name:"Toto Hero",rw:"Intwari",amt:300000,kids:10,a:2,c:3,g:1,wall:1,seat:"Seats for 2 adults + up to 3 children",chip:"Sponsor 10 children",what:"Brings ten public-school children. For companies, churches and groups of friends.",unl:["Ten children's whole day: a class group from one school","Ten Passports to 2050 and ten lunches","Ten families who pay nothing for the day"],perks:["Seats for 10 of your workers' families (1 adult + 1 child each)","Your name on the Sponsors' Wall at BK Arena","Thank-you certificate and photos from the day"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#2F6FDB",d:"#15284B",ink:"#fff",face:"#fff",ico:"#2F6FDB",icon:"shield"}},
+ bus:{name:"Bus Captain",amt:1350000,kids:45,a:2,c:2,g:2,wall:1,seat:"Seats for 2 adults + 2 children",chip:"Sponsor 45 children",what:"Fills a whole school bus: 45 children from one public school.",unl:["A whole public school's group: 45 children and their teachers","Their bus there and home","45 Passports to 2050 and 45 lunches"],perks:["Your name on the bus window","Seats for 2 adults + 2 children","Your name on the Sponsors' Wall at BK Arena"],col:"#C2410C",ink:"#fff",cl:"#FFE9DC",cd:"#9A3412",m:{c:"#F26A21",d:"#B4440B",ink:"#fff",face:"#fff",ico:"#F26A21",icon:"bus"}},
+ pillar:{name:"Arena Pillar",rw:"Inkingi",amt:3000000,kids:100,a:3,c:3,g:2,wall:1,seat:"Seats for 3 adults + 3 children",chip:"Sponsor 100 children",what:"Holds up a whole block of seats: 100 children.",unl:["100 children from about two public schools","Their buses there and home","100 Passports to 2050 and 100 lunches"],perks:["Thanked from the stage","Seats for 3 adults + 3 children","Your name on the Sponsors' Wall at BK Arena"],col:"#7A4A1E",ink:"#fff",cl:"#F6E9DA",cd:"#6B3F14",m:{c:"#B8743A",d:"#784718",ink:"#fff",face:"#FFF4D6",ico:"#784718",icon:"arena"}},
+ circle:{name:"Indatwa Circle",rw:"The 2050 Circle",amt:15000000,kids:500,a:5,c:5,g:2,wall:1,seat:"Seats for 5 adults + 5 children",chip:"Sponsor 500 children",what:"Fills a whole section of BK Arena: 500 children.",unl:["500 children from about eleven public schools","Their buses there and home","500 Passports to 2050 and 500 lunches"],perks:["Thanked from the stage and the big screen","Seats for 5 adults + 5 children","First invitation to Toto Eve 2028"],col:"#F4B12A",ink:"#15284B",cl:"#F4B12A",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}}};
+const LEVELS=Object.keys(TIERS);
+const BEYOND={name:"Go beyond",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"plus"}};
+const TGROUPS=[["Every gift counts","Start with a lunch, or team up with a friend."],["Bring children for the whole day","Each comes with seats for you on the day."],["Lead the way","For companies, churches, squads and big hearts."]];
 const GROUPS={school:{code:"SCH"},sponsor:{code:"SPN"},organisation:{code:"ORG"},guest:{code:"VIP"}};
 const TEL=CONFIG.phone.replace(/\s/g,""),WA=TEL.replace("+","");
 const W={g:null,i:0,f:{},people:[],adults:[],pupils:[],file:null,issues:[],warns:[],err:{},ref:"",sent:null,mode:"who",busy:false,paid:false,dir:1};
 const body=$("#wBody");
-const tier=()=>TIERS[W.f.tier]||TIERS.friend;
+const isCustom=()=>W.f.tier==="custom";
+const amtIn=()=>Math.round(+String(W.f.amt||"").replace(/\D/g,"")||0);
+const levelFor=a=>{let k="spark";LEVELS.forEach(x=>{if(a>=TIERS[x].amt)k=x});return k};
+const tier=()=>isCustom()?TIERS[levelFor(amtIn())]:TIERS[W.f.tier]||TIERS.friend;
 const isCo=()=>W.f.tier==="company";
 const packs=()=>Math.max(1,Math.min(10,Math.round((+W.f.kidsCo||10)/10)));
-const amount=()=>W.g!=="sponsor"?0:isCo()?packs()*TIERS.company.amt:tier().amt;
-const kidsN=()=>isCo()?packs()*10:tier().kids;
+const amount=()=>W.g!=="sponsor"?0:isCo()?packs()*TIERS.company.amt:isCustom()?amtIn():tier().amt;
+const kidsN=()=>isCo()?packs()*10:isCustom()?Math.floor(amtIn()/30000):tier().kids;
 const kidsTxt=n=>n===1?"1 public-school child":`${n} public-school children`;
+/* the badge a gift earns: a fixed badge, or the level an amount reaches */
+const bk=a=>isCo()||isCustom()?levelFor(a):(TIERS[W.f.tier]?W.f.tier:"friend");
+const giftTxt=(n,a)=>n>=1?`brings ${kidsTxt(n)} to Toto Eve`:a>=15000?"brings half of a child's day to Toto Eve":a>=10000?`gives ${Math.floor(a/5000)} children lunch at Toto Eve`:"gives a child lunch at Toto Eve";
+const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function captionFor(d){const t=TIERS[d.tier]||TIERS.friend,n=+d.kids||0,a=+d.amt||t.amt;
+ return `I just earned my ${t.name} badge for Toto Eve 2027! My gift ${giftTxt(n,a)}. For the first time, BK Arena opens its doors to a day just for children, and we are filling it together.\n\nI challenge you, (tag 3 friends here), to earn your badge in the next 48 hours. Every gift counts, from RWF 5,000.\n${CONFIG.site}\n#FillTheArena #TotoEve2027`}
 const first=v=>String(v||"").trim().split(/\s+/)[0]||"";
 const minCarers=()=>Math.max(2,Math.ceil((+W.f[W.g==="school"?"pupilsPlanned":"children"]||1)/10));
 const YES="Yes, we'll be there",NO="No, I'm only sponsoring",YESCO="Yes, they'll come",NOCO="No, we're only sponsoring";
@@ -633,7 +726,7 @@ const chkTicks=(ks,E)=>ks.forEach(k=>{if(!W.f[k])E[k]=1});
 const fitPeople=(n,blank)=>{while(W.people.length<n)W.people.push(blank());while(W.people.length>n)W.people.pop()};
 const fitAdults=n=>{while(W.adults.length<n)W.adults.push({name:W.adults.length?"":(W.f.fullName||"")});while(W.adults.length>n)W.adults.pop()};
 const DATA=["c_data","Casmir Foundation may keep these details safely, only to organise Toto Eve 2027."];
-const tsum=()=>{const t=tier();return `<div class="tsum" style="--c:${t.col};--ci:${t.ink}"><div><b>${esc(t.name)}</b><small>Brings ${kidsTxt(kidsN())}</small></div><span class="amt">${fmt(amount())}</span></div>`};
+const tsum=()=>{const t=tier(),a=amount();return `<div class="tsum" style="--c:${t.col};--ci:${t.ink}"><div><b>${esc(TIERS[bk(a)].name)}</b><small>${esc(cap1(giftTxt(kidsN(),a)))}</small></div><span class="amt">${fmt(a)}</span></div>`};
 
 /* the seats that come with a sponsorship */
 function seatsView(){const t=tier();let h=chips("coming","Will you come on the day?",[YES,NO]);
@@ -642,23 +735,30 @@ function seatsView(){const t=tier();let h=chips("coming","Will you come on the d
   if(t.c>1)h+=stepper("nC","Children coming",1,t.c,"Aged 6 to 15.");
   fitAdults(+W.f.nA||1);fitPeople(+W.f.nC||1,()=>({}));
   h+=`<div class="seatbox"><h4>${W.adults.length>1?"The adults":"The adult"}</h4>${W.adults.map((p,i)=>`<div class="arow"><input class="in${W.err.rows&&!String(p.name||"").trim()?" bad":""}" data-ad="${i}" value="${esc(p.name||"")}" placeholder="Full name" aria-label="Adult ${i+1} full name" autocomplete="${i?"off":"name"}"></div>`).join("")}<h4>${W.people.length>1?"The children":"The child"}</h4>${rows("kids")}</div>`}
- else if(W.f.coming===NO)h+=`<p class="note">No problem. Your gift still brings ${kidsTxt(kidsN())} to Toto Eve.</p>`;
+ else if(W.f.coming===NO)h+=`<p class="note">No problem. Your gift still ${giftTxt(kidsN(),amount())}.</p>`;
  return h}
 
 /* the questions, one screen at a time */
 const PERSON=[
- {t:"About you",h:"Your name goes on your thank-you poster.",
-  v:()=>tsum()+inp("fullName","Your full name",{ac:"name"})+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`+(W.f.tier==="champion"?inp("wall","Name for the Sponsors' Wall",{opt:1,ph:"For example: The Mugisha family"}):""),
+ {t:"About you",h:"Your name goes on your badge poster.",
+  v:()=>tsum()+inp("fullName","Your full name",{ac:"name"})+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`+(tier().wall?inp("wall","Name for the Sponsors' Wall",{opt:1,ph:"For example: The Mugisha family"}):""),
   c:()=>{const E={};req(["fullName","phone","email"],E);chkTel("phone",E);chkMail("email",E);return E}},
- {t:"Who is coming on the day?",h:()=>`Your ${tier().name} comes with ${tier().perks[0].replace("Seats","seats")}.`,
+ {t:"Who is coming on the day?",h:()=>`Your ${tier().name} comes with ${(tier().seat||tier().perks[0]).replace("Seats","seats")}.`,
   v:seatsView,
   c:()=>{const E={};if(!W.f.coming)E.coming="Choose one.";else if(W.f.coming===YES&&(W.adults.some(p=>!String(p.name||"").trim())||W.people.some(p=>!String(p.name||"").trim()||!p.age)))E.rows="Write every name, and each child's age.";return E}},
  {t:"Last check",h:"Check the details, then save your place.",go:()=>`Save and give ${fmt(amount())}`,
-  v:()=>tsum()+sumRows([["Your name",W.f.fullName],["Phone",W.f.phone],["Email",W.f.email],["Sponsors' Wall",W.f.tier==="champion"?(W.f.wall||W.f.fullName):""],["Coming on the day",coming()?[...W.adults.map(p=>p.name),...W.people.map(p=>`${p.name} (${p.age})`)].join(", "):"Not using the seats"]])+ticks([...(coming()?[["c_stay","An adult stays with the children all day."]]:[]),DATA]),
+  v:()=>tsum()+sumRows([["Your name",W.f.fullName],["Phone",W.f.phone],["Email",W.f.email],["Sponsors' Wall",tier().wall?(W.f.wall||W.f.fullName):""],["Coming on the day",coming()?[...W.adults.map(p=>p.name),...W.people.map(p=>`${p.name} (${p.age})`)].join(", "):"Not using the seats"]])+ticks([...(coming()?[["c_stay","An adult stays with the children all day."]]:[]),DATA]),
   c:()=>{const E={};chkTicks([...(coming()?["c_stay"]:[]),"c_data"],E);return E}}];
+const AMOUNT={t:"How much would you like to give?",h:"Any amount from RWF 5,000. Every RWF 30,000 brings one more child, and your badge rises with your gift.",
+ v:()=>`<div class="fld${W.err.amt?" bad":""}"><label for="f_amt">Your gift in RWF</label><input class="in" id="f_amt" data-f="amt" inputmode="numeric" autocomplete="off" value="${esc(W.f.amt||"")}" placeholder="For example: 200,000">${e("amt")}</div><div class="chips quick" role="group" aria-label="Quick amounts">${[50000,100000,250000,500000,1000000,5000000].map(v=>`<button type="button" data-amt="${v}" aria-pressed="${amtIn()===v}">${fmt(v)}</button>`).join("")}</div><div class="amtres" id="amtRes">${amtRes()}</div>`,
+ c:()=>{const E={};if(amtIn()<5000)E.amt="Write an amount of RWF 5,000 or more.";return E}};
+function amtRes(){const a=amtIn();if(a<5000)return `<div><b>Write your amount</b><small>From RWF 5,000, every gift earns a badge.</small></div>`;
+ const k=levelFor(a),t=TIERS[k],next=LEVELS.map(x=>TIERS[x]).find(x=>x.amt>a);
+ return `<canvas data-medal="${k}" aria-hidden="true"></canvas><div><b>${esc(t.name)} badge</b><small>${esc(cap1(giftTxt(Math.floor(a/30000),a)))}.${next?` ${fmt(next.amt-a)} more makes you a ${esc(next.name)}.`:" The highest badge there is. Thank you!"}</small></div>`}
+const personFlow=()=>[...(isCustom()?[AMOUNT]:[]),PERSON[0],...(tier().a&&kidsN()>=1?[PERSON[1]]:[]),PERSON[2]];
 const COMPANY=[
- {t:"Your company",h:"Every RWF 300,000 brings ten public-school children, with seats for ten of your staff families.",
-  v:()=>inp("company","Company name",{ac:"organization"})+stepper("kidsCo","Children you sponsor",10,100,"",10)+`<div class="total" id="tot"><span>Your gift</span><b>${fmt(amount())}</b></div>`+`<div class="two">${inp("wall","Name on the Sponsors' Wall",{opt:1,ph:"Your company name"})}${inp("tin","TIN, for your receipt",{opt:1})}</div>`,
+ {t:"Your company or group",h:"Every RWF 300,000 brings ten public-school children, with seats for ten of your staff families. Your badge rises with your gift.",
+  v:()=>inp("company","Company or group name",{ac:"organization"})+stepper("kidsCo","Children you sponsor",10,100,"",10)+`<div class="total" id="tot"><span>Your gift</span><b>${fmt(amount())}</b></div>`+`<div class="two">${inp("wall","Name on the Sponsors' Wall",{opt:1,ph:"Your company name"})}${inp("tin","TIN, for your receipt",{opt:1})}</div>`,
   c:()=>{const E={};req(["company"],E);return E}},
  {t:"Who can we talk to?",h:"We send the confirmation and your thank-you poster to this person.",
   v:()=>`<div class="two">${inp("contactName","Full name",{ac:"name"})}${inp("jobTitle","Job title",{opt:1})}</div><div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Work email",{t:"email"})}</div>`,
@@ -718,15 +818,48 @@ async function readList(file){W.parsing=true;delete W.err.up;const box=$("#upres
  W.parsing=false;draw()}
 
 
+/* badge medals: drawn for the cards, the wall and the poster */
+const MFD='"Fredoka","Baloo 2",ui-rounded,system-ui,sans-serif';
+const ICON={
+ spark(x){x.beginPath();x.moveTo(50,6);x.bezierCurveTo(54,34,66,46,94,50);x.bezierCurveTo(66,54,54,66,50,94);x.bezierCurveTo(46,66,34,54,6,50);x.bezierCurveTo(34,46,46,34,50,6);x.fill();x.beginPath();x.moveTo(82,8);x.quadraticCurveTo(83,17,92,18);x.quadraticCurveTo(83,19,82,28);x.quadraticCurveTo(81,19,72,18);x.quadraticCurveTo(81,17,82,8);x.fill()},
+ buddy(x){x.beginPath();x.arc(33,30,13,0,7);x.arc(67,30,13,0,7);x.fill();x.beginPath();x.moveTo(8,88);x.bezierCurveTo(8,64,18,50,33,50);x.bezierCurveTo(41,50,47,54,50,60);x.bezierCurveTo(53,54,59,50,67,50);x.bezierCurveTo(82,50,92,64,92,88);x.closePath();x.fill()},
+ heart(x){x.fill(new Path2D("M50 88C22 68 8 52 8 34C8 19 19 9 32 9C40 9 46 13 50 20C54 13 60 9 68 9C81 9 92 19 92 34C92 52 78 68 50 88Z"))},
+ home(x,bg){x.fill(new Path2D("M50 8L95 46H82V90H18V46H5Z"));x.fillStyle=bg;x.fill(new Path2D("M50 76C38 67 33 61 33 55C33 50 37 46 41.5 46C45 46 48 48 50 51C52 48 55 46 58.5 46C63 46 67 50 67 55C67 61 62 67 50 76Z"))},
+ trophy(x,bg){x.fill(new Path2D("M27 8H73V16H91V28C91 43 81 52 68 53C64 60 58 64 55 65V73H67V84H33V73H45V65C42 64 36 60 32 53C19 52 9 43 9 28V16H27Z"));x.fill(new Path2D("M26 87H74V95H26Z"));x.fillStyle=bg;x.fill(new Path2D("M17 24V28C17 36 22 42 29 44C28 39 27 34 27 28V24Z"));x.fill(new Path2D("M83 24H73V28C73 34 72 39 71 44C78 42 83 36 83 28Z"))},
+ shield(x,bg){x.fill(new Path2D("M50 5L89 18V46C89 70 73 86 50 95C27 86 11 70 11 46V18Z"));x.fillStyle=bg;x.fill(new Path2D("M50 25L56.5 39.5L72 41L60 51.5L63.5 67L50 59L36.5 67L40 51.5L28 41L43.5 39.5Z"))},
+ bus(x,bg){x.fill(new Path2D("M20 8H80C87 8 91 12 91 19V80H84V92H71V80H29V92H16V80H9V19C9 12 13 8 20 8Z"));x.fillStyle=bg;x.fill(new Path2D("M17 24H83V50H17Z"));x.fill(new Path2D("M36 13H64V18H36Z"));x.beginPath();x.arc(24,64,6.5,0,7);x.arc(76,64,6.5,0,7);x.fill()},
+ arena(x,bg){x.fill(new Path2D("M50 12C76 12 93 19 93 28V72C93 82 76 89 50 89C24 89 7 82 7 72V28C7 19 24 12 50 12Z"));x.fillStyle=bg;x.fill(new Path2D("M50 19C70 19 84 23.5 84 28S70 37 50 37S16 32.5 16 28S30 19 50 19Z"));x.lineWidth=5;x.strokeStyle=bg;x.beginPath();for(let i=0;i<=10;i++){const px=12+i*7.6,py=i%2?48:58;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.fillRect(32,66,36,14)},
+ crown(x,bg){x.fill(new Path2D("M9 76L15 26L35 50L50 13L65 50L85 26L91 76Z"));x.fill(new Path2D("M9 82H91V92H9Z"));x.fillStyle=bg;x.beginPath();x.arc(50,62,6,0,7);x.arc(29,65,4.5,0,7);x.arc(71,65,4.5,0,7);x.fill()},
+ plus(x){x.fill(new Path2D("M40 10H60V40H90V60H60V90H40V60H10V40H40Z"))}};
+function ringText(x,text,R,size,color){x.save();x.fillStyle=color;x.textAlign="center";x.textBaseline="middle";x.font=`600 ${size}px ${MFD}`;
+ const ch=[...text],tw=ch.reduce((s,c)=>s+x.measureText(c).width,0),k=(2*Math.PI*R)/tw;let a=-Math.PI/2;
+ ch.forEach(c=>{const w=x.measureText(c).width*k;x.save();x.rotate(a+w/(2*R)+Math.PI/2);x.translate(0,-R);x.fillText(c,0,0);x.restore();a+=w/R});x.restore()}
+function seal(x,R,n){x.beginPath();for(let i=0;i<n;i++){const a0=(i-.5)*2*Math.PI/n-Math.PI/2,a1=i*2*Math.PI/n-Math.PI/2,a2=(i+.5)*2*Math.PI/n-Math.PI/2;if(!i)x.moveTo(Math.cos(a0)*R*.92,Math.sin(a0)*R*.92);x.quadraticCurveTo(Math.cos(a1)*R*1.08,Math.sin(a1)*R*1.08,Math.cos(a2)*R*.92,Math.sin(a2)*R*.92)}x.closePath()}
+function medal(x,cx,cy,R,t,o={}){const m=t.m;x.save();x.translate(cx,cy);
+ if(o.shadow!==false){x.save();x.translate(R*.03,R*.06);x.fillStyle="rgba(0,0,0,.22)";seal(x,R,26);x.fill();x.restore()}
+ x.fillStyle=m.d;seal(x,R,26);x.fill();if(m.rim){x.strokeStyle=m.rim;x.lineWidth=Math.max(1.5,R*.025);x.stroke()}
+ x.fillStyle=m.c;x.beginPath();x.arc(0,0,R*.84,0,7);x.fill();
+ x.strokeStyle=m.ink;x.globalAlpha=.55;x.lineWidth=Math.max(1.2,R*.012);x.setLineDash([R*.012,R*.04]);x.lineCap="round";x.beginPath();x.arc(0,0,R*.79,0,7);x.stroke();x.beginPath();x.arc(0,0,R*.6,0,7);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+ if(R>=40)ringText(x,`${t.name.toUpperCase()} ✦ FILL THE ARENA ✦ `,R*.695,Math.max(9,R*.105),m.ink);
+ x.fillStyle=m.face;x.beginPath();x.arc(0,0,R*.55,0,7);x.fill();
+ const s=R*(R<40?.9:.62);x.save();x.translate(-s/2,-s/2);x.scale(s/100,s/100);x.fillStyle=m.ico;ICON[m.icon](x,m.face);x.restore();x.restore()}
+function mini(cv,t,size){const r=Math.max(2,devicePixelRatio||1);cv.width=cv.height=Math.round(size*r);const x=cv.getContext("2d");x.scale(r,r);medal(x,size/2,size/2,size*.44,t,{shadow:size>80})}
+function paintMedals(){$$("canvas[data-medal]").forEach(cv=>{const k=cv.dataset.medal,t=k==="beyond"?BEYOND:TIERS[k];if(t)mini(cv,t,cv.clientWidth||112)})}
+
 /* thank-you poster: 1080 x 1920, for WhatsApp and Instagram stories */
 const PST={
  friend:{name:"Toto Friend",bg:["#E23A84","#9E0F4C"],ink:"#FFFFFF",soft:"#FFE1EE",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(200,30,106,.62)",foot:"#7E0B3C"},
  family:{name:"Toto Family",bg:["#1B958C","#0A4C48"],ink:"#FFFFFF",soft:"#D3F3EE",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(18,122,116,.62)",foot:"#083F3B"},
  champion:{name:"Toto Champion",bg:["#FFCB52","#F0A012"],ink:"#15284B",soft:"#4A3608",acc:"#C81E6A",accInk:"#FFFFFF",tint:"rgba(244,177,42,.55)",foot:"#15284B",footInk:"#FFFFFF",logo:"#15284B"},
- company:{name:"Company Sponsor",bg:["#24427A","#0B1530"],ink:"#FFFFFF",soft:"#C9D3E8",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(21,40,75,.6)",foot:"#060D20"}};
+ company:{name:"Toto Hero",bg:["#3B7BE8","#15409A"],ink:"#FFFFFF",soft:"#DCE8FF",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(47,111,219,.6)",foot:"#0E2C6E"},
+ spark:{name:"Toto Spark",bg:["#5AAEFF","#1A64BF"],ink:"#FFFFFF",soft:"#DCEBFF",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(47,127,224,.6)",foot:"#0E3F7E"},
+ buddy:{name:"Toto Buddy",bg:["#1DB58E","#0B6B53"],ink:"#FFFFFF",soft:"#D3F3EE",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(15,138,107,.6)",foot:"#07473A"},
+ bus:{name:"Bus Captain",bg:["#FF8A3D","#C2410C"],ink:"#FFFFFF",soft:"#FFE2CF",acc:"#FFF4D6",accInk:"#15284B",tint:"rgba(194,65,12,.55)",foot:"#7C2A06"},
+ pillar:{name:"Arena Pillar",bg:["#C98A4F","#6B3F14"],ink:"#FFFFFF",soft:"#F6E9DA",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(120,71,24,.6)",foot:"#4A2A0C"},
+ circle:{name:"Indatwa Circle",bg:["#24427A","#060D20"],ink:"#FFFFFF",soft:"#C9D3E8",acc:"#F4B12A",accInk:"#15284B",tint:"rgba(11,21,48,.65)",foot:"#000814"}};
 const PIMG={};const pImg=src=>PIMG[src]||(PIMG[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete PIMG[src];no(new Error("img"))};i.src=src}));
 async function makePoster(d){
- const S=PST[d.tier]||PST.friend,kids=Math.max(1,+d.kids||1),name=String(d.name||"").trim()||"Our sponsor",W=1080,H=1920;
+ const S=PST[d.tier]||PST.friend,kids=Math.max(0,+d.kids||0),name=String(d.name||"").trim()||"Our sponsor",W=1080,H=1920;
  const FD='"Fredoka","Baloo 2",ui-rounded,system-ui,sans-serif',FT='"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif';
  try{await Promise.all(["700 120px Fredoka","600 80px Fredoka",'700 44px "Atkinson Hyperlegible Next"','500 44px "Atkinson Hyperlegible Next"'].map(f=>document.fonts.load(f)))}catch(x){}
  const [logo,kidsImg,arena]=await Promise.all([pImg("assets/toto-white.png"),pImg("assets/kids-1600.webp"),pImg("assets/bk-arena-photo-1080.jpg")]);
@@ -752,9 +885,10 @@ async function makePoster(d){
  // footer band
  x.fillStyle=S.foot;x.fillRect(0,1748,W,H-1748);
  const fi=S.footInk||"#fff";
- x.fillStyle=fi;font(600,46,FD);x.textBaseline="alphabetic";x.fillText("Monday 28 December 2026",80,1826);
+ let f1=46,f2=44;for(;f1>28;f1-=2,f2-=2){font(600,f1,FD);const w1=x.measureText("Monday 28 December 2026").width;font(600,f2,FD);if(w1+x.measureText("#TotoEve2027").width+36<=W-160)break}
+ x.fillStyle=fi;font(600,f1,FD);x.textBaseline="alphabetic";x.fillText("Monday 28 December 2026",80,1826);
  font(500,34,FT);x.globalAlpha=.85;x.fillText("BK Arena, Kigali",80,1876);x.globalAlpha=1;
- x.textAlign="right";x.fillStyle=S.foot===S.acc?fi:S.acc;font(600,44,FD);x.fillText("#TotoEve2027",W-80,1826);
+ x.textAlign="right";x.fillStyle=S.foot===S.acc?fi:S.acc;font(600,f2,FD);x.fillText("#TotoEve2027",W-80,1826);
  font(500,32,FT);x.fillStyle=fi;x.globalAlpha=.85;x.fillText("cirq360.com",W-80,1876);x.globalAlpha=1;x.textAlign="left";
  // logo (tinted navy on gold)
  const lh=104,lw=Math.round(lh*logo.width/logo.height);
@@ -762,10 +896,10 @@ async function makePoster(d){
  else x.drawImage(logo,80,86,lw,lh);
  font(600,34,FD);x.fillStyle=S.ink;x.globalAlpha=.9;x.fillText("Toto Eve 2027",80+lw+26,150);x.globalAlpha=1;
  // sticker: level name around, children in the middle
- sticker(x,880,262,150,S,S.name,kids,FD);
+ medal(x,880,262,150,TIERS[d.tier]||TIERS.friend);
  // words
  let y=540;
- x.fillStyle=S.acc===S.ink?S.ink:(S.logo?S.acc:S.acc);font(600,84,FD);x.fillText("Thank you,",80,y);
+ x.fillStyle=S.acc===S.ink?S.ink:(S.logo?S.acc:S.acc);font(600,84,FD);x.fillText(S.name,80,y);
  // the name: as big as fits, up to two lines
  let size=150,lines;
  for(;size>=70;size-=4){font(700,size,FD);lines=wrap(x,name,W-160);if(lines.length<=2&&lines.every(l=>x.measureText(l).width<=W-160))break}
@@ -773,7 +907,7 @@ async function makePoster(d){
  x.fillStyle=S.ink;y+=size*1.02;lines.forEach((l,i)=>{x.fillText(l,80,y+i*size*1.0)});y+=(lines.length-1)*size*1.0;
  // the sentence
  font(700,46,FT);x.fillStyle=S.ink;x.globalAlpha=.95;
- const sent=`You're bringing ${kids===1?"a child from a public school":kids+" children from public schools"} to Toto Eve 2027. Thank you for giving them a day to dream.`;
+ const sent=`Your gift ${giftTxt(kids,+d.amt||(TIERS[d.tier]||TIERS.friend).amt)} 2027. Thank you for helping ${kids>1?"them":"a child"} dream big.`;
  const sl=wrap(x,sent,W-170);y+=88;sl.forEach((l,i)=>x.fillText(l,80,y+i*60));x.globalAlpha=1;
  return c;
  function wrap(cx,t,max){const ws=t.split(/\s+/),out=[];let cur="";ws.forEach(w=>{const tr=cur?cur+" "+w:w;if(cx.measureText(tr).width>max&&cur){out.push(cur);cur=w}else cur=tr});if(cur)out.push(cur);return out}
@@ -796,11 +930,14 @@ function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a
 function hexA(h,a){const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return `rgba(${v[0]},${v[1]},${v[2]},${a})`}
 
 /* drawing */
-const flow=()=>W.mode==="list"?[{t:"Upload your list",h:"Your reference: "+W.ref,go:"Send the list",v:()=>{W.f.listLater="Upload it now";return listChoice()},c:()=>listCheck()}]:W.g==="sponsor"?(isCo()?COMPANY:PERSON):FLOWS[W.g]||[];
+const flow=()=>W.mode==="list"?[{t:"Upload your list",h:"Your reference: "+W.ref,go:"Send the list",v:()=>{W.f.listLater="Upload it now";return listChoice()},c:()=>listCheck()}]:W.g==="sponsor"?(isCo()?COMPANY:personFlow()):FLOWS[W.g]||[];
 const val=v=>typeof v==="function"?v():v;
+function badgeCard(k){const t=TIERS[k],dk=k==="circle";
+ return `<article class="tier${k==="family"?" feat":""}${dk?" dark":""}" style="--c:${t.col};--ci:${t.ink};--cl:${t.cl};--cd:${t.cd}"><canvas data-medal="${k}" aria-hidden="true"></canvas><span class="chip">${t.chip}</span><h3>${esc(t.name)}</h3>${t.rw?`<p class="rw">${esc(t.rw)}</p>`:""}<p class="price${t.amt>=1e6?" big":""}">${fmt(t.amt)}</p><div class="unl"><b>What it unlocks</b><ul>${t.unl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><p class="ty">Your thank-you</p><ul>${t.perks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn" data-tier="${k}">Get this badge</button></article>`}
+function beyondCard(){return `<article class="tier beyond" style="--c:var(--mag);--ci:#fff;--cl:#FFE6F0;--cd:#A3124F"><canvas data-medal="beyond" aria-hidden="true"></canvas><span class="chip">Your own amount</span><h3>Go beyond</h3><p class="rw">Give more than any badge</p><p class="price">Any amount</p><div class="unl"><b>What it unlocks</b><ul><li>Every RWF 30,000 brings one more child</li><li>Your badge rises with your gift, all the way to Indatwa Circle</li><li>Planning a bigger gift? We will build a partnership with you</li></ul></div><p class="ty">Your thank-you</p><ul><li>Everything your badge level brings</li><li>Your name on the Wall of Badges</li></ul><button type="button" class="btn" data-tier="custom">Choose my amount</button></article>`}
 function whoView(){
  return `<div class="door"><span class="ic">${ic("cap")}</span><div><b>Are you a school?</b><small>Toto Eve is free for pupils and their teachers.</small></div><button type="button" class="btn" data-g="school">Register your school</button></div>
- <div class="tiers">${Object.entries(TIERS).map(([k,t])=>`<article class="tier${k==="family"?" feat":""}${k==="company"?" dark":""}" style="--c:${k==="company"?"#F4B12A":t.col};--ci:${k==="company"?"#15284B":t.ink};--cl:${t.cl};--cd:${t.cd}"><span class="chip">${t.chip}</span><h3>${esc(t.name)}</h3><p class="price">${fmt(t.amt)}</p><p class="what">${t.what}</p><p class="ty">Your thank-you</p><ul>${t.perks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn" data-tier="${k}">${t.chip}</button></article>`).join("")}</div>
+ ${TGROUPS.map(([h,p],g)=>`<div class="tgrp"><h4>${h}</h4><p>${p}</p><div class="tiers">${LEVELS.filter(k=>TIERS[k].g===g).map(badgeCard).join("")}${g===2?beyondCard():""}</div></div>`).join("")}
  <button type="button" class="guest" data-g="guest">I have an invitation</button>`}
 function draw(){const F=flow(),scr=["who","give","wait","done"].includes(W.mode)?null:F[W.i];
  $("#wiz").classList.toggle("open",W.mode==="who");
@@ -818,16 +955,17 @@ function draw(){const F=flow(),scr=["who","give","wait","done"].includes(W.mode)
  body.innerHTML=W.mode==="who"?h:`<div class="screen${W.dir<0?" rev":""}">${h}</div>`;
  const bad=body.querySelector(".bad .in,.in.bad,.ticks .bad input");if(bad&&Object.keys(W.err).length)bad.focus({preventScroll:false});
  if(W.mode==="done"&&W.g==="sponsor")teaser();
+ paintMedals();
 }
 const go=(d)=>{W.dir=d;W.err={};draw();const r=$("#wiz").getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-90,behavior:reduce?"auto":"smooth"})};
 const DEF={school:{pupilsPlanned:45},sponsor:{nA:1,nC:1,kidsCo:10},guest:{}};
-const start=(g,t)=>{Object.assign(W,{g,i:0,f:{...DEF[g],...(t?{tier:t,nC:TIERS[t].c||1}:{})},people:[],adults:[],pupils:[],file:null,issues:[],warns:[],err:{},ref:"",sent:null,mode:"reg",paid:false,poster:null,payAmount:0,kids:0});go(1)};
+const start=(g,t)=>{Object.assign(W,{g,i:0,f:{...DEF[g],...(t?{tier:t,nC:(TIERS[t]||{}).c||1}:{})},people:[],adults:[],pupils:[],file:null,issues:[],warns:[],err:{},ref:"",sent:null,mode:"reg",paid:false,poster:null,payAmount:0,kids:0});go(1)};
 
 /* giving: Chango plugs in here (CONFIG.chango.live) */
-function giveView(){const t=tier(),a=W.payAmount||amount(),n=W.kids||kidsN();
- let h=`<h3>${W.ref&&W.sent?"Last step: your gift":"Your gift"}</h3><p class="hint">Your place is saved as <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:${t.col};--ci:${t.ink}"><small>${esc(t.name)}</small><div class="amt">${fmt(a)}</div><p>Brings ${kidsTxt(n)} to Toto Eve.</p></div>`;
+function giveView(){const t=tier(),a=W.payAmount||amount(),n=W.kids||kidsN(),bn=TIERS[bk(a)].name;
+ let h=`<h3>${W.ref&&W.sent?"Last step: your gift":"Your gift"}</h3><p class="hint">Your ${t.a&&n>=1?"place":"pledge"} is saved as <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:${t.col};--ci:${t.ink}"><small>${esc(bn)} badge</small><div class="amt">${fmt(a)}</div><p>${esc(cap1(giftTxt(n,a)))}.</p></div>`;
  if(CONFIG.chango.live)return h+chips("gm","How would you like to give?",["Mobile money","Card"])+(W.f.gm==="Mobile money"?inp("gphone","Mobile money number",{t:"tel"}):"")+`<p class="err" role="alert">${W.err._?esc(W.err._):""}</p><div class="wfoot"><button type="button" class="btn bm" id="wGive" ${W.busy?"disabled":""}>${W.busy?"Connecting to Chango…":"Give "+fmt(a)}</button><button type="button" class="link" data-fin="later">Give later</button></div>`;
- const msg=encodeURIComponent(`Hello Toto Eve, I would like to give my ${t.name} sponsorship today (${fmt(a)}). My reference is ${W.ref}.`);
+ const msg=encodeURIComponent(`Hello Toto Eve, I would like to give my ${bn} sponsorship today (${fmt(a)}). My reference is ${W.ref}.`);
  return h+`<div class="soon"><b>Online giving with Chango opens very soon</b><p>Thank you for your patience. We will email you${W.mail?` at <b>${esc(W.mail)}</b>`:""} as soon as it is ready.</p><p>Want to give today? Call or WhatsApp us and we will help you right away.</p><div class="ways2"><a class="btn bn" href="tel:${TEL}">${ic("phone")}Call ${esc(CONFIG.phone)}</a><a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${ic("chat")}WhatsApp us</a></div></div><div class="wfoot"><button type="button" class="btn bm" data-fin="later">Finish</button></div>`}
 const waitView=()=>`<div class="done"><div class="spin" aria-hidden="true"></div><h3 style="margin-top:20px">Check your phone</h3><p class="hint" style="margin-top:10px">Approve ${fmt(W.payAmount||amount())} with your PIN. This page updates by itself.</p></div>`;
 
@@ -836,16 +974,17 @@ function doneView(){const g=W.g,f=W.f,mail=f.email||W.mail||"";let title="You're
  if(W.listDone){title="List received!";L=[`${W.pupils.length} names saved for ${esc(W.ref)}`,"We'll call you if anything needs fixing"]}
  else if(g==="school"){title="Your school is registered!";L=["Bring: school uniform, your teachers and your school bus",f.listLater==="Later"?"Upload the pupil list from the link in your email, by 21 December":`${W.pupils.length} pupils on your list`,"We confirm your place by phone or email"]}
  else if(g==="guest"){title=f.attending&&f.attending.startsWith("Yes")?"See you there!":"Thank you for letting us know";L=["Your seat details come by email"]}
- else if(g==="sponsor"){const nm=isCo()?f.company:first(f.fullName),n=W.kids||kidsN();
-  title=W.paid?`Thank you${nm?", "+nm:""}!`:`Thank you${nm?", "+nm:""}! Your place is saved`;
-  L=W.paid?[`Your gift brings ${kidsTxt(n)} to Toto Eve`,"Your receipt is on its way to your email"]:[`Your gift: ${fmt(W.payAmount||amount())} for ${kidsTxt(n)}`,CONFIG.chango.live?"Give any time from the link in your email":"We email you as soon as online giving opens. To give today, call or WhatsApp us","Your thank-you poster comes by email once your gift is in"];
-  extra=`<div id="tz"></div>`}
+ else if(g==="sponsor"){const nm=isCo()?f.company:first(f.fullName),n=W.kids||kidsN(),a=W.payAmount||amount();
+  title=W.paid?`Thank you${nm?", "+nm:""}!`:`Thank you${nm?", "+nm:""}! Your ${tier().a&&n>=1?"place":"pledge"} is saved`;
+  L=W.paid?[`Your gift ${giftTxt(n,a)}`,"Your name joins the Wall of Badges","Your receipt is on its way to your email"]:[`Your gift of ${fmt(a)} ${giftTxt(n,a)}`,CONFIG.chango.live?"Give any time from the link in your email":"We email you as soon as online giving opens. To give today, call or WhatsApp us","Your badge poster unlocks and your name joins the Wall of Badges once your gift is in"];
+  const cp=captionFor(posterData());
+  extra=`<div id="tz"></div><div class="cap"><b>Pass the challenge on</b><small>Post your badge poster with this caption, and tag three friends where it says.</small><p class="capt">${esc(cp)}</p><div class="ways2"><button type="button" class="btn bm" data-copy="${esc(cp)}">${ic("share")}Copy the caption</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(cp)}" target="_blank" rel="noopener">${ic("chat")}Send on WhatsApp</a></div></div>`}
  return `<div class="done"><div class="ok">${ic("check")}</div><h3 style="margin-top:18px">${esc(title)}</h3><p class="hint" style="margin-top:12px">Your reference number</p><div class="ref" id="refv">${esc(W.ref)}</div><div><button type="button" class="link" data-copy="${esc(W.ref)}">Copy it</button></div>${extra}<ul>${L.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}${mail?`<li>${ic("mail")}<span>We sent everything to <b>${esc(mail)}</b>. Check your spam folder if you don't see it.</span></li>`:""}</ul>${(!CONFIG.submitUrl&&PREVIEW)?`<p class="note">Preview: on the live website this is saved in the Google Sheet and the email is sent. Nothing was saved here.</p>`:""}<div class="wfoot" style="justify-content:center"><button type="button" class="btn bn" data-again="1">Register someone else</button></div></div>`}
 /* the poster preview on the done screen: open after the gift, blurred until then */
-function posterData(){return W.poster||{name:isCo()?(W.f.company||""):(W.f.fullName||""),tier:W.f.tier||"friend",kids:W.kids||kidsN()}}
+function posterData(){const a=W.payAmount||amount();return W.poster||{name:isCo()?(W.f.company||""):(W.f.fullName||""),tier:bk(a),kids:W.kids||kidsN(),amt:a}}
 async function teaser(){const box=$("#tz");if(!box)return;const open=W.paid||PREVIEW;
  try{const c=await makePoster(posterData());if(!$("#tz"))return;const url=c.toDataURL("image/jpeg",.7);
-  box.innerHTML=open?`<button type="button" class="teaser" data-poster="1" aria-label="Open your thank-you poster"><img src="${url}" alt="Your thank-you poster"><span>${ic("share")}${W.paid?"Open your poster":"Preview your poster"}</span></button>`:`<div class="teaser lock"><img src="${url}" alt=""><span>${ic("lock")}Unlocks when your gift is in</span></div>`}
+  box.innerHTML=open?`<button type="button" class="teaser" data-poster="1" aria-label="Open your badge poster"><img src="${url}" alt="Your badge poster"><span>${ic("share")}${W.paid?"Open your badge poster":"Preview your badge poster"}</span></button>`:`<div class="teaser lock"><img src="${url}" alt=""><span>${ic("lock")}Unlocks when your gift is in</span></div>`}
  catch(x){box.innerHTML=""}}
 
 /* sending */
@@ -866,7 +1005,8 @@ async function register(){
  const f={};for(const k in W.f){const v=W.f[k];f[k]=typeof v==="string"?v.trim():v}
  ["phone","headPhone","driverPhone"].forEach(k=>{if(f[k])f[k]=telNorm(f[k])});
  const sp=W.g==="sponsor";
- if(sp){f.coming=coming()?"Yes":"No";if(isCo()){f.kidsCo=String(kidsN());f.wall=f.wall||f.company}else if(f.tier==="champion")f.wall=f.wall||f.fullName;else delete f.wall;delete f.nA;delete f.nC;if(!isCo())delete f.kidsCo}
+ if(sp){f.coming=coming()?"Yes":"No";if(isCo()){f.kidsCo=String(kidsN());f.wall=f.wall||f.company}else if(tier().wall)f.wall=f.wall||f.fullName;else delete f.wall;
+  f.badge=bk(amount());if(isCustom()){f.amt=String(amount());f.kids=String(kidsN())}else delete f.amt;delete f.nA;delete f.nC;if(!isCo())delete f.kidsCo}
  const ref=newRef();
  const payload={action:"register",ref,group:W.g,submittedAt:new Date().toISOString(),fields:f,amount:amount(),
   people:(sp&&!coming())?[]:W.people.filter(p=>String(p.name||"").trim()).map(p=>({name:String(p.name).trim(),phone:telNorm(p.phone),age:p.age||""})),
@@ -901,6 +1041,7 @@ async function sendList(){
 const wiz=$("#wiz");
 wiz.addEventListener("click",ev=>{const t=ev.target;
  const tb=t.closest("[data-tier]");if(tb){start("sponsor",tb.dataset.tier);return}
+ const qa=t.closest("[data-amt]");if(qa){W.f.amt=qa.dataset.amt;delete W.err.amt;draw();body.querySelector(".screen").style.animation="none";return}
  const g=t.closest("[data-g]");if(g){start(g.dataset.g);return}
  if(t.closest("#wBack")){if(W.i>0){W.i--;go(-1)}else{W.mode="who";go(-1)}return}
  const c=t.closest("[data-chip]");if(c){W.f[c.dataset.chip]=c.dataset.v;delete W.err[c.dataset.chip];if(c.dataset.chip==="listLater"||c.dataset.chip==="coming")W.err={};draw();body.querySelector(".screen").style.animation="none";return}
@@ -920,7 +1061,8 @@ wiz.addEventListener("click",ev=>{const t=ev.target;
 });
 wiz.addEventListener("input",ev=>{const t=ev.target;
  if(t.dataset.f&&t.type!=="checkbox"&&t.type!=="file"){W.f[t.dataset.f]=t.value;const w=t.closest(".fld");if(w&&w.classList.contains("bad")){w.classList.remove("bad");const m=w.querySelector(".err");m&&m.remove();delete W.err[t.dataset.f]}
-  if(t.dataset.f==="fullName"&&W.adults[0]&&!W.adults[0].edited)W.adults[0].name=t.value}
+  if(t.dataset.f==="fullName"&&W.adults[0]&&!W.adults[0].edited)W.adults[0].name=t.value
+  if(t.dataset.f==="amt"&&$("#amtRes")){$("#amtRes").innerHTML=amtRes();$$(".quick button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.amt===amtIn())));paintMedals()}}
  if(t.dataset.r!==undefined){W.people[+t.dataset.r][t.dataset.k]=t.value;t.classList.remove("bad")}
  if(t.dataset.ad!==undefined){W.adults[+t.dataset.ad].name=t.value;W.adults[+t.dataset.ad].edited=1;t.classList.remove("bad")}});
 wiz.addEventListener("change",ev=>{const t=ev.target;
@@ -950,17 +1092,18 @@ draw();
 
 /* thank-you poster window */
 const pst=$("#pst");let pstBlob=null,pstUrl="";
-const pstFile=()=>new File([pstBlob],"Toto-Eve-2027-thank-you.jpg",{type:"image/jpeg"});
+const pstFile=()=>new File([pstBlob],"Toto-Eve-2027-badge.jpg",{type:"image/jpeg"});let pstData=null;
 function pstOpen(){try{if(!pst.open)pst.showModal()}catch(x){pst.setAttribute("open","")}}
 function pstMsg(t){pstOpen();$("#pstBox").innerHTML=`<p class="pstwait" style="padding:20px;text-align:center">${esc(t)}</p>`;$("#pstShare").hidden=true;$("#pstSave").hidden=true}
-async function openPoster(d){pstOpen();$("#pstBox").innerHTML='<p class="pstwait">Making your poster…</p>';$("#pstShare").hidden=true;$("#pstSave").hidden=true;
+async function openPoster(d){pstData=d;pstOpen();$("#pstBox").innerHTML='<p class="pstwait">Making your poster…</p>';$("#pstShare").hidden=true;$("#pstSave").hidden=true;
  try{const c=await makePoster(d);pstBlob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("blob")),"image/jpeg",.92));
   if(pstUrl)URL.revokeObjectURL(pstUrl);pstUrl=URL.createObjectURL(pstBlob);
-  $("#pstBox").innerHTML=`<img src="${pstUrl}" alt="Thank-you poster for ${esc(d.name)}, ${esc((TIERS[d.tier]||TIERS.friend).name)}">`;
+  $("#pstBox").innerHTML=`<img src="${pstUrl}" alt="Badge poster for ${esc(d.name)}, ${esc((TIERS[d.tier]||TIERS.friend).name)}">`;
   $("#pstSave").href=pstUrl;$("#pstSave").hidden=false;
   $("#pstShare").hidden=!(navigator.canShare&&navigator.canShare({files:[pstFile()]}));
  }catch(x){pstMsg("We could not make the poster. Close this and try again.")}}
-$("#pstShare").onclick=async()=>{if(!pstBlob)return;try{await navigator.share({files:[pstFile()],text:`I'm sponsoring children at Toto Eve 2027, BK Arena. Join me: ${CONFIG.site} #TotoEve2027`})}catch(x){}};
+$("#pstShare").onclick=async()=>{if(!pstBlob)return;try{await navigator.share({files:[pstFile()],text:captionFor(pstData||{})})}catch(x){}};
+$("#pstCap").onclick=ev=>{const b=ev.currentTarget;navigator.clipboard?.writeText(captionFor(pstData||{})).then(()=>{b.textContent="Caption copied"}).catch(()=>{b.textContent="Copy it from your email"})};
 $("#pstClose").onclick=()=>pst.close();pst.addEventListener("click",ev=>{if(ev.target===pst)pst.close()});
 {const th=(QS.get("thanks")||"").toUpperCase(),demo=QS.get("poster");
  if(/^TE27-SPN-[A-Z0-9]{4,6}$/.test(th)){
@@ -971,6 +1114,48 @@ $("#pstClose").onclick=()=>pst.close();pst.addEventListener("click",ev=>{if(ev.t
    catch(x){pstMsg("We could not load your poster. Check your internet and open the link again.")}})()}
  else if(PREVIEW&&TIERS[demo])openPoster({name:QS.get("name")||"Aline Uwase",tier:demo,kids:+QS.get("kids")||TIERS[demo].kids})}
 
+
+/* the arena's seat map and the Wall of Badges */
+function wallOfBadges(){const L=FILL.wall.filter(w=>w&&w.name),n=Math.max(FILL.badges,L.length);
+ $("#bwall").innerHTML=`<h3>The Wall of Badges</h3><p>${n?`${n.toLocaleString("en-US")} ${n===1?"badge":"badges"} earned so far. Newest first.`:"Everyone whose gift is in, newest first."}</p>`+(L.length?`<div class="wgrid">${L.map((w,i)=>`<div class="wcard"><canvas data-medal="${TIERS[w.tier]?w.tier:"friend"}" aria-hidden="true"></canvas><div><b></b><small></small></div></div>`).join("")}</div>`:`<p class="wempty">The Wall is waiting for its first names. Earn a badge, and yours could be the one that starts it.</p>`);
+ $$("#bwall .wcard").forEach((c,i)=>{c.querySelector("b").textContent=L[i].name;c.querySelector("small").textContent=(TIERS[L[i].tier]||TIERS.friend).name})}
+/* the live board: unlocks, seat map, live feed, momentum */
+const stage=()=>{const c=FILL.children,S=FILL.steps;let i=S.findIndex(x=>c<x[0]);if(i<0)i=S.length;const lo=i?S[i-1][0]:0,hi=i<S.length?S[i][0]:lo;return {i,frac:i<S.length?Math.max(0,Math.min(1,(c-lo)/(hi-lo))):1}};
+const mood=f=>f>=.8?"Almost there":f>=.5?"More than halfway to this unlock":f>0?"On the way":"Waiting for the first gifts";
+const shortName=n=>{const p=String(n||"").trim().split(/\s+/);return p[0]+(p[1]?" "+p[1][0]+".":"")};
+const ago=at=>{const t=Date.parse(at);if(!t)return "";const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<2?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)===1?"yesterday":Math.round(m/1440)+" days ago"};
+function seatMap(){const cx=190,cy=104,dots=[];let per=0;const P=[];
+ for(let i=0;i<9;i++){const a=70+i*13.5,b=a*.5,p=Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)));P.push([a,b,p]);per+=p}
+ const step=per/500;P.forEach(([a,b,p],i)=>{const n=Math.round(p/step);for(let j=0;j<n;j++){const th=Math.PI/2+j*2*Math.PI/n;dots.push({x:cx+a*Math.cos(th),y:cy+b*Math.sin(th),i,f:Math.abs(((j/n+.5)%1)-.5)})}});
+ dots.sort((p,q)=>p.i-q.i||p.f-q.f);const on=Math.min(dots.length,Math.round(FILL.children/(FILL.goal/dots.length))),pal=["#F4B12A","#C81E6A","#4FA3FF","#14A37F","#FFF4D6"];
+ return `<svg viewBox="0 0 380 210" role="img" aria-label="BK Arena from above. The seats light up as children are sponsored."><ellipse cx="${cx}" cy="${cy}" rx="186" ry="100" fill="none" stroke="#B8743A" stroke-width="5" stroke-dasharray="12 4" opacity=".85"/>${dots.map((d,k)=>k<on?`<circle class="on" style="--k:${k}" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="2.8" fill="${pal[k%5]}"/>`:`<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="2.2" fill="none" stroke="rgba(220,228,243,.3)" stroke-width="1"/>`).join("")}<ellipse cx="${cx}" cy="${cy}" rx="56" ry="27" fill="#15284B" stroke="#F4B12A" stroke-width="2"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-family='${MFD}' font-weight="700" font-size="17" fill="#fff">BK Arena</text></svg>`}
+function board(){
+ const {i,frac}=stage(),S=FILL.steps,D=FILL.done,total=D.length+S.length,cur=Math.min(total,D.length+i+1),full=i>=S.length,days=Math.max(0,Math.ceil((T-Date.now())/864e5));
+ const L=FILL.wall.filter(w=>w&&w.name).slice(0,6);
+ const li=(st,n,t,sub,extra="")=>`<li class="${st}"><span class="dot">${st==="lok"?ic("check"):n}</span><div><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}${extra}</div></li>`;
+ const ladder=D.map(([t,sub],k)=>li("lok",k+1,t,sub)).join("")+S.map(([,t,sub],k)=>k<i?li("lok",D.length+k+1,t,sub):k===i?li("lnow",D.length+k+1,t,sub,`<div class="lbar" role="img" aria-label="${esc(mood(frac))}"><i style="width:${Math.max(3,Math.round(frac*100))}%"></i></div><span class="mood">${esc(mood(frac))}</span>`):li("llater",D.length+k+1,t,"")).join("");
+ const E=FILL.encore,eo=full||E.open;
+ const enc=`<div class="encore${eo?" open":""}"><span class="ic">${ic(eo?"heart":"lock")}</span><div><b>${esc(eo?E.title:"Next goal: a surprise")}</b><small>${esc(eo?E.text:"It unlocks the moment the arena is full. Help us get there to see it.")}</small>${eo?`<div class="lbar"><i style="width:${Math.max(3,Math.round((+E.progress||0)*100))}%"></i></div>`:""}</div></div>`;
+ // momentum: badges per day for the last 7 days, from the wall's times
+ const day=864e5,today=new Date();today.setHours(0,0,0,0);const counts=[...Array(7)].map((_,k)=>FILL.wall.filter(w=>{const t=Date.parse(w&&w.at);return t&&t>=+today-(6-k)*day&&t<+today-(5-k)*day}).length);
+ const mx=Math.max(1,...counts),dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],timed=FILL.wall.some(w=>w&&Date.parse(w.at));
+ const mom=`<div class="mom"><h5>This week's momentum</h5>${timed?`<div class="bars" role="img" aria-label="Badges earned on each of the last seven days">${counts.map((c,k)=>`<div><i class="${c?"up":""}" style="height:${Math.round(8+c/mx*80)}%"></i><small>${k===6?"Today":dn[new Date(+today-(6-k)*day).getDay()]}</small></div>`).join("")}</div><p>${counts[6]?"Badges are coming in today.":"Today is still open. Be the first badge of the day."}</p>`:`<p>The bars grow here as badges come in, day by day.</p>`}</div>`;
+ const feed=`<div class="feed"><h5><span class="live" style="padding:5px 10px 5px 8px"><i aria-hidden="true"></i>Live</span>Just earned</h5>${L.length?`<ul>${L.map((w,k)=>`<li class="${k===0?"new":""}"><canvas data-medal="${TIERS[w.tier]?w.tier:"friend"}" aria-hidden="true"></canvas><span><b>${esc((w.co?w.name:shortName(w.name)))}</b> earned ${esc((TIERS[w.tier]||TIERS.friend).name)}${w.honour?` in honour of ${esc(w.honour)}`:""}</span>${w.at?`<time>${esc(ago(w.at))}</time>`:""}</li>`).join("")}</ul>`:`<p class="fnone">Waiting for the first badge. Yours could start the wave.</p>`}</div>`;
+ $("#board").innerHTML=`<div class="bhead"><span class="live"><i aria-hidden="true"></i>Live</span><b>The road to a full arena</b><small>${FILL.live?"Updated "+esc(ago(new Date(FILL.live).toISOString())):"Updated by the Toto team"} · ${days} ${days===1?"day":"days"} to go</small></div><div class="bgrid"><div class="bmap">${seatMap()}<p>Stage ${cur} of ${total}</p></div><div><ol class="ladder">${ladder}</ol>${enc}</div></div><div class="bfoot">${feed}${mom}</div>`;
+ const nxt=full?(eo?E.title:"the arena is full!"):S[i][1];
+ $("#liveChip").innerHTML=`<i aria-hidden="true"></i><span>Live · Stage ${cur} of ${total}. ${full?"The arena is full! Next: ":"Next unlock: "}<b>${esc(full?(eo?E.title:"a surprise"):nxt)}</b></span>`;
+ paintMedals()}
+function toast(w){const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.innerHTML=`<canvas data-medal="${TIERS[w.tier]?w.tier:"friend"}" aria-hidden="true"></canvas><span></span>`;t.querySelector("span").textContent=`${(w.co?w.name:shortName(w.name))} just earned ${(TIERS[w.tier]||TIERS.friend).name}`;document.body.appendChild(t);paintMedals();setTimeout(()=>t.remove(),6000)}
+/* on the real website, the board reads the latest totals from the Google script every minute (action=stats) */
+let seen=false;
+async function pull(){try{const r=await fetch(`${CONFIG.submitUrl}?action=stats`);const j=await r.json();if(!j||!j.ok)return;
+ const key=w=>(w&&w.name)+"|"+(w&&w.at),before=new Set(FILL.wall.map(key));
+ if(Number.isFinite(+j.children))FILL.children=+j.children;if(Number.isFinite(+j.badges))FILL.badges=+j.badges;if(Array.isArray(j.wall))FILL.wall=j.wall;if(j.encore)Object.assign(FILL.encore,j.encore);FILL.live=Date.now();
+ board();wallOfBadges();paintMedals();const fresh=FILL.wall.filter(w=>!before.has(key(w)));if(seen&&fresh[0])toast(fresh[0]);seen=true}catch(x){}}
+if(CONFIG.submitUrl&&!PREVIEW){pull();setInterval(pull,60000)}
+setInterval(()=>{if(!document.hidden)board()},60000);
+board();wallOfBadges();paintMedals();
+document.fonts&&document.fonts.ready.then(()=>{paintMedals();board()});
 
 /* confetti on success */
 function party(){if(reduce)return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const x=c.getContext("2d"),D=devicePixelRatio||1;c.width=innerWidth*D;c.height=innerHeight*D;x.scale(D,D);
@@ -989,10 +1174,14 @@ lb.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight")show(li+1);if(ev.key
 
 
 /* questions */
-const FQ=[["Is it free?","Free for schools: pupils and their teachers. Everyone else joins by sponsoring children from public schools, from RWF 30,000. Your sponsorship comes with seats for you and your child."],
+const FQ=[["Is it free?","Free for schools: pupils and their teachers. Everyone else can join the challenge by giving from RWF 5,000 and earning a badge. From RWF 30,000, your gift brings a child from a public school for the whole day and comes with seats for you and your child."],
+ ["How does the challenge work?","Pick a badge and give. When your gift is in, post your badge poster and tag three friends in your caption or the comments. They have 48 hours to earn a badge of their own and tag three more. Any badge counts, even RWF 5,000."],
+ ["Can I give more than the badge amounts?","Yes. Choose Go beyond and write your own amount. Every RWF 30,000 brings one more child, and your badge rises with your gift, all the way to Indatwa Circle."],
  ["What does my sponsorship pay for?","RWF 30,000 brings one child from a public school for the whole day: the school bus, meals, activities and their Passport to 2050."],
  ["How do I give?","Online giving with Chango opens very soon, and we will email you when it does. To give today, call or WhatsApp "+CONFIG.phone+"."],
- ["What do I get as a thank-you?","Seats for you and your child (as listed for your level), a thank-you poster to share on your story, and a certificate and photos from the day. Champions and companies also get their name on the Sponsors' Wall."],
+ ["What do I get as a thank-you?","Your badge poster to post, and your name on the Wall of Badges on this page. From Toto Friend up: seats for you and your child (as listed for your badge), and a certificate and photos from the day. From Toto Champion up, your name also goes on the Sponsors' Wall at BK Arena."],
+ ["When does my name go on the Wall of Badges?","As soon as we confirm your gift. Online giving with Chango opens very soon. Until then, call or WhatsApp "+CONFIG.phone+" to give."],
+ ["Can my church, office or friends give together?","Yes. Choose Toto Hero and register as a group, or each give and tag one another. 45 children fill a school bus: RWF 1,350,000 together makes you Bus Captains."],
  ["Who can come?","Children aged 6 to 15: with their school, or with the adult named on a sponsorship."],
  ["Can a child register?","Yes. A child can fill in the form with a grown-up's phone and email, because a grown-up comes along on the day."],
  ["My child's school is not registered.","Ask the head teacher to register here, for free. You can also come with a sponsorship."],
