@@ -1101,7 +1101,7 @@ async function post(payload){
   if(j){if(j.ok)return j;if(!/busy|Server error/.test(j.error||""))throw Object.assign(new Error(j.error||"save"),{server:true});last=new Error(j.error)}
   if(a<2)await sleep(2500*(a+1))}
  throw last||new Error("save")}
-const failMsg=x=>x.message==="off"?`Online registration is not switched on yet. Please call or WhatsApp ${CONFIG.phone} and we will register you.`:x.server?x.message:`We could not send it. Check your internet and try again, or call ${CONFIG.phone}.`;
+const failMsg=x=>x.message==="off"?`Online registration is not switched on yet. Please call or WhatsApp ${CONFIG.phone} and we will register you.`:x.server&&/^(Invalid reference|Unknown action)/.test(x.message)?`We are updating registration right now. Please try again in a few minutes, or call or WhatsApp ${CONFIG.phone} and we will register you by phone.`:x.server?x.message:`We could not send it. Check your internet and try again, or call ${CONFIG.phone}.`;
 async function register(){
  const f={};for(const k in W.f){const v=W.f[k];f[k]=typeof v==="string"?v.trim():v}
  ["phone","headPhone","driverPhone"].forEach(k=>{if(f[k])f[k]=telNorm(f[k])});
