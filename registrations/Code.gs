@@ -37,6 +37,10 @@ const SHEET_ID = '1vbCiL-taLA7Uf3xM-YMJ-xSP5PWlo5j0bGVR4HCtfGw';
 const FOLDER_ID = '1G9VtB08_F8evI2JQ4_ygGgpBgfg58UAm';            // Drive folder "Uploaded lists"
 const SITE_URL = 'https://www.cirq360.com/';
 const REPLY_TO = 'info@casmirfoundation.org';
+// Emails go out from this address when the Google account running this script can send as it
+// (Gmail > Settings > Accounts > "Send mail as"), or when the script runs under this account itself.
+// Otherwise they go out from the account running the script, with replies still coming to REPLY_TO.
+const FROM_EMAIL = 'info@casmirfoundation.org';
 const PHONE = '+250 789 870 584';
 const SENDER_NAME = 'Toto Eve 2027';
 const MOMO = { code: '', name: '', dial: '*182*8*1*{code}#' };      // older pay-by-MoMo links only
@@ -95,7 +99,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-10' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-10b' });
 }
 
 function doPost(e) {
@@ -560,9 +564,12 @@ function setup() {
   ScriptApp.newTrigger('sendWaitingEmails').timeBased().everyHours(1).create();
   DriveApp.getFolderById(FOLDER_ID).getName();
   const me = Session.getEffectiveUser().getEmail();
-  if (me) MailApp.sendEmail({ to: me, subject: 'Toto Eve 2027: registration emails are working', name: SENDER_NAME,
-    htmlBody: page_('It works', 'This is how the confirmation emails look. Emails left today: ' + MailApp.getRemainingDailyQuota() + '.', 'TE27-TEST-0000', DAY_ROWS, '') });
-  console.log('Setup done. Emails left today: ' + MailApp.getRemainingDailyQuota());
+  CacheService.getScriptCache().remove('from');
+  const from = sender_() || me;
+  if (me) send_(me, 'Toto Eve 2027: registration emails are working',
+    page_('It works', 'This is how the confirmation emails look. They are sent from ' + esc_(from) + '. Emails left today: ' + MailApp.getRemainingDailyQuota() + '.', 'TE27-TEST-0000', DAY_ROWS, ''));
+  console.log('Setup done. Emails are sent from ' + from + (from.toLowerCase() === FROM_EMAIL ? '.' : ' (to send from ' + FROM_EMAIL + ', add it under Gmail > Settings > Accounts > Send mail as, then run setup again).') +
+    ' Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
 
 /* emails that waited for the daily limit */
@@ -571,7 +578,7 @@ function sendWaitingEmails() {
   if (!sh || sh.getLastRow() < 2) return;
   sh.getRange(2, 1, sh.getLastRow() - 1, H.length).getValues().forEach((v, i) => {
     if (v[5] !== 'Waiting' || MailApp.getRemainingDailyQuota() < 1) return;
-    MailApp.sendEmail({ to: v[2], subject: v[3], htmlBody: v[7], name: SENDER_NAME, replyTo: REPLY_TO });
+    send_(v[2], v[3], v[7]);
     sh.getRange(i + 2, 6, 1, 2).setValues([['Sent', new Date()]]);
   });
 }
@@ -719,12 +726,30 @@ function btn_(label, url) {
 }
 
 /* ---------- helpers ---------- */
+// The address emails go out from: FROM_EMAIL when this account may send as it, otherwise '' (the account itself).
+function sender_() {
+  const cache = CacheService.getScriptCache(), hit = cache.get('from');
+  if (hit !== null) return hit;
+  let from = '';
+  try {
+    const me = String(Session.getEffectiveUser().getEmail() || '').toLowerCase();
+    if (me === FROM_EMAIL) from = FROM_EMAIL;
+    else if (GmailApp.getAliases().some(a => String(a).toLowerCase() === FROM_EMAIL)) from = FROM_EMAIL;
+  } catch (err) { console.error(err); }
+  cache.put('from', from, 21600);
+  return from;
+}
+function send_(to, subject, html) {
+  const from = sender_();
+  if (from) GmailApp.sendEmail(to, subject, 'Please open this email in an app that shows HTML.', { htmlBody: html, name: SENDER_NAME, replyTo: REPLY_TO, from: from });
+  else MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: SENDER_NAME, replyTo: REPLY_TO });
+}
 function sendMail_(ss, to, subject, html, ref, kind) {
   to = String(to || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) return 'No email';
   try {
     if (MailApp.getRemainingDailyQuota() > 0) {
-      MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: SENDER_NAME, replyTo: REPLY_TO });
+      send_(to, subject, html);
       return 'Sent';
     }
   } catch (err) { console.error(err); }

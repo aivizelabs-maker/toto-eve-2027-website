@@ -766,6 +766,25 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 .lang{display:inline-grid;place-items:center;min-height:42px;min-width:46px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);color:#fff;text-decoration:none;font:800 14px/1 var(--ft);letter-spacing:.06em;margin-left:6px;transition:background .2s}
 .lang:hover{background:rgba(255,255,255,.14)}
 .drawer .dlang{font-size:22px;opacity:.85;border-bottom:0}
+
+/* passport: two photos, mirrored tilt */
+.p1 .photos{display:flex;align-items:flex-start;gap:0;margin:2px 0 4px}
+.p1 .photos .photo{width:42%;flex:none;transform:rotate(-5deg);box-shadow:0 10px 22px rgba(3,8,24,.35)}
+.p1 .photos .photo+.photo{transform:rotate(5deg);margin-left:-4%;margin-top:6%}
+.p1 .photos .photo:last-child img{object-position:38% 40%}
+/* hero picture: sized to the screen, never cropped */
+@media (min-width:761px) and (not ((orientation:portrait) and (max-width:1100px))){
+ .hero .kids{width:auto!important;height:min(76%,36vw);max-height:760px;right:max(3vw,calc((100vw - 1240px)/2));bottom:5%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 93%,transparent 100%);mask-composite:intersect}
+}
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+ .hero{height:auto!important;min-height:0!important;display:flex;flex-direction:column}
+ .hero .hcopy{order:1}
+ .hero .kids{order:2;position:relative!important;right:auto!important;bottom:auto!important;transform:none!important;width:min(88vw,500px)!important;height:auto;margin:22px auto 0;animation:rise .9s var(--ease) both .25s;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 93%,transparent 100%);mask-composite:intersect}
+}
 </style>
 </head>
 <body>
@@ -856,7 +875,7 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
       <div class="ppnote"><span>Pilot</span><span>Doctor</span><span>Engineer</span><span>Artist</span><span>Coder</span><span>and many more</span></div>
     </div>
     <div class="book" id="book" aria-label="A Passport to 2050 filling with career stamps" role="img">
-      <div class="page p1"><img class="l" src="assets/toto-white.png" alt="" width="302" height="160"><div class="photo"><img src="assets/past-facepaint.jpg" alt="" loading="lazy"></div><div><h3>Passport to 2050</h3><small>Toto Eve 2027, BK Arena</small></div></div>
+      <div class="page p1"><img class="l" src="assets/toto-white.png" alt="" width="302" height="160"><div class="photos"><div class="photo"><img src="assets/past-facepaint.jpg" alt="" loading="lazy"></div><div class="photo"><img src="assets/past-cheering.jpg" alt="" loading="lazy"></div></div><div><h3>Passport to 2050</h3><small>Toto Eve 2027, BK Arena</small></div></div>
       <div class="page p2" id="stamps"></div>
     </div>
   </div>
