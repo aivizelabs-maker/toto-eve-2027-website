@@ -36,11 +36,11 @@
 const SHEET_ID = '1vbCiL-taLA7Uf3xM-YMJ-xSP5PWlo5j0bGVR4HCtfGw';
 const FOLDER_ID = '1G9VtB08_F8evI2JQ4_ygGgpBgfg58UAm';            // Drive folder "Uploaded lists"
 const SITE_URL = 'https://www.cirq360.com/';
-const REPLY_TO = 'info@casmirfoundation.org';
+const REPLY_TO = 'casmirfoundation@gmail.com';
 // Emails go out from this address when the Google account running this script can send as it
 // (Gmail > Settings > Accounts > "Send mail as"), or when the script runs under this account itself.
 // Otherwise they go out from the account running the script, with replies still coming to REPLY_TO.
-const FROM_EMAIL = 'info@casmirfoundation.org';
+const FROM_EMAIL = 'casmirfoundation@gmail.com';
 const PHONE = '+250 789 870 584';
 const SENDER_NAME = 'Toto Eve 2027';
 const MOMO = { code: '', name: '', dial: '*182*8*1*{code}#' };      // older pay-by-MoMo links only
@@ -99,7 +99,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-10b' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-10c' });
 }
 
 function doPost(e) {
