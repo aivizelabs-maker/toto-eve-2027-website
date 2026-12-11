@@ -66,7 +66,7 @@ function caption_(p) {
 }
 
 const GROUPS = { school: 'Groups', sponsor: 'Sponsors', family: 'Families', organisation: 'Groups', company: 'Companies', guest: 'Guests' };
-const CODES = { SCH: 'school', SPN: 'sponsor', FAM: 'family', ORG: 'organisation', COM: 'company', VIP: 'guest' };
+const CODES = { SCH: 'school', SPN: 'sponsor', FAM: 'family', ORG: 'organisation', COM: 'company', VIP: 'guest', V: 'volunteer' };
 const HEADERS = {
   Groups: ['Reference', 'Registered at', 'Type', 'Name', 'District', 'Sector', 'Contact', 'Role', 'Phone', 'Email', 'Children', 'Adults', 'Support', 'Half (RWF)', 'Leaders',
     'Children on list', 'Children list file', 'List status', 'Language', 'Confirmation email', 'Status', 'Approval email', 'Half status', 'Paid with', 'Transaction ID',
@@ -74,7 +74,9 @@ const HEADERS = {
   Pupils: ['Reference', 'School or organisation', 'No.', 'Name', 'Sex', 'Age', 'Class', 'Parent or guardian', 'Parent phone', 'Consent', 'Teacher in charge', 'Medical needs', 'Support needs', 'Notes'],
   Teachers: ['Reference', 'School or organisation', 'Name', 'Phone', 'Role', 'Notes'],
   Sponsors: ['Reference', 'Registered at', 'Level', 'Gift (RWF)', 'Children sponsored', 'Name', 'Company', 'Job title', 'Phone', 'Email', 'TIN', "Sponsors' Wall", 'Coming on the day', 'Adults', 'Children (age)',
-    'Gift status', 'Paid with', 'Transaction ID', 'Gift confirmed at', 'Confirmation email', 'Giving link sent', 'Thank-you email', 'Notes', 'In honour of', 'Language'],
+    'Gift status', 'Paid with', 'Transaction ID', 'Gift confirmed at', 'Confirmation email', 'Giving link sent', 'Thank-you email', 'Notes', 'In honour of', 'Language',
+    'Type', 'Relationship', 'District'],
+  Volunteers: ['Reference', 'Registered at', 'Name', 'Email', 'Phone', 'Time they can give', 'How they would like to help', 'Why they want to volunteer', 'What they expect', 'Child-safety pledge', 'Confirmation email', 'Status', 'Notes'],
   Board: ['Setting', 'Value', 'What it does'],
   Families: ['Reference', 'Registered at', 'Grown-up', 'Relationship', 'Phone', 'Email', 'Children', 'Names and ages', 'Family Passes', 'School Kits', 'Amount (RWF)', 'Payment', 'Confirmation email', 'Status', 'Notes'],
   Companies: ['Reference', 'Registered at', 'Company', 'Contact', 'Job title', 'Phone', 'Email', 'Families', 'School Kits', 'Amount (RWF)', 'TIN', 'Payment', 'Confirmation email', 'Status', 'Notes'],
@@ -99,7 +101,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-10c' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-11' });
 }
 
 function doPost(e) {
@@ -107,7 +109,7 @@ function doPost(e) {
     if (e.parameter && e.parameter.chango) return json_(changoWebhook_(e));
     const d = JSON.parse(e.postData.contents);
     const action = d.action || 'register';
-    if (!/^TE27-(SCH|SPN|FAM|ORG|COM|VIP)-[A-Z0-9]{4,6}$/.test(String(d.ref || ''))) return json_({ ok: false, error: 'Invalid reference.' });
+    if (!/^TE27-(SCH|SPN|FAM|ORG|COM|VIP|V)-[A-Z0-9]{4,6}$/.test(String(d.ref || ''))) return json_({ ok: false, error: 'Invalid reference.' });
     // The website retries once if the line was busy: the same request id is never saved twice.
     const cache = CacheService.getScriptCache(), rid = String(d.rid || '').slice(0, 64);
     if (rid && cache.get('rid:' + rid)) return json_(JSON.parse(cache.get('rid:' + rid)));
@@ -116,6 +118,7 @@ function doPost(e) {
     if (action === 'register') out = register_(ss, d);
     else if (action === 'payment') out = payment_(ss, d);
     else if (action === 'list') out = list_(ss, d);
+    else if (action === 'volunteer') out = volunteer_(ss, d);
     else if (action === 'give') out = give_(ss, d);
     else if (action === 'give_status') out = giveStatus_(ss, d);
     else out = { ok: false, error: 'Unknown action.' };
@@ -139,6 +142,7 @@ function withLock_(fn) {
 function register_(ss, d) {
   const g = d.group, tab = GROUPS[g];
   if (!tab || CODES[d.ref.split('-')[1]] !== g) return { ok: false, error: 'Invalid registration.' };
+  const parent = g === 'sponsor' && f_(d).path === 'Registration';   // a parent paying for their own children
   const f = d.fields || {}, people = (d.people || []).slice(0, 40), pupils = (d.pupils || []).slice(0, MAX_GROUP), now = new Date();
   const lang = f.lang === 'rw' ? 'Kinyarwanda' : 'English';
   let row, label = '', mail, leaders = [];
@@ -174,17 +178,22 @@ function register_(ss, d) {
       kids = Math.floor(amt / CHILD_DAY);
     }
     if (amt > MAX_GIFT) return { ok: false, error: 'For a gift this size, please call ' + PHONE + '.' };
-    const badge = levelFor_(amt), t = TIERS[badge], yes = !!t && f.coming === 'Yes';
-    const adults = yes ? (d.adults || []).slice(0, t.a).map(txt_).filter(Boolean) : [];
-    const kidsList = yes ? people.slice(0, t.c).filter(p => p && txt_(p.name)).map(p => txt_(p.name) + (p.age ? ' (' + p.age + ')' : '')).join(', ') : '';
+    const badge = levelFor_(amt), t = TIERS[badge], yes = parent || (!!t && f.coming === 'Yes');
+    if (parent && (kids < 1 || kids > 10)) return { ok: false, error: 'A parent can register 1 to 10 children. For more, please register as a group.' };
+    const adults = parent ? [name] : yes ? (d.adults || []).slice(0, t.a).map(txt_).filter(Boolean) : [];
+    const kidsList = parent ? people.filter(p => p && txt_(p.name)).map(kidLine_).join('; ')
+      : yes ? people.slice(0, t.c).filter(p => p && txt_(p.name)).map(p => txt_(p.name) + (p.age ? ' (' + p.age + ')' : '')).join(', ') : '';
+    if (parent) { label = 'Family of ' + name; pupils.length = 0; people.filter(p => p && txt_(p.name)).forEach(p => pupils.push({ name: txt_(p.name), sex: p.sex, age: p.age, cls: p.cls,
+      parent: name + (f.relation ? ' (' + f.relation + ')' : ''), phone: f.phone, consent: 'Yes (parent registered)', teacher: name, medical: p.medical, support: p.support })); }
     const o = {
       'Reference': d.ref, 'Registered at': now, 'Level': t ? t.name : 'Gift', 'Gift (RWF)': amt, 'Children sponsored': kids, 'Name': name,
       'Company': f.company || '', 'Job title': f.jobTitle || '', 'Phone': tel_(f.phone), 'Email': txt_(f.email), 'TIN': f.tin || '',
       "Sponsors' Wall": t && t.wall ? (txt_(f.wall) || name) : '', 'Coming on the day': yes ? 'Yes' : 'No', 'Adults': adults.join(', '), 'Children (age)': kidsList,
-      'Gift status': 'Awaiting gift', 'Notes': f.tier === 'custom' ? 'Own amount' : '', 'In honour of': f.honour || '', 'Language': lang
+      'Gift status': 'Awaiting gift', 'Notes': f.tier === 'custom' ? 'Own amount' : '', 'In honour of': f.honour || '', 'Language': lang,
+      'Type': parent ? 'Parent registration' : 'Sponsor', 'Relationship': parent ? txt_(f.relation) : '', 'District': parent ? txt_(f.district) : ''
     };
     row = rowFrom_('Sponsors', o);
-    mail = sponsorMail_(o, badge);
+    mail = parent ? parentMail_(o) : sponsorMail_(o, badge);
   } else if (g === 'family') {
     const kids = people.map(p => p.name + (p.age ? ' (' + p.age + ')' : '')).join(', ');
     row = [d.ref, now, f.parentName, f.relationship, tel_(f.phone), f.email, people.length, kids, people.length, Number(f.kits) || 0, Number(d.amount) || 0, 'Not paid', '', 'New', ''];
@@ -201,6 +210,7 @@ function register_(ss, d) {
   const fresh = withLock_(() => {
     if (find_(ss, tab, d.ref)) return false;
     add_(ss, tab, row);
+    if (parent) addPupils_(ss, d.ref, label, pupils);
     if (tab === 'Groups') {
       addMany_(ss, 'Teachers', leaders.map((p, i) => [d.ref, label, p.name, tel_(p.phone), i === 0 ? 'In charge' : (g === 'school' ? 'Teacher' : 'Leader'), '']));
       addPupils_(ss, d.ref, label, pupils);
@@ -250,6 +260,24 @@ function list_(ss, d) {
   sendMail_(ss, email, 'We received your list (' + d.ref + ')',
     page_('List received', 'Thank you. We saved <b>' + pupils.length + '</b> names for <b>' + esc_(label) + '</b>.', d.ref, [], '<p style="margin:16px 0 0">We will call you if anything needs fixing.</p>'), d.ref, 'list');
   return { ok: true, ref: d.ref };
+}
+
+/* ---------- volunteers (volunteer.html) ---------- */
+function volunteer_(ss, d) {
+  const name = txt_(d.name), email = txt_(d.email);
+  if (name.length < 2) return { ok: false, error: 'Please write your name.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: 'Please check your email address.' };
+  const roles = (Array.isArray(d.roles) ? d.roles : []).map(txt_).filter(Boolean).slice(0, 12);
+  if (!roles.length) return { ok: false, error: 'Pick at least one way to help.' };
+  if (!txt_(d.hours)) return { ok: false, error: 'Tell us how much time you can give.' };
+  const o = { 'Reference': d.ref, 'Registered at': new Date(), 'Name': name, 'Email': email, 'Phone': tel_(d.phone), 'Time they can give': txt_(d.hours),
+    'How they would like to help': roles.join(', '), 'Why they want to volunteer': txt_(d.why).slice(0, 1500), 'What they expect': txt_(d.expect).slice(0, 1500),
+    'Child-safety pledge': d.safety ? 'Yes' : 'No', 'Status': 'New' };
+  const fresh = withLock_(() => { if (find_(ss, 'Volunteers', d.ref)) return false; add_(ss, 'Volunteers', rowFrom_('Volunteers', o)); return true; });
+  if (!fresh) return { ok: true, ref: d.ref, duplicate: true };
+  const m = volunteerMail_(o), state = sendMail_(ss, email, m.subject, m.html, d.ref, 'volunteer');
+  setCell_(ss, 'Volunteers', d.ref, col_('Volunteers', 'Confirmation email'), state);
+  return { ok: true, ref: d.ref, email: state };
 }
 
 /* ---------- what your team picks in the Sheet ----------
@@ -549,6 +577,7 @@ function setup() {
     SpreadsheetApp.newDataValidation().requireValueInList(values, true).build());
   list('Payments', 'Status', ['To check', 'Confirmed', 'Problem', 'Invoice to send', 'Invoice sent']);
   list('Sponsors', 'Gift status', ['Awaiting gift', 'Confirmed', 'Cancelled']);
+  list('Volunteers', 'Status', ['New', 'Contacted', 'Assigned', 'Not this time']);
   list('Groups', 'Status', ['Waitlist', 'Approved', 'Declined']);
   list('Groups', 'Half status', ['Awaiting approval', 'Awaiting', 'Confirmed', 'Not needed']);
   ss.getSheetByName('Sponsors').getRange(2, col_('Sponsors', 'Gift (RWF)'), 4999, 1).setNumberFormat('#,##0');
@@ -635,6 +664,23 @@ function partnerThankMail_(o) {
   return { subject: 'Your Toto Partner badge is ready! (' + ref + ')',
     html: page_('Thank you, ' + o['Name'] + '!', 'Your group' + "'" + 's half is in, and <b>' + esc_(o['Name']) + '</b> earned the <b>' + PARTNER + '</b> badge. Your name is now on the Wall of Badges.', ref, rows, extra) };
 }
+function parentMail_(o) {
+  const ref = o['Reference'], n = o['Children sponsored'], amt = o['Gift (RWF)'];
+  const rows = DAY_ROWS.concat([['Children', String(o['Children (age)']).split('; ').map(x => x.split(' (')[0]).join(', ')], ['Parent or guardian', o['Name']], ['To pay', rwf_(amt)]]);
+  let extra = '<h3 style="' + H3 + '">How to pay</h3>';
+  if (CHANGO.live) extra += '<p style="margin:0">Pay online with mobile money or a card, through Chango.</p>' + btn_('Pay ' + rwf_(amt) + ' now', giveLink_({ o: o, amount: amt, back: '&t=' + levelFor_(amt) + '&n=' + n }));
+  else extra += '<p style="margin:0">Online payment with Chango opens very soon, and we will email you the link. To pay today, call or WhatsApp <b>' + PHONE + '</b> and mention your reference.</p>';
+  extra += '<p style="margin:14px 0 0">Your places are confirmed once your payment is in. Your payment also helps bring a child who needs a sponsor.</p>' +
+    '<h3 style="' + H3 + '">On the day</h3>' + ul_(['You come with your children as their guardian, at no extra cost, and stay with them all day.', 'Each child gets a name wristband at the gate and leaves only with you.', 'Bring this reference.']);
+  return { subject: 'Your Toto Eve 2027 registration is saved (' + ref + ')',
+    html: page_("You're registered", 'Hello ' + esc_(first_(o['Name'])) + ', thank you. Your registration for ' + kidsTxt_(n) + ' is saved.', ref, rows, extra) };
+}
+function volunteerMail_(o) {
+  return { subject: "You're on the Toto team (" + o['Reference'] + ')',
+    html: page_("You're on the team!", 'Hello ' + esc_(first_(o['Name'])) + ', thank you for joining the Toto Eve 2027 volunteer team. We will email you your role and next steps, and call you before the day.', o['Reference'],
+      [['Helping with', o['How they would like to help']], ['Time you can give', o['Time they can give']]],
+      dayBlock_('The day') + '<p style="margin:14px 0 0">Every volunteer follows the Toto child-safety rules in every task with children.</p>') };
+}
 function familyMail_(d, f, people) {
   const rows = DAY_ROWS.concat([['Children', people.map(p => p.name + ' (' + p.age + ')').join(', ')], ['School Kits', Number(f.kits) || 0], ['To pay', rwf_(d.amount)]]);
   return { subject: 'Your Toto Eve 2027 place is saved (' + d.ref + ')',
@@ -678,6 +724,10 @@ function thankMail_(o) {
     '<h3 style="' + H3 + '">Pass the challenge on</h3><p style="margin:0">' + (t ? 'Post your badge poster on your WhatsApp or Instagram story and tag three friends. They have 48 hours to earn a badge and pass it on.' : 'Share it on your WhatsApp or Instagram story and tag three friends.') + ' Here is a caption you can copy:</p>' +
     '<div style="white-space:pre-wrap;background:#EEF3FB;border-radius:12px;padding:14px;margin-top:10px;font-size:15px;line-height:1.45;color:#15284B">' + esc_(caption_(p)) + '</div>';
   if (coming && t) extra += dayBlock_('See you at BK Arena') + '<p style="margin:10px 0 0">Show this email or your reference at the gate.</p>';
+  if (o['Type'] === 'Parent registration') return { subject: 'Payment confirmed: see you at Toto Eve 2027 (' + ref + ')',
+    html: page_('Thank you, ' + first_(o['Name']) + '!', 'Your payment is in, and your places are confirmed for ' + kidsTxt_(p.kids) + '. Your payment also helps bring a child who needs a sponsor.' + (t ? ' You earned the <b>' + esc_(t.name) + '</b> badge.' : ''), ref,
+      DAY_ROWS.concat([['Paid', rwf_(p.amt)], ['Children', String(o['Children (age)']).split('; ').map(x => x.split(' (')[0]).join(', ')]]),
+      (t ? btn_('Get your badge poster', posterLink_(ref)) : '') + '<p style="margin:16px 0 0">Show this email or your reference at the gate. You stay with your children all day.</p>') };
   return { subject: t ? 'Your ' + t.name + ' badge is ready! (' + ref + ')' : 'Thank you for your gift! (' + ref + ')',
     html: page_('Thank you, ' + name + '!', 'Your gift is in' + (t ? ', and you earned the <b>' + esc_(t.name) + '</b> badge' : '') + '. Your gift ' + giftTxt_(p.kids) + '.' + (t ? ' Your name is now on the Wall of Badges.' : ''), ref, rows, extra) };
 }
@@ -794,6 +844,8 @@ function clean_(v) {
   v = v.slice(0, 500);
   return /^[=+\-@]/.test(v) ? "'" + v : v;
 }
+function f_(d) { return (d && d.fields) || {}; }
+function kidLine_(p) { return txt_(p.name) + ' (' + [p.sex, p.age ? p.age + ' years' : '', p.cls, txt_(p.school)].filter(Boolean).join(', ') + (txt_(p.medical) ? '; medical: ' + txt_(p.medical) : '') + (txt_(p.support) ? '; support: ' + txt_(p.support) : '') + ')'; }
 function txt_(v) { return String(v == null ? '' : v).trim(); }
 function int_(v) { return Math.round(Number(String(v == null ? '' : v).replace(/[^\d]/g, '')) || 0); }
 function first_(s) { return String(s || '').trim().split(/\s+/)[0] || ''; }
