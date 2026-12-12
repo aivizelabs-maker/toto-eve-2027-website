@@ -1035,7 +1035,7 @@ html.ivon,html.ivon body{overflow:hidden}
 /* pay on Chango */
 .chbox{margin-top:18px;border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:16px 18px 14px;text-align:left}
 .chhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.chlogo{font:700 15px var(--ft);color:var(--ink)}.chhead span{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#127A4B}.chhead span .i{width:15px;height:15px}
+.chlogo{height:24px;width:auto;display:block}.chhead span{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#127A4B}.chhead span .i{width:15px;height:15px}
 .chsteps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .chsteps li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:var(--body)}
 .chsteps li>span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px/24px var(--ft);text-align:center;margin-top:1px}
@@ -2153,7 +2153,7 @@ function changoBox(ref,amt,o={}){const s=CH[ref]||(CH[ref]={step:"pay",phone:o.p
    <p class="chafter">Done? Tap below so we can match your donation to your ${esc(o.what||"registration")}.</p>
    <button type="button" class="btn bn chdone" data-chtell="${esc(ref)}">${ic("check")}I've donated</button>
    <p class="chhelp">Need help? Call or WhatsApp <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hello Toto Eve, I need help donating ${fmt(amt)}. My reference is ${ref}.`)}" target="_blank" rel="noopener">${esc(CONFIG.phone)}</a>.</p>`;
- return `<div class="chbox" data-chbox="${esc(ref)}" data-amt="${amt}" data-what="${esc(o.what||"")}" data-email="${o.email?1:""}"><div class="chhead"><b class="chlogo">Chango</b><span>${ic("check")}Mobile money or card</span></div>${inner}</div>`}
+ return `<div class="chbox" data-chbox="${esc(ref)}" data-amt="${amt}" data-what="${esc(o.what||"")}" data-email="${o.email?1:""}"><div class="chhead"><img class="chlogo" src="assets/partners/chango-navy.png" alt="Chango" width="1827" height="453"><span>${ic("check")}Mobile money or card</span></div>${inner}</div>`}
 function chRedraw(ref){const el=document.querySelector(`[data-chbox="${CSS.escape(ref)}"]`);if(!el)return;const amt=+el.dataset.amt;el.outerHTML=changoBox(ref,amt,{what:el.dataset.what,email:!!el.dataset.email});const n=document.querySelector(`[data-chbox="${CSS.escape(ref)}"] input`);n&&n.focus({preventScroll:true})}
 document.addEventListener("click",ev=>{const t=ev.target;
  const go=t.closest("[data-chgo]");if(go){cbCopy(go.dataset.chgo);const s=CH[go.dataset.ref];if(s)s.opened=true;return}
