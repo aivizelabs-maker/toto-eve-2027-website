@@ -53,6 +53,7 @@ const TIERS = {
   hero: { name: 'Toto Hero', amount: 1350000, a: 3, c: 3, wall: 1 }
 };
 const PARTNER = 'Toto Partner';   // the badge of a school or group that covers half
+const SEAT_KID = 20000, SEAT_ADULT = 10000, FAMILY_MAX = 10;   // families: per child, and the parent or guardian with them
 const CHILD_DAY = 30000, GROUP_HALF = 15000, MAX_GROUP = 300, MAX_GIFT = 1000000000;
 function levelFor_(a) { let k = ''; Object.keys(TIERS).forEach(x => { if (Number(a) >= TIERS[x].amount) k = x; }); return k; }
 // what a gift does, in words (the same wording as the website)
@@ -76,6 +77,8 @@ const HEADERS = {
   Sponsors: ['Reference', 'Registered at', 'Level', 'Gift (RWF)', 'Children sponsored', 'Name', 'Company', 'Job title', 'Phone', 'Email', 'TIN', "Sponsors' Wall", 'Coming on the day', 'Adults', 'Children (age)',
     'Gift status', 'Paid with', 'Transaction ID', 'Gift confirmed at', 'Confirmation email', 'Giving link sent', 'Thank-you email', 'Notes', 'In honour of', 'Language',
     'Type', 'Relationship', 'District'],
+  'Family registrations': ['Reference', 'Registered at', 'Parent or guardian', 'Phone', 'Email', 'Children', 'Girls', 'Boys', 'Children (sex, age)', 'Sponsored seats', 'Badge',
+    'Total (RWF)', 'Payment status', 'Paid with', 'Transaction ID', 'Paid at', 'Confirmation email', 'Giving link sent', 'Thank-you email', 'Notes'],
   Volunteers: ['Reference', 'Registered at', 'Name', 'Email', 'Phone', 'Time they can give', 'How they would like to help', 'Why they want to volunteer', 'What they expect', 'Child-safety pledge', 'Confirmation email', 'Status', 'Notes'],
   Board: ['Setting', 'Value', 'What it does'],
   Families: ['Reference', 'Registered at', 'Grown-up', 'Relationship', 'Phone', 'Email', 'Children', 'Names and ages', 'Family Passes', 'School Kits', 'Amount (RWF)', 'Payment', 'Confirmation email', 'Status', 'Notes'],
@@ -101,7 +104,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-11' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-12' });
 }
 
 function doPost(e) {
@@ -119,6 +122,7 @@ function doPost(e) {
     else if (action === 'payment') out = payment_(ss, d);
     else if (action === 'list') out = list_(ss, d);
     else if (action === 'volunteer') out = volunteer_(ss, d);
+    else if (action === 'family') out = family_(ss, d);
     else if (action === 'give') out = give_(ss, d);
     else if (action === 'give_status') out = giveStatus_(ss, d);
     else out = { ok: false, error: 'Unknown action.' };
@@ -262,6 +266,57 @@ function list_(ss, d) {
   return { ok: true, ref: d.ref };
 }
 
+/* ---------- families: Register > Get your seats ----------
+ * RWF 20,000 per child, RWF 10,000 for the parent or guardian who comes with them, and optional sponsored seats
+ * (RWF 30,000 each, which earn a badge). The total is always worked out here. Pick "Confirmed" in Payment status
+ * when the payment arrives: the family gets a confirmation email, and sponsored seats join the live board. */
+function family_(ss, d) {
+  if (CODES[String(d.ref).split('-')[1]] !== 'family') return { ok: false, error: 'Invalid reference.' };
+  const name = txt_(d.name), email = txt_(d.email);
+  if (name.length < 2) return { ok: false, error: 'Please write your full name.' };
+  if (!/^(\+?250|0)?7[2-9]\d{7}$/.test(String(d.phone || '').replace(/[\s\-().]/g, ''))) return { ok: false, error: 'Please check the phone number, for example 078 123 4567.' };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: 'Please check your email address.' };
+  const ages = (Array.isArray(d.ages) ? d.ages : []).map(Number), kids = (Array.isArray(d.children) ? d.children : ages.map(a => ({ age: a }))).slice(0, FAMILY_MAX + 1);
+  if (!kids.length || kids.length > FAMILY_MAX) return { ok: false, error: 'Choose 1 to ' + FAMILY_MAX + ' children.' };
+  if (kids.some(k => !(Number(k.age) >= 6 && Number(k.age) <= 15))) return { ok: false, error: 'Children must be aged 6 to 15.' };
+  const spon = Math.max(0, Math.min(99, int_(d.sponsored))), badge = levelFor_(spon * CHILD_DAY);
+  const total = SEAT_ADULT + kids.length * SEAT_KID + spon * CHILD_DAY;
+  const sex = x => /^g/i.test(String(x || '')) ? 'Girl' : /^b/i.test(String(x || '')) ? 'Boy' : '';
+  const o = { 'Reference': d.ref, 'Registered at': new Date(), 'Parent or guardian': name, 'Phone': tel_(d.phone), 'Email': email, 'Children': kids.length,
+    'Girls': kids.filter(k => sex(k.sex) === 'Girl').length, 'Boys': kids.filter(k => sex(k.sex) === 'Boy').length,
+    'Children (sex, age)': kids.map(k => [sex(k.sex), Number(k.age)].filter(Boolean).join(', ')).join('; '),
+    'Sponsored seats': spon, 'Badge': badge ? TIERS[badge].name : '', 'Total (RWF)': total, 'Payment status': 'Awaiting payment' };
+  const fresh = withLock_(() => {
+    if (find_(ss, 'Family registrations', d.ref)) return false;
+    add_(ss, 'Family registrations', rowFrom_('Family registrations', o));
+    addPupils_(ss, d.ref, 'Family of ' + name, kids.map((k, i) => ({ name: 'Child ' + (i + 1) + ' of ' + name, sex: sex(k.sex), age: k.age, parent: name, phone: d.phone, consent: 'Yes (parent registered)', teacher: name })));
+    return true;
+  });
+  if (!fresh) return { ok: true, ref: d.ref, duplicate: true };
+  const m = seatsMail_(o), state = sendMail_(ss, email, m.subject, m.html, d.ref, 'family');
+  setCell_(ss, 'Family registrations', d.ref, col_('Family registrations', 'Confirmation email'), state);
+  return { ok: true, ref: d.ref, total: total, email: state };
+}
+function confirmFamily_(ss, r, method, txn) {
+  const T = 'Family registrations', sh = ss.getSheetByName(T), H = HEADERS[T], C = n => H.indexOf(n) + 1;
+  const v = withLock_(() => {
+    const row = sh.getRange(r, 1, 1, H.length).getValues()[0];
+    if (row[H.indexOf('Thank-you email')]) return null;
+    sh.getRange(r, C('Payment status')).setValue('Confirmed');
+    if (method && !row[H.indexOf('Paid with')]) sh.getRange(r, C('Paid with')).setValue(method);
+    if (txn) sh.getRange(r, C('Transaction ID')).setValue(clean_(txn));
+    sh.getRange(r, C('Paid at')).setValue(new Date());
+    sh.getRange(r, C('Thank-you email')).setValue('Sending');
+    return sh.getRange(r, 1, 1, H.length).getValues()[0];
+  });
+  if (!v) return 'Already sent';
+  CacheService.getScriptCache().remove('stats');
+  const o = rowObj_(T, v), m = seatsPaidMail_(o);
+  const state = sendMail_(ss, o['Email'], m.subject, m.html, o['Reference'], 'thank-you');
+  sh.getRange(r, C('Thank-you email')).setValue(state === 'Sent' ? new Date() : state);
+  return state;
+}
+
 /* ---------- volunteers (volunteer.html) ---------- */
 function volunteer_(ss, d) {
   const name = txt_(d.name), email = txt_(d.email);
@@ -296,6 +351,7 @@ function onSheetEdit(e) {
     });
   };
   if (name === 'Sponsors') { each('Sponsors', 'Gift status', 'Confirmed', (ss, r) => confirmGift_(ss, r, '', '')); return; }
+  if (name === 'Family registrations') { each(name, 'Payment status', 'Confirmed', (ss, r) => confirmFamily_(ss, r, '', '')); return; }
   if (name === 'Groups') {
     each('Groups', 'Status', 'Approved', approveGroup_);
     each('Groups', 'Half status', 'Confirmed', (ss, r) => confirmHalf_(ss, r, '', ''));
@@ -396,13 +452,17 @@ function poster_(p) {
 }
 // A sponsorship or an approved group's half, ready to give (by Chango) or to show its poster.
 function payable_(ss, ref) {
-  const g = CODES[String(ref).split('-')[1]], tab = g === 'sponsor' ? 'Sponsors' : (g === 'school' || g === 'organisation') ? 'Groups' : '';
+  const g = CODES[String(ref).split('-')[1]], tab = g === 'sponsor' ? 'Sponsors' : g === 'family' ? 'Family registrations' : (g === 'school' || g === 'organisation') ? 'Groups' : '';
   const r = tab ? find_(ss, tab, ref) : 0;
   if (!r) return null;
   const sh = ss.getSheetByName(tab), o = rowObj_(tab, sh.getRange(r, 1, 1, HEADERS[tab].length).getValues()[0]);
   if (tab === 'Sponsors') {
     const p = posterData_(o);
     return { tab: tab, r: r, sh: sh, o: o, poster: p, amount: p.amt, name: o['Name'], paid: o['Gift status'] === 'Confirmed', open: true, back: '&t=' + p.tier + '&n=' + p.kids };
+  }
+  if (tab === 'Family registrations') {
+    const sp = Number(o['Sponsored seats']) || 0, p = { name: String(o['Parent or guardian'] || ''), tier: levelFor_(sp * CHILD_DAY), kids: sp, amt: sp * CHILD_DAY };
+    return { tab: tab, r: r, sh: sh, o: o, poster: p, amount: Number(o['Total (RWF)']) || 0, name: o['Parent or guardian'], paid: o['Payment status'] === 'Confirmed', open: true, back: '' };
   }
   const p = groupPoster_(o);
   return { tab: tab, r: r, sh: sh, o: o, poster: p, amount: p.amt, name: o['Contact'], paid: o['Half status'] === 'Confirmed', open: o['Status'] === 'Approved' && half_(o), back: '&n=' + p.kids };
@@ -429,6 +489,14 @@ function stats_() {
     badges++;
     const shown = o["Sponsors' Wall"] ? String(o["Sponsors' Wall"]) : o['Company'] ? String(o['Company']) : short_(o['Name']);
     wall.push({ name: shown, tier: p.tier, at: when(o['Gift confirmed at']), honour: String(o['In honour of'] || ''), co: !!(o["Sponsors' Wall"] || o['Company']) });
+  });
+  eachRow_(ss, 'Family registrations', o => {   // sponsored seats added by families
+    if (o['Payment status'] !== 'Confirmed') return;
+    const sp = Number(o['Sponsored seats']) || 0, tier = levelFor_(sp * CHILD_DAY);
+    total += sp * CHILD_DAY;
+    if (!tier) return;
+    badges++;
+    wall.push({ name: short_(o['Parent or guardian']), tier: tier, at: when(o['Paid at']), honour: '', co: false });
   });
   eachRow_(ss, 'Groups', o => {
     if (!o['Reference'] || o['Status'] === 'Declined') return;
@@ -507,7 +575,7 @@ function giveStatus_(ss, d) {
   if (!x.paid && CHANGO.live && x.o['Transaction ID']) {
     const st = changoCheck_(String(x.o['Transaction ID']), d.ref);
     if (st === 'failed') return { ok: true, paid: false, failed: true };
-    if (st === 'paid') { if (x.tab === 'Sponsors') confirmGift_(ss, x.r, 'Chango', ''); else confirmHalf_(ss, x.r, 'Chango', ''); x = payable_(ss, d.ref); }
+    if (st === 'paid') { if (x.tab === 'Sponsors') confirmGift_(ss, x.r, 'Chango', ''); else if (x.tab === 'Groups') confirmHalf_(ss, x.r, 'Chango', ''); else confirmFamily_(ss, x.r, 'Chango', ''); x = payable_(ss, d.ref); }
   }
   return x.paid ? { ok: true, paid: true, poster: x.poster.tier ? x.poster : null } : { ok: true, paid: false };
 }
@@ -577,6 +645,8 @@ function setup() {
     SpreadsheetApp.newDataValidation().requireValueInList(values, true).build());
   list('Payments', 'Status', ['To check', 'Confirmed', 'Problem', 'Invoice to send', 'Invoice sent']);
   list('Sponsors', 'Gift status', ['Awaiting gift', 'Confirmed', 'Cancelled']);
+  list('Family registrations', 'Payment status', ['Awaiting payment', 'Confirmed', 'Cancelled']);
+  ss.getSheetByName('Family registrations').getRange(2, col_('Family registrations', 'Total (RWF)'), 4999, 1).setNumberFormat('#,##0');
   list('Volunteers', 'Status', ['New', 'Contacted', 'Assigned', 'Not this time']);
   list('Groups', 'Status', ['Waitlist', 'Approved', 'Declined']);
   list('Groups', 'Half status', ['Awaiting approval', 'Awaiting', 'Confirmed', 'Not needed']);
@@ -674,6 +744,25 @@ function parentMail_(o) {
     '<h3 style="' + H3 + '">On the day</h3>' + ul_(['You come with your children as their guardian, at no extra cost, and stay with them all day.', 'Each child gets a name wristband at the gate and leaves only with you.', 'Bring this reference.']);
   return { subject: 'Your Toto Eve 2027 registration is saved (' + ref + ')',
     html: page_("You're registered", 'Hello ' + esc_(first_(o['Name'])) + ', thank you. Your registration for ' + kidsTxt_(n) + ' is saved.', ref, rows, extra) };
+}
+function seatsRows_(o) {
+  const rows = DAY_ROWS.concat([['Parent or guardian', o['Parent or guardian']], ['Children', String(o['Children (sex, age)']).split('; ').map(x => x.replace(/(\d+)$/, '$1 years')).join('; ')]]);
+  rows.push(['Your seat', rwf_(SEAT_ADULT)], [kidsTxt_(o['Children']), rwf_(Number(o['Children']) * SEAT_KID)]);
+  if (Number(o['Sponsored seats'])) rows.push(['Sponsored seats (' + o['Sponsored seats'] + ')', rwf_(Number(o['Sponsored seats']) * CHILD_DAY)]);
+  rows.push(['Total', rwf_(o['Total (RWF)'])]);
+  return rows;
+}
+function seatsMail_(o) {
+  const extra = '<h3 style="' + H3 + '">How to pay</h3><p style="margin:0">Online payment with Chango opens very soon, and we will send you the link. To pay today, call or WhatsApp <b>' + PHONE + '</b> and mention your reference.</p>' +
+    '<p style="margin:12px 0 0">Your seats are confirmed once your payment is in.' + (o['Badge'] ? ' Your sponsored seats bring children who can' + "'" + 't afford the day, and earn you the <b>' + esc_(o['Badge']) + '</b> badge.' : '') + '</p>' +
+    '<h3 style="' + H3 + '">On the day</h3>' + ul_(['You come with your children and stay beside them all day.', 'Each child gets a name wristband at the gate and leaves only with you.', 'Bring this reference.']);
+  return { subject: 'Your seats for Toto Eve 2027 are saved (' + o['Reference'] + ')',
+    html: page_('Your seats are saved', 'Hello ' + esc_(first_(o['Parent or guardian'])) + ', thank you. Your seats for you and ' + kidsTxt_(o['Children']) + ' are saved.', o['Reference'], seatsRows_(o), extra) };
+}
+function seatsPaidMail_(o) {
+  return { subject: 'Payment confirmed: see you at Toto Eve 2027 (' + o['Reference'] + ')',
+    html: page_('See you at BK Arena, ' + first_(o['Parent or guardian']) + '!', 'Your payment is in, and your seats are confirmed.' + (o['Badge'] ? ' Thank you for the sponsored seats: you earned the <b>' + esc_(o['Badge']) + '</b> badge, and your name is on the Wall of Badges.' : ''), o['Reference'],
+      seatsRows_(o), '<p style="margin:16px 0 0">Show this email or your reference at the gate. Doors open at 10:30.</p>') };
 }
 function volunteerMail_(o) {
   return { subject: "You're on the Toto team (" + o['Reference'] + ')',

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toto Eve 2027</title>
 <meta name="claude:search" content="The website of a children's day at an indoor arena in Kigali, with the day's programme, a passport of careers, a photo wall and registration for families, schools and groups. Its sponsorship section is a community challenge: visitors pick one of three badges or give any amount, post their badge poster and tag three friends to go next, while schools and groups join a waitlist. Also known as an event landing page, donation drive or sponsor-a-child page.">
-<meta name="description" content="A day just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026. Register your child (RWF 30,000 per child, with you as their guardian), bring your school or group, or sponsor a child and earn a badge.">
+<meta name="description" content="A day just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026. Register your child (RWF 20,000 per child, RWF 10,000 for the parent who comes with them), bring your school or group, or sponsor a child and earn a badge.">
 <meta name="theme-color" content="#0B1530">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -850,6 +850,187 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 .rplans div{background:#fff;border-radius:12px;padding:10px 12px;border:1.5px solid #D9CFFA}.rplans b{font:700 16px var(--ft);color:var(--cd)}.rplans span{display:block;font-size:14.5px;color:var(--body);margin-top:2px;line-height:1.4}
 .rinv{margin-top:8px}
 @media (max-width:760px){.rpanel{padding:20px 18px}.rpanel .rlist,.rwho{grid-template-columns:minmax(0,1fr)}.rpanel>.btn{width:100%;min-width:0}}
+
+/* register: a calm checkout */
+.shead{display:block}
+.sprice{margin-top:12px;font:600 clamp(19px,2vw,23px)/1.2 var(--fd);color:var(--ink)}
+.sprice b{font-size:clamp(42px,5.4vw,60px);color:var(--mag);margin-right:10px;letter-spacing:-.01em}
+.ssub{margin-top:8px;font-size:17px;color:var(--body)}
+.incl{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.incl li{display:inline-flex;align-items:center;gap:6px;background:var(--ice);color:var(--ink);font-weight:700;font-size:15px;padding:8px 13px;border-radius:999px}.incl .i{width:16px;height:16px;color:var(--green);stroke-width:2.8}
+.shop{margin-top:28px;scroll-margin-top:84px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.7fr);gap:24px;align-items:start}
+.bag{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px;animation:rise .45s var(--ease) both}
+.s3{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;counter-reset:s}
+.s3 li{counter-increment:s;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.s3 li:before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ice);font-size:13px;color:var(--muted)}
+.s3 li:not(:last-child):after{content:"";width:22px;height:2px;border-radius:2px;background:var(--line);margin-left:4px}
+.s3 li.on{color:var(--ink)}.s3 li.on:before{background:var(--mag);color:#fff}
+.s3 li.done:before{content:"\2713";background:var(--green);color:#fff}
+.bh{font-size:clamp(24px,2.4vw,30px)}
+.bag>.hint{margin-top:6px;color:var(--muted);font-size:16px}
+.ln{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ln:first-of-type{padding-top:8px}
+.ln b{color:var(--ink);font-size:17px}.ln small{display:block;color:var(--muted);font-size:14.5px}
+.lp{text-align:right;white-space:nowrap;font-weight:800;color:var(--ink)}
+.lp .rm{display:block;margin:4px 0 0 auto;background:none;border:0;padding:2px 0;color:var(--muted);font:700 13.5px var(--ft);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.lp .rm:hover{color:var(--mag)}
+.ages{grid-column:2/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:4px}
+.ages button{height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:700 16px var(--ft);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ages button:hover{border-color:var(--ink)}
+.ages button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ln.bad .ages button{border-color:#F0B4B4}.ln .err{grid-column:2/-1}
+.ln.new{animation:slin .45s var(--ease) both}
+@keyframes slin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.st{width:44px;height:44px;border-radius:12px 12px 7px 7px;display:grid;place-items:center;font:700 16px/1 var(--fd);color:#fff;background:var(--mag);position:relative;flex:none}
+.st:after{content:"";position:absolute;left:5px;right:5px;bottom:-6px;height:4px;border-radius:3px;background:inherit;opacity:.4}
+.st.a{background:#3C5A8F;font-size:13px}
+.st.q{background:#F6D3E2;color:#A3124F}
+.st.s{background:var(--gold);color:var(--night)}.st .i{width:20px;height:20px}
+.st.pop{animation:popin .5s cubic-bezier(.2,1.6,.4,1) both}
+.addk{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:14px 16px;border:1.5px dashed #C3CDE0;border-radius:14px;background:none;font:700 16px var(--ft);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.addk .i{width:20px;height:20px;color:var(--mag)}.addk span{margin-left:auto;color:var(--muted)}
+.addk:hover{border-color:var(--mag);background:#FFF7FA}
+.ups{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;margin-top:18px;padding:18px;border-radius:18px;background:#FFF4DA}
+.ups canvas{width:64px;height:64px}
+.ups b{display:block;color:var(--ink);font:600 20px/1.2 var(--fd)}.ups small{display:block;margin-top:4px;color:#5C4300;font-size:15px;line-height:1.45}
+.ups .btn{margin-top:12px;min-height:44px;padding:9px 18px;font-size:15.5px}
+.ups.on{background:#FFE9B0}.ups.on canvas{animation:popin .6s cubic-bezier(.2,1.6,.4,1) both}
+.spm{display:inline-flex;align-items:center;gap:4px;margin-top:12px;background:#fff;border-radius:12px;padding:4px}
+.spm button{width:38px;height:38px;border-radius:10px;border:0;background:var(--ice);font:700 20px/1 var(--ft);color:var(--ink);cursor:pointer}.spm span{min-width:36px;text-align:center;font:700 19px var(--fd);color:var(--ink)}
+.rcpt{position:sticky;top:90px;background:var(--night);color:#C9D3E8;border-radius:22px;padding:24px;animation:rise .5s var(--ease) both}
+.rhd b{display:block;font:600 23px/1.1 var(--fd);color:#fff}.rhd span{font-size:14.5px}
+.seatrow{display:flex;flex-wrap:wrap;gap:12px 8px;margin:20px 0 10px}
+.seatrow .st{width:40px;height:40px;font-size:15px}
+.rl{margin:12px 0 0;padding:16px 0 0;border-top:1px dashed rgba(255,255,255,.28)}
+.rl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15.5px}.rl dt{color:#C9D3E8}.rl dd{margin:0;color:#fff;font-weight:700;white-space:nowrap}
+.rl .sp dt{color:var(--gold)}
+.rtot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.rtot span{font-weight:700;color:#fff}.rtot b{font:600 30px/1 var(--fd);color:#fff;display:inline-block}
+.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.08);color:var(--gold)}}
+.rcpt .sgo{width:100%;margin-top:20px}
+.rfine{margin-top:12px;font-size:13.5px;color:#9FB0CF;text-align:center}
+.sbar{display:none}
+.sback{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px -4px;background:none;border:0;padding:4px;font:700 15px var(--ft);color:var(--muted);cursor:pointer}.sback .i{width:18px;height:18px}
+.sform{margin-top:6px}
+.salt{margin-top:20px;text-align:center;color:var(--muted);font-size:15.5px}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--mag);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sdone{max-width:720px;margin:0 auto;text-align:center}
+.tkt{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);text-align:left;background:var(--night);color:#C9D3E8;border-radius:22px;overflow:hidden;box-shadow:0 26px 60px -30px rgba(11,21,48,.65);animation:tkin .7s var(--ease) both}
+@keyframes tkin{from{opacity:0;transform:translateY(26px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.tkl{background:var(--mag);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 10px;border-right:2px dashed rgba(255,255,255,.55)}
+.tkl img{width:86px;height:auto}.tkl span{font:700 12.5px var(--ft);color:#fff;letter-spacing:.05em;text-align:center}
+.tkr{padding:22px 24px}.tkr small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:12.5px}
+.tkr b{display:block;font:600 27px/1.1 var(--fd);color:#fff;margin-top:6px;overflow-wrap:anywhere}.tkr p{margin-top:6px;font-size:15px}
+.tkr .seatrow{margin:16px 0 4px}
+.tks{position:absolute;right:18px;top:18px;transform:rotate(-10deg);border:3px solid var(--gold);color:var(--gold);font:700 18px/1 var(--fd);padding:7px 12px;border-radius:10px;animation:stampin2 .5s .55s cubic-bezier(.2,1.6,.4,1) both}
+.tkt.ok .tks{border-color:#3ED6A8;color:#3ED6A8}
+@keyframes stampin2{from{opacity:0;transform:rotate(-10deg) scale(1.8)}to{opacity:1;transform:rotate(-10deg) scale(1)}}
+.sdone h3{margin-top:28px;font-size:clamp(28px,3vw,38px)}
+.sdone>.hint{margin:10px auto 0;max-width:56ch;font-size:17px;color:var(--body)}
+.sgift{display:flex;gap:18px;align-items:center;text-align:left;margin-top:24px;padding:20px;border-radius:20px;background:#FFF4DA}
+.sgift canvas{width:80px;height:80px;flex:none}
+.sgift.won canvas{animation:popin .7s .35s cubic-bezier(.2,1.6,.4,1) both}
+.sgift b{display:block;font:600 21px/1.2 var(--fd);color:var(--ink)}.sgift small{display:block;margin-top:4px;color:#5C4300;font-size:15px;line-height:1.45}
+.sgift .btn{margin-top:12px}
+.slink{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:800;color:var(--ink)}.slink .i{width:20px;height:20px;color:#1FA855}
+.spay{margin-top:20px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.spay .btn{width:100%;margin-top:14px}
+@media (max-width:900px){
+ .sgrid{grid-template-columns:minmax(0,1fr)}
+ .rcpt{position:static}.rcpt .sgo,.rfine{display:none}
+ .sbar{display:flex;position:sticky;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:14px;margin:16px -6px 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -14px 30px -20px rgba(11,21,48,.5)}
+ .sbar span{font-size:13.5px;color:var(--muted);font-weight:700}.sbar b{display:block;font:600 24px/1 var(--fd);color:var(--ink);margin-top:2px}
+ .sbar .btn{flex:1;max-width:220px}
+}
+@media (max-width:560px){
+ .bag{padding:20px 16px;border-radius:18px}
+ .ln{grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px}
+ .ages{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .ln .err{grid-column:1/-1}
+ .tkt{grid-template-columns:84px minmax(0,1fr)}.tkl img{width:60px}.tkr{padding:18px 16px}.tkr b{font-size:22px}
+ .tks{top:auto;bottom:12px;left:9px;right:auto;font-size:14px;padding:5px 8px}
+ .sgift{flex-direction:column;align-items:flex-start}
+}
+/* register teaser */
+.ivteaser{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.ivbig{margin-top:26px;min-height:58px;padding:14px 34px;font-size:18px}
+.reg .salt{text-align:left;margin-top:18px}
+.ivmini{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:0;cursor:pointer;padding:36px 34px;border-radius:26px;color:#C9D3E8;font:inherit;background:linear-gradient(160deg,#1D3366,#0E1A3C);box-shadow:0 30px 60px -30px rgba(11,21,48,.75),inset 0 0 0 1.5px rgba(244,177,42,.6),inset 0 0 0 10px #13234A,inset 0 0 0 11px rgba(244,177,42,.25);transform:rotate(2deg);transition:transform .4s var(--ease)}
+.ivmini:hover,.ivmini:focus-visible{transform:rotate(0) translateY(-4px)}
+.ivmini img{width:100px;height:auto;margin:12px 0 4px}
+.ivk{font:800 12.5px var(--ft);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ivmini b{font:600 clamp(32px,3.6vw,44px)/1 var(--fd);color:#fff}
+.ivm{font-size:15.5px}
+.ivo{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:800;color:var(--gold)}.ivo .i{width:18px;height:18px}
+@media (max-width:860px){.ivteaser{grid-template-columns:minmax(0,1fr);gap:26px}.ivmini{transform:none;order:-1;width:100%;padding:28px 26px}.ivbig{width:100%}}
+/* the invitation */
+html.ivon,html.ivon body{overflow:hidden}
+.inv{position:fixed;inset:0;z-index:78;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;color:#C9D3E8;background:radial-gradient(110% 70% at 50% -10%,#24386A 0%,var(--night) 55%,#070E22 100%);animation:ivfade .3s ease both}
+.inv[hidden]{display:none}
+@keyframes ivfade{from{opacity:0}to{opacity:1}}
+.ivtop{position:sticky;top:0;z-index:3;width:100%;background:rgba(11,21,48,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ivtin{display:flex;align-items:center;gap:16px;max-width:640px;margin:0 auto;padding:12px 18px}
+.ivbody>.ivrow{padding-top:14px}.ivbody>.ivc{padding-top:20px}.ivbody>.ivdone{margin-top:20px}
+.ivx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer}.ivx .i{width:22px;height:22px}
+.ivx:hover{background:rgba(255,255,255,.2)}
+.ivprog{flex:1;display:flex;flex-direction:column;gap:7px}.ivprog span{font-size:13px;font-weight:700;color:#9FB0CF}
+.ivprog div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ivprog i{height:4px;border-radius:2px;background:rgba(255,255,255,.15);transition:background .35s}.ivprog i.on{background:var(--gold)}
+.ivbody{flex:1;display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto;padding:0 18px}
+.ivrow small{font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#9FB0CF}.ivrow .seatrow{margin:10px 0 18px}
+.ivcard{background:#fff;color:var(--body);border-radius:24px;padding:26px 24px;animation:ivin .45s var(--ease) both}
+.ivcard.rev{animation-name:ivinb}
+@keyframes ivin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes ivinb{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.ivh{font-size:clamp(26px,3.2vw,34px);outline:none}
+.ivp{margin-top:8px;color:var(--body);font-size:16.5px;line-height:1.5}
+.ivcard .ln:first-of-type{border-top:0}
+.ivbar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;margin:auto -18px 0;padding:22px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,21,48,0),#0B1530 35%)}
+.ivback{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:#C9D3E8;font:700 15px var(--ft);cursor:pointer;padding:8px 4px}.ivback .i{width:18px;height:18px}
+.ivtot{margin-left:auto;text-align:right}.ivtot small{display:block;font-size:12.5px;font-weight:700;color:#9FB0CF}.ivtot b{display:inline-block;font:600 23px/1 var(--fd);color:#fff;margin-top:2px}
+.ivbar .btn{min-width:148px}
+.ivc{margin:auto 0;padding:6px 0 34px;display:flex;flex-direction:column;align-items:center;text-align:center;perspective:900px}
+.ivcin{position:relative;width:100%;padding:42px 28px 30px;border-radius:26px;background:linear-gradient(160deg,#1D3366,#0E1A3C);box-shadow:0 40px 80px -40px rgba(0,0,0,.85),inset 0 0 0 1.5px rgba(244,177,42,.6),inset 0 0 0 10px #13234A,inset 0 0 0 11px rgba(244,177,42,.25);overflow:hidden;animation:ivopen .9s var(--ease) both}
+@keyframes ivopen{from{opacity:0;transform:translateY(46px) rotateX(16deg) scale(.96)}to{opacity:1;transform:none}}
+.ivcin:after{content:"";position:absolute;inset:-40% -30%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%);transform:translateX(-70%);animation:ivshine 1.8s .8s ease both;pointer-events:none}
+@keyframes ivshine{to{transform:translateX(70%)}}
+.ivlogo{width:112px;height:auto;margin:14px auto 4px}
+.ivc h2{color:#fff;font-size:clamp(40px,9vw,58px);outline:none}
+.ivq{margin:12px auto 0;max-width:34ch;color:#C9D3E8;font-size:17px;line-height:1.5}
+.ivmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:20px;font-weight:700;color:#fff;font-size:15px}.ivmeta span{display:inline-flex;align-items:center;gap:6px}.ivmeta .i{width:18px;height:18px;color:var(--gold)}
+.ivprice{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;padding-top:20px;border-top:1px dashed rgba(244,177,42,.45)}
+.ivprice div+div{border-left:1px dashed rgba(244,177,42,.45)}
+.ivprice b{display:block;font:600 27px/1 var(--fd);color:var(--gold)}.ivprice small{display:block;margin-top:5px;font-size:14px}
+.ivaccept{margin-top:26px;min-height:58px;padding:14px 36px;font-size:18px;animation:rise .6s .55s var(--ease) both}
+.ivgive{text-align:center}.ivgive canvas{display:block;width:100px;height:100px;margin:0 auto 12px}
+.ivgive.on canvas{animation:popin .6s cubic-bezier(.2,1.6,.4,1) both}
+.ivch{display:grid;gap:10px;margin-top:22px;text-align:left}
+.ivopt{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;text-align:left;transition:border-color .15s,background .15s}
+.ivopt:hover{border-color:var(--ink)}
+.ivopt.yes{border-color:#F4B12A;background:#FFF6E0}
+.ivopt b{display:block;font:700 17px var(--ft);color:var(--ink)}.ivopt small{display:block;margin-top:2px;color:var(--muted);font-size:14.5px}
+.ivopt .i{flex:none;width:26px;height:26px;color:var(--mag)}
+.ivgive .spm{margin-top:16px;background:var(--ice)}.ivgive .spm button{background:#fff}
+.bill{margin-top:18px;background:var(--night);color:#C9D3E8;border-radius:18px;padding:20px 20px 18px}
+.bwho{margin-top:14px;font-size:15.5px;color:var(--body)}.bwho b{color:var(--ink)}
+.ivdone{margin:6px 0 30px}
+.ivend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin-top:22px}
+@media (max-width:560px){.ivcard{padding:22px 18px;border-radius:20px}.ivcin{padding:34px 20px 26px}.ivprice b{font-size:23px}.ivbar .btn{min-width:0;flex:1;max-width:190px}.ivback span{display:none}}
+/* prices stay quiet */
+.ivcard .lp{font-weight:700;font-size:15px;color:var(--muted)}
+.ivtot b{font-size:19px}
+.ivteaser .lede{margin-top:12px}
+
+/* each child: girl or boy, and age from a list */
+.ln .kfs{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.ln .sx2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ln .sx2 button{height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 16px var(--ft);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ln .sx2 button:hover{border-color:var(--ink)}
+.ln .sx2 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ln select.in{height:46px;font-size:16px}
+.ln.bad .sx2 button:not([aria-pressed=true]),.ln.bad select.in.miss{border-color:#F0B4B4}
+@media (max-width:420px){.ln .kfs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -886,11 +1067,11 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
     <a class="home" href="#home" aria-label="Toto Eve 2027, back to the top"><img class="logo" src="assets/toto-white.png" alt="Toto" width="302" height="160"><img src="assets/casmir-white.png" alt="Casmir Foundation" width="355" height="120"></a>
     <nav aria-label="Main" id="nav"><a href="#day">The day</a><a href="#passport">Passport</a><a href="#sponsor">Sponsor a child</a><a href="#faq">Questions</a></nav>
     <a class="lang" href="rw.html" hreflang="rw" lang="rw" aria-label="Soma mu Kinyarwanda">RW</a>
-    <a class="btn bg" href="volunteer.html">Volunteer</a><a class="btn bm" href="#register">Register</a>
+    <a class="btn bg" href="volunteer.html">Volunteer</a><a class="btn bm" href="#register" data-inv>Register</a>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
-<div class="drawer" id="drawer"><a href="#day">The day</a><a href="#passport">Passport to 2050</a><a href="#register">Register</a><a href="#register" data-groups>Apply for sponsorship</a><a href="#sponsor">Sponsor a child</a><a href="#faq">Questions</a><a href="#help">Help</a><a class="dlang" href="rw.html" hreflang="rw" lang="rw">Soma mu Kinyarwanda</a><a class="btn bm" href="#register">Register now</a><a class="btn bg" href="volunteer.html">Volunteer with us</a></div>
+<div class="drawer" id="drawer"><a href="#day">The day</a><a href="#passport">Passport to 2050</a><a href="#register" data-inv>Register</a><a href="#register" data-groups>Apply for sponsorship</a><a href="#sponsor">Sponsor a child</a><a href="#faq">Questions</a><a href="#help">Help</a><a class="dlang" href="rw.html" hreflang="rw" lang="rw">Soma mu Kinyarwanda</a><a class="btn bm" href="#register">Register now</a><a class="btn bg" href="volunteer.html">Volunteer with us</a></div>
 
 <section class="hero" id="home">
   <img class="kids" src="assets/kids2050-navy.webp" srcset="assets/kids2050-navy-900.webp 900w, assets/kids2050-navy.webp 1700w" sizes="(max-width:760px) 100vw, (orientation:portrait) and (max-width:1100px) 90vw, 52vw" alt="Ten Rwandan children dressed as a doctor, a nurse, a police officer, a pilot, a soldier, an engineer, a mechanic, a teacher and business people, smiling up at the camera" width="1700" height="1670" fetchpriority="high">
@@ -898,7 +1079,7 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
     <p class="kick">Toto Eve 2027</p>
     <h1>Who will your child be in <span>2050?</span></h1>
     <p class="lede">For the first time, BK Arena opens its doors to a day just for children.</p>
-    <div class="hacts"><a class="btn bm" href="#register">Register</a><a class="btn bo" href="#sponsor">Sponsor a child</a><a class="btn bg" href="volunteer.html">Volunteer</a></div>
+    <div class="hacts"><a class="btn bm" href="#register" data-inv>Register</a><a class="btn bo" href="#sponsor">Sponsor a child</a><a class="btn bg" href="volunteer.html">Volunteer</a></div>
   </div>
 </section>
 
@@ -947,46 +1128,29 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 </section>
 
 <section class="sec reg" id="register">
-  <div class="w">
-    <div class="rhead">
-      <div>
-        <h2>Register</h2>
-        <p class="lede">For children aged 6 to 15, on Monday 28 December at BK Arena. How is your child coming?</p>
-      </div>
-    </div>
-    <div class="paths rpick" role="group" aria-label="How is your child coming?">
-      <button type="button" class="path" data-pick="pay" aria-expanded="false" aria-controls="pPay"><span class="ic"><svg class="i"><use href="#i-heart"/></svg></span><span><b>Pay for my child</b><small>RWF 30,000 per child. You come with them.</small></span><svg class="i"><use href="#i-right"/></svg></button>
-      <button type="button" class="path sp" data-pick="spon" aria-expanded="false" aria-controls="pSpon"><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><span><b>Apply for sponsorship</b><small>Only through schools and community centres.</small></span><svg class="i"><use href="#i-right"/></svg></button>
-    </div>
-    <div class="rpanel" id="pPay" hidden>
-      <h3>RWF 30,000 per child</h3>
-      <p>Everything for the day is included:</p>
-      <ul class="rlist">
-        <li><svg class="i"><use href="#i-check"/></svg><span>A full day at BK Arena, Monday 28 December, from 10:30 to 16:30</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span>The Career Village: meet doctors, pilots, engineers, coders and artists, and try their jobs</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span>A Passport to 2050, stamped at every job they try</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span>Shows and music with artists and role models, and the Dream Wall</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span>Lunch, a snack and water</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span>A name wristband, medics on site and child protection rules for every staff member</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>A place for you:</b> one parent or guardian comes with the children, at no extra cost</span></li>
+  <div class="w ivteaser">
+    <div class="ivtx">
+      <h2>Register</h2>
+      <p class="lede">A day at BK Arena for children aged 6 to 15, with you beside them.</p>
+      <ul class="incl" aria-label="Included for every child">
+        <li><svg class="i"><use href="#i-check"/></svg>Career Village</li><li><svg class="i"><use href="#i-check"/></svg>Passport to 2050</li><li><svg class="i"><use href="#i-check"/></svg>Shows and the Dream Wall</li><li><svg class="i"><use href="#i-check"/></svg>Lunch, a snack and water</li>
       </ul>
-      <p class="rfoot"><svg class="i"><use href="#i-heart"/></svg><span>Toto Eve is a charity day: your payment also helps a child who needs a sponsor come too.</span></p>
-      <button type="button" class="btn" data-g="family">Register my child</button>
+      <button type="button" class="btn bm ivbig" data-inv>Get your seats</button>
+      <p class="salt">Can't pay? Your child's school or community centre can <button type="button" class="lnk" data-grp="1">apply for sponsorship</button>.<span aria-hidden="true"> · </span><button type="button" class="lnk" data-g="guest">Invited as a guest?</button></p>
     </div>
-    <div class="rpanel sp" id="pSpon" hidden>
-      <h3>Sponsorship goes through schools and community centres</h3>
-      <p>Children who need a sponsor come with their school or community centre, so that adults they know look after them all day. It is the only way we can make it work.</p>
-      <div class="rwho">
-        <div><b>Parents</b><p>Call your child's school or community centre, and ask them to register your child for Toto Eve 2027.</p><a href="https://wa.me/?text=Hello%21%20Toto%20Eve%202027%20is%20a%20day%20for%20children%20aged%206%20to%2015%20at%20BK%20Arena%20on%20Monday%2028%20December.%20Schools%20and%20community%20centres%20can%20apply%20for%2050%25%20or%20100%25%20sponsorship%20so%20their%20children%20can%20come.%20Please%20register%20our%20children%20here%3A%20https%3A//www.cirq360.com/%23register" target="_blank" rel="noopener">Send them this page on WhatsApp</a></div>
-        <div><b>Schools and community centres</b><p>Apply here for one of these:</p><div class="rplans"><div><b>50% sponsorship</b><span>You pay RWF 15,000 per child and bring your own transport.</span></div><div><b>100% sponsorship</b><span>Sponsors cover the whole day.</span></div></div><p>We review every application and call you.</p></div>
-      </div>
-      <button type="button" class="btn" data-grp="1">Apply for sponsorship</button>
-    </div>
+    <button type="button" class="ivmini" data-inv aria-label="Open your invitation to Toto Eve 2027">
+      <span class="ivk">You're invited</span>
+      <img src="assets/toto-white.png" alt="" width="302" height="160">
+      <b>Toto Eve 2027</b>
+      <span class="ivm">Monday 28 December · BK Arena</span>
+      <span class="ivo">Open your invitation<svg class="i"><use href="#i-right"/></svg></span>
+    </button>
+  </div>
+  <div class="w">
     <div class="slot" id="slotR"><div class="wiz" id="wiz" aria-live="polite" hidden>
       <div class="wtop"><button class="back" id="wBack" type="button" aria-label="Go back" hidden><svg class="i"><use href="#i-left"/></svg></button><div class="prog"><small id="wStep">Start</small><div><i id="wBar" style="width:6%"></i></div></div></div>
       <div class="wbody" id="wBody"></div>
     </div></div>
-    <div class="rinv"><button type="button" class="guest" data-g="guest">I have an invitation</button></div>
   </div>
 </section>
 
@@ -1075,7 +1239,11 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
     </div>
   </div>
 </dialog>
-<nav class="mbar" id="mbar" aria-label="Quick actions"><a class="btn bm" href="#register">Register</a><a class="btn bg" href="#sponsor">Sponsor a child</a><a class="btn wa" href="https://wa.me/250789870584" aria-label="Help on WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></nav>
+<nav class="mbar" id="mbar" aria-label="Quick actions"><a class="btn bm" href="#register" data-inv>Register</a><a class="btn bg" href="#sponsor">Sponsor a child</a><a class="btn wa" href="https://wa.me/250789870584" aria-label="Help on WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></nav>
+<div class="inv" id="inv" role="dialog" aria-modal="true" aria-label="Your seats for Toto Eve 2027" hidden>
+  <div class="ivtop"><div class="ivtin"><button type="button" class="ivx" data-ivclose aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button><div class="ivprog" id="ivProg"></div></div></div>
+  <div class="ivbody" id="ivBody"></div>
+</div>
 <script>
 {
 /* Settings
@@ -1646,7 +1814,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(t.closest("#wiz"))re
 function showShelf(){setMenu(false);toStart("sponsor")}
 document.addEventListener("click",ev=>{const a=ev.target.closest("a[data-shelf]");if(!a)return;ev.preventDefault();showShelf()});
 /* "Register a school": back to the start screen, at the schools and groups section */
-function showGroups(){setMenu(false);toStart("school")}
+function showGroups(){setMenu(false);start("school")}
 document.addEventListener("click",ev=>{const a=ev.target.closest("a[data-groups]");if(!a)return;ev.preventDefault();showGroups()});
 document.addEventListener("click",ev=>{const a=ev.target.closest("a[data-start]");if(!a)return;ev.preventDefault();setMenu(false);start(a.dataset.start)});
 
@@ -1816,9 +1984,132 @@ lb.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight")show(li+1);if(ev.key
 
 
 /* questions */
-const FQ=[["How do I register my child?","Tap Register, then Pay for my child. It is RWF 30,000 per child, aged 6 to 15, and you come with them at no extra cost."],
- ["What does RWF 30,000 include?","Your child's whole day: the Career Village, their Passport to 2050, the shows and the Dream Wall, lunch, a snack and water, with a place for you as their guardian. Toto Eve is a charity day, so your payment also helps a child who needs a sponsor come too."],
- ["Does the parent pay too?","No. One parent or guardian comes with the children at no extra cost, and stays with them all day."],
+/* Register: an invitation that opens into four short steps, then a ticket.
+   RWF 20,000 per child, RWF 10,000 for the parent or guardian who comes with them, and an optional seat for a child
+   who can't afford the day (RWF 30,000, the same as sponsoring, and it earns a badge).
+   Saved with action "family" (see families.gs), in the "Family registrations" tab.
+   Opens from any [data-inv] button, and straight away from a link ending in #seats. */
+const SEAT={kid:20000,adult:10000,spon:CHILD},KMAX=10,AGES=[6,7,8,9,10,11,12,13,14,15];
+const B={step:"invite",dir:1,kids:[{age:0,sex:""}],spon:0,name:"",phone:"",email:"",err:{},busy:false,ref:"",paid:false,gm:"",gphone:"",fl:""};
+const bTot=()=>SEAT.adult+B.kids.length*SEAT.kid+B.spon*SEAT.spon;
+const kidsWord=n=>n===1?"1 child":`${n} children`;
+const IV=$("#inv"),IVB=$("#ivBody"),ORDER=["invite","kids","give","details","bill","done"],STEP4=["kids","give","details","bill"];
+let lastTot=bTot(),ivPushed=false,ivFrom=null;
+const seatRow=()=>`<div class="seatrow" aria-hidden="true"><span class="st a">You</span>${B.kids.map((k,i)=>`<span class="st${k.age?"":" q"}${B.fl==="k"+i?" pop":""}">${k.age||"?"}</span>`).join("")}${Array.from({length:B.spon},(x,i)=>`<span class="st s${B.fl==="s"&&i===B.spon-1?" pop":""}">${ic("heart")}</span>`).join("")}</div>`;
+const inviteView=()=>`<div class="ivc"><div class="ivcin"><span class="ivk">You're invited</span><img class="ivlogo" src="assets/toto-white.png" alt="Toto" width="302" height="160"><h2 class="ivh" tabindex="-1">Toto Eve 2027</h2>
+ <p class="ivq">A day for your child to meet the future: doctors, pilots, engineers, coders and artists, all at BK Arena.</p>
+ <div class="ivmeta"><span>${ic("cal")}Monday 28 December</span><span>${ic("pin")}BK Arena, Kigali</span><span>${ic("kids")}Ages 6 to 15</span></div>
+ </div>
+ <button type="button" class="btn bg ivaccept" data-ivgo>Accept the invitation</button></div>`;
+function kidsStep(){const n=B.kids.length;
+ return `<h3 class="ivh" tabindex="-1">Who are you bringing?</h3><p class="ivp">For each child, choose girl or boy and their age. You come with them and stay beside them all day.</p>
+ ${B.kids.map((k,i)=>`<div class="ln${B.err["k"+i]?" bad":""}${B.fl==="k"+i?" new":""}"><span class="st${k.age?"":" q"}">${k.age||"?"}</span><div><b>${n>1?"Child "+(i+1):"Your child"}</b><small>${[k.sex,k.age?k.age+" years old":""].filter(Boolean).join(", ")||"Girl or boy, and age"}</small></div><span class="lp">${fmt(SEAT.kid)}${n>1?`<button type="button" class="rm" data-rm="${i}">Remove</button>`:""}</span><div class="kfs"><div class="sx2" role="group" aria-label="Girl or boy, ${n>1?"child "+(i+1):"your child"}">${["Girl","Boy"].map(x=>`<button type="button" data-sex="${x}" data-i="${i}" aria-pressed="${k.sex===x}">${x}</button>`).join("")}</div><select class="in${k.age?"":" miss"}" data-agesel="${i}" aria-label="Age of ${n>1?"child "+(i+1):"your child"}"><option value="">Age…</option>${AGES.map(a=>`<option value="${a}"${k.age===a?" selected":""}>${a} years</option>`).join("")}</select></div>${B.err["k"+i]?`<p class="err" role="alert">${esc(B.err["k"+i])}</p>`:""}</div>`).join("")}
+ ${n<KMAX?`<button type="button" class="addk" data-addk>${ic("plus")}Add a child</button>`:`<p class="ivp">Up to ${KMAX} children with one parent or guardian.</p>`}`}
+function giveStep(){const k=B.spon?levelFor(B.spon*SEAT.spon):"friend",t=TIERS[k];
+ return `<div class="ivgive${B.spon?" on":""}"><canvas data-medal="${k}" aria-hidden="true"></canvas>
+ <h3 class="ivh" tabindex="-1">${B.spon?(B.spon===1?"One more child is coming":`${B.spon} more children are coming`):"One more seat?"}</h3>
+ <p class="ivp">${B.spon?`Thank you. You unlock the ${esc(t.name)} badge, yours to post and share.`:`Many children can't afford the day. Add a seat for one of them, with their bus and lunch, and earn the Toto Friend badge.`}</p>
+ ${B.spon?`<div class="spm" role="group" aria-label="Children you sponsor"><button type="button" data-spm aria-label="One less">−</button><span>${B.spon}</span><button type="button" data-spp aria-label="One more">+</button></div>`
+  :`<div class="ivch"><button type="button" class="ivopt yes" data-spp>${ic("heart")}<span><b>Add a sponsored seat</b><small>+ ${fmt(SEAT.spon)}</small></span></button><button type="button" class="ivopt" data-skip><span><b>Not this time</b><small>Continue with your seats</small></span></button></div>`}</div>`}
+function detailsStep(){const f=(k,l,o={})=>`<div class="fld${B.err[k]?" bad":""}"><label for="s_${k}">${l}${o.opt?' <span class="opt">(optional)</span>':""}</label><input class="in" id="s_${k}" data-s="${k}" type="${o.t||"text"}"${o.t==="tel"?' inputmode="tel"':""} autocomplete="${o.ac||"off"}" value="${esc(B[k])}"${o.ph?` placeholder="${o.ph}"`:""}>${B.err[k]?`<p class="err">${esc(B.err[k])}</p>`:""}</div>`;
+ return `<h3 class="ivh" tabindex="-1">Where should we send your seats?</h3><p class="ivp">For the parent or guardian who comes along.</p>
+ <form id="sForm" novalidate>${f("name","Full name",{ac:"name"})}${f("phone","Phone number",{t:"tel",ac:"tel",ph:"078 123 4567"})}${f("email","Email",{t:"email",ac:"email",opt:1})}<button type="submit" hidden></button></form>`}
+function billStep(){const n=B.kids.length,live=CONFIG.chango.live;
+ return `<h3 class="ivh" tabindex="-1">Your bill</h3>
+ <div class="bill"><div class="rhd"><b>Toto Eve 2027</b><span>Monday 28 December · BK Arena</span></div>
+ <dl class="rl"><div><dt>Your seat</dt><dd>${fmt(SEAT.adult)}</dd></div><div><dt>${kidsWord(n)}</dt><dd>${fmt(n*SEAT.kid)}</dd></div>${B.spon?`<div class="sp"><dt>Sponsored ${B.spon===1?"seat":"seats"} (${B.spon})</dt><dd>${fmt(B.spon*SEAT.spon)}</dd></div>`:""}</dl>
+ <div class="rtot"><span>Total</span><b data-tot>${fmt(bTot())}</b></div></div>
+ <p class="bwho">For <b>${esc(B.name.trim())}</b> · ${esc(B.phone.trim())}${B.email.trim()?" · "+esc(B.email.trim()):""}</p>
+ <p class="ivp">${live?"You pay on the next screen.":"Online payment opens very soon. Secure your seats now, and we send you the link to pay."}</p>
+ ${B.err._?`<p class="err" role="alert">${esc(B.err._)}</p>`:""}`}
+const famShare=()=>`We're going to Toto Eve 2027 at BK Arena on Monday 28 December! A day for children aged 6 to 15 to meet doctors, pilots, engineers and artists. Get your seats: ${CONFIG.site}#seats`;
+function payBox(){return `<div class="spay"><span class="lab">How would you like to pay?</span><div class="chips" role="group" aria-label="How would you like to pay?">${["Mobile money","Card"].map(x=>`<button type="button" data-gm="${x}" aria-pressed="${B.gm===x}">${x}</button>`).join("")}</div>${B.err.gm?`<p class="err">${esc(B.err.gm)}</p>`:""}${B.gm==="Mobile money"?`<div class="fld${B.err.gphone?" bad":""}"><label for="s_gphone">Mobile money number</label><input class="in" id="s_gphone" data-s="gphone" type="tel" inputmode="tel" value="${esc(B.gphone)}">${B.err.gphone?`<p class="err">${esc(B.err.gphone)}</p>`:""}</div>`:""}<button type="button" class="btn bm" data-spay${B.busy?" disabled":""}>${B.busy?"Connecting to Chango…":"Pay "+fmt(bTot())}</button>${B.err._?`<p class="err" role="alert">${esc(B.err._)}</p>`:""}</div>`}
+function doneView(){const n=B.kids.length,nm=first(B.name),k=B.spon?levelFor(B.spon*SEAT.spon):null,t=k?TIERS[k]:null,live=CONFIG.chango.live;
+ const ages=B.kids.map(x=>x.age).sort((a,b)=>a-b).join(", ").replace(/, (\d+)$/," and $1");
+ return `<div class="sdone"><div class="tkt${B.paid?" ok":""}"><div class="tkl"><img src="assets/toto-white.png" alt="Toto" width="302" height="160"><span>${esc(B.ref)}</span></div>
+  <div class="tkr"><small>Toto Eve 2027 · BK Arena</small><b>${esc(B.name.trim())}</b><p>With ${kidsWord(n)} aged ${esc(ages)}<br>Monday 28 December · Doors open at 10:30</p>${seatRow()}</div><span class="tks">${B.paid?"Confirmed":"Saved"}</span></div>
+  <h3 class="ivh" tabindex="-1">${B.paid?`See you at BK Arena, ${esc(nm)}!`:`Your seats are saved, ${esc(nm)}!`}</h3>
+  <p class="hint">${B.paid?"Bring your reference number on the day.":live?`Pay ${fmt(bTot())} to confirm them.`:`Online payment opens very soon. We'll send the link to pay ${fmt(bTot())} to ${esc(B.phone.trim())}${B.email.trim()?" and "+esc(B.email.trim()):""}. Your seats are confirmed once it's in.`}</p>
+  ${!B.paid&&live?payBox():""}
+  ${t?`<div class="sgift won"><canvas data-medal="${k}" aria-hidden="true"></canvas><div><b>${esc(t.name)} badge unlocked</b><small>For the ${B.spon===1?"child":B.spon+" children"} you're bringing who can't afford the day.</small>${B.paid||PREVIEW?`<button type="button" class="btn bg" data-spost>${ic("share")}Open your badge poster</button>`:"<small>Your badge poster opens once payment is in.</small>"}</div></div>`
+   :`<div class="sgift"><canvas data-medal="friend" aria-hidden="true"></canvas><div><b>One more seat is waiting</b><small>For a child who can't afford the day. ${fmt(SEAT.spon)} brings them, and earns you the Toto Friend badge.</small><button type="button" class="btn bg" data-ivto="#sponsor">Sponsor a child</button></div></div>`}
+  <a class="slink" href="https://wa.me/?text=${encodeURIComponent(famShare())}" target="_blank" rel="noopener">${ic("chat")}Invite another family on WhatsApp</a>
+  <div class="ivend"><button type="button" class="btn bn" data-ivclose>Back to Toto Eve</button><button type="button" class="lnk" data-ivagain>Register another family</button></div></div>`}
+function ivBar(){const st=B.step,hideGo=st==="give"&&!B.spon,lab=st==="bill"?(B.busy?"Securing…":"Secure my seats"):"Continue";
+ return `<div class="ivbar"><button type="button" class="ivback" data-ivback>${ic("left")}<span>Back</span></button><div class="ivtot"><small>Total</small><b data-tot>${fmt(bTot())}</b></div>${hideGo?"":`<button type="button" class="btn bm" data-ivgo${B.busy?" disabled":""}>${lab}</button>`}</div>`}
+function ivDraw(focus){const st=B.step,i=STEP4.indexOf(st),tot=bTot();
+ $("#ivProg").innerHTML=i<0?"":`<span>Step ${i+1} of 4</span><div>${STEP4.map((x,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`;
+ IVB.innerHTML=st==="invite"?inviteView():st==="done"?`<div class="ivcard ivdone">${doneView()}</div>`
+  :`<div class="ivrow"><small>Your row at BK Arena</small>${seatRow()}</div><div class="ivcard${B.dir<0?" rev":""}">${st==="kids"?kidsStep():st==="give"?giveStep():st==="details"?detailsStep():billStep()}</div>${ivBar()}`;
+ if(tot!==lastTot&&!reduce)$$("#inv [data-tot]").forEach(x=>x.classList.add("bump"));
+ lastTot=tot;B.fl="";paintMedals();
+ if(focus){const h=IVB.querySelector(".ivh");h&&h.focus({preventScroll:true})}}
+function ivGo(st,dir){B.step=st;B.dir=dir;B.err={};ivDraw(true);IV.scrollTop=0;
+ if(st==="details")setTimeout(()=>{const i=$("#s_name");i&&!i.value&&i.focus({preventScroll:true})},400)}
+const newFam=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=new Uint8Array(4);crypto.getRandomValues(b);return "TE27-FAM-"+[...b].map(x=>A[x%A.length]).join("")};
+function ivNext(){if(B.busy)return;const st=B.step;
+ if(st==="invite")return ivGo("kids",1);
+ if(st==="kids"){const E={};B.kids.forEach((k,i)=>{if(!k.sex&&!k.age)E["k"+i]="Choose girl or boy, and their age.";else if(!k.sex)E["k"+i]="Choose girl or boy.";else if(!k.age)E["k"+i]="Choose their age."});
+  if(Object.keys(E).length){B.err=E;ivDraw();const f=IV.querySelector(".ln.bad");f&&f.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}
+  return ivGo("give",1)}
+ if(st==="give")return ivGo("details",1);
+ if(st==="details"){const E={};
+  if(B.name.trim().length<2)E.name="Please write your full name.";
+  if(!telOk(B.phone))E.phone="Please check the number, for example 078 123 4567.";
+  if(B.email.trim()&&!mailOk(B.email))E.email="Please check your email address.";
+  if(Object.keys(E).length){B.err=E;ivDraw();const f=IV.querySelector(".fld.bad .in");f&&f.focus();return}
+  return ivGo("bill",1)}
+ if(st==="bill")ivSave()}
+function ivBack(){const i=ORDER.indexOf(B.step);if(i>0&&B.step!=="done")ivGo(ORDER[i-1],-1)}
+async function ivSave(){B.busy=true;B.err={};ivDraw();
+ const ref=B.ref||newFam();
+ try{await post({action:"family",ref,submittedAt:new Date().toISOString(),name:B.name.trim(),phone:telNorm(B.phone),email:B.email.trim(),ages:B.kids.map(k=>k.age),children:B.kids.map(k=>({sex:k.sex,age:k.age})),sponsored:B.spon,total:bTot()})}
+ catch(x){B.busy=false;B.err={_:failMsg(x)};ivDraw();return}
+ B.busy=false;B.ref=ref;B.gphone=B.phone;B.dir=1;B.step="done";ivDraw(true);IV.scrollTop=0;setTimeout(party,500)}
+async function ivPay(){const E={};if(!B.gm)E.gm="Choose one.";else if(B.gm==="Mobile money"&&!telOk(B.gphone))E.gphone="Write the mobile money number to charge.";
+ if(Object.keys(E).length){B.err=E;ivDraw();return}
+ B.busy=true;B.err={};ivDraw();let r;
+ try{r=await post({action:"give",ref:B.ref,method:B.gm==="Card"?"card":"momo",phone:telNorm(B.gphone),back:location.origin+location.pathname+"#seats"})}
+ catch(x){B.busy=false;B.err={_:failMsg(x)};ivDraw();return}
+ if(r.checkoutUrl){location.href=r.checkoutUrl;return}
+ for(let k=0;k<45;k++){await sleep(k?4000:2500);let q;try{q=await post({action:"give_status",ref:B.ref})}catch(x){continue}
+  if(q.paid){B.busy=false;B.paid=true;ivDraw();party();return}
+  if(q.failed)break}
+ B.busy=false;B.err={_:"The payment did not go through yet. Try again, or call us."};ivDraw()}
+function invOpen(){if(!IV.hidden)return;ivFrom=document.activeElement;setMenu(false);
+ IV.hidden=false;document.documentElement.classList.add("ivon");ivDraw(true);IV.scrollTop=0;
+ if(location.hash!=="#seats"){try{history.pushState({inv:1},"","#seats");ivPushed=true}catch(x){}}}
+function invClose(how){if(IV.hidden)return;IV.hidden=true;document.documentElement.classList.remove("ivon");
+ if(how!=="pop"){try{if(ivPushed&&how!=="to")history.back();else if(location.hash==="#seats")history.replaceState(null,"",location.pathname+location.search)}catch(x){}}
+ ivPushed=false;if(how!=="to"&&ivFrom&&ivFrom.focus)ivFrom.focus({preventScroll:true})}
+addEventListener("popstate",()=>{if(!IV.hidden&&location.hash!=="#seats")invClose("pop");else if(IV.hidden&&location.hash==="#seats")invOpen()});
+document.addEventListener("click",ev=>{const o=ev.target.closest("[data-inv]");if(o){ev.preventDefault();invOpen()}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!IV.hidden&&!document.querySelector("dialog[open]"))invClose()});
+IV.addEventListener("click",ev=>{const t=ev.target;
+ if(t.closest("[data-ivclose]")){invClose();return}
+ if(t.closest("[data-ivgo]")){ivNext();return}
+ if(t.closest("[data-ivback]")){ivBack();return}
+ const sx=t.closest("[data-sex]");if(sx){const i=+sx.dataset.i;B.kids[i].sex=sx.dataset.sex;if(B.err["k"+i]){if(B.kids[i].age)delete B.err["k"+i];else B.err["k"+i]="Choose their age."}ivDraw();return}
+ if(t.closest("[data-addk]")){if(B.kids.length<KMAX){B.kids.push({age:0,sex:""});B.fl="k"+(B.kids.length-1)}ivDraw();return}
+ const rm=t.closest("[data-rm]");if(rm){const r=+rm.dataset.rm;B.kids.splice(r,1);const e={};B.kids.forEach((k,i)=>{if(B.err["k"+(i>=r?i+1:i)])e["k"+i]=B.err["k"+(i>=r?i+1:i)]});B.err=e;ivDraw();return}
+ if(t.closest("[data-spp]")){B.spon=Math.min(B.spon+1,99);B.fl="s";ivDraw();return}
+ if(t.closest("[data-spm]")){B.spon=Math.max(B.spon-1,0);ivDraw();return}
+ if(t.closest("[data-skip]")){B.spon=0;ivGo("details",1);return}
+ const gm=t.closest("[data-gm]");if(gm){B.gm=gm.dataset.gm;delete B.err.gm;ivDraw();return}
+ if(t.closest("[data-spay]")){ivPay();return}
+ if(t.closest("[data-spost]")){openPoster({name:B.name.trim(),tier:levelFor(B.spon*SEAT.spon),kids:B.spon,amt:B.spon*SEAT.spon});return}
+ const to=t.closest("[data-ivto]");if(to){invClose("to");setTimeout(()=>{const el=document.querySelector(to.dataset.ivto);el&&el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},60);return}
+ if(t.closest("[data-ivagain]")){Object.assign(B,{step:"invite",dir:1,kids:[{age:0,sex:""}],spon:0,name:"",phone:"",email:"",err:{},busy:false,ref:"",paid:false,gm:"",gphone:""});ivDraw(true);IV.scrollTop=0;return}
+});
+IV.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.agesel===undefined)return;const i=+t.dataset.agesel;B.kids[i].age=+t.value||0;if(B.err["k"+i]){if(B.kids[i].sex&&B.kids[i].age)delete B.err["k"+i];else if(B.kids[i].age)B.err["k"+i]="Choose girl or boy."}ivDraw()});
+IV.addEventListener("input",ev=>{const t=ev.target,k=t.dataset.s;if(!k)return;B[k]=t.value;
+ const w=t.closest(".fld.bad");if(w){w.classList.remove("bad");const m=w.querySelector(".err");m&&m.remove();delete B.err[k]}});
+IV.addEventListener("submit",ev=>{ev.preventDefault();ivNext()});
+if(location.hash==="#seats")invOpen();
+
+const FQ=[["How do I register my child?","Tap Register, then Get your seats. It is RWF 20,000 per child aged 6 to 15, plus RWF 10,000 for the parent or guardian who comes with them. One parent with two children: RWF 50,000."],
+ ["What does registration include?","Your child's whole day at BK Arena, from 10:30 to 16:30: the Career Village, their Passport to 2050, the shows and the Dream Wall, lunch, a snack and water. Toto Eve is a charity day: you can also add a seat for a child who can't afford it."],
+ ["Does the parent pay too?","Yes, RWF 10,000 for the parent or guardian who comes with the children and stays with them all day."],
  ["I can't pay. Can my child still come?","Yes, through their school or community centre. Sponsorship only goes through schools and community centres: call your child's school or community centre and ask them to register your child for Toto Eve. They apply here for 50% or 100% sponsorship."],
  ["How do schools apply for sponsorship?","Tap Register, then Apply for sponsorship. Choose 50% sponsorship (you pay RWF 15,000 per child and bring your own transport) or 100% sponsorship. We review every application and call the contact person. 100% sponsorships are confirmed as sponsors\' gifts come in."],
  ["Which classes should a school bring?","We suggest pupils from P3 to S3, so they get the most from the Career Village. Every child must be aged 6 to 15."],
