@@ -44,7 +44,9 @@ const FROM_EMAIL = 'casmirfoundation@gmail.com';
 const PHONE = '+250 789 870 584';
 const SENDER_NAME = 'Toto Eve 2027';
 const MOMO = { code: '', name: '', dial: '*182*8*1*{code}#' };      // older pay-by-MoMo links only
-const CHANGO = { live: false };   // true once Chango is connected (see "Chango" below); set chango.live on the website too
+const CHANGO = { live: false };   // true only once Chango gives API access (see "Chango" below)
+// The Fill the Arena campaign page on Chango, where people pay today. After paying they tap "I've paid" on the website.
+const CHANGO_LINK = 'https://donate.changoapp.com/group/63cd053d-4c1c-4da0-85fe-768f7bc2baa5/campaign/09c74d0a-f2c8-472c-ab51-59fb190fcf32';   // true once Chango is connected (see "Chango" below); set chango.live on the website too
 // Fill the Arena badges, the same as on the website. The badge always follows the amount given.
 // a / c: seats (adults / children) that come with the badge. wall: name goes on the Sponsors' Wall.
 const TIERS = {
@@ -84,7 +86,7 @@ const HEADERS = {
   Families: ['Reference', 'Registered at', 'Grown-up', 'Relationship', 'Phone', 'Email', 'Children', 'Names and ages', 'Family Passes', 'School Kits', 'Amount (RWF)', 'Payment', 'Confirmation email', 'Status', 'Notes'],
   Companies: ['Reference', 'Registered at', 'Company', 'Contact', 'Job title', 'Phone', 'Email', 'Families', 'School Kits', 'Amount (RWF)', 'TIN', 'Payment', 'Confirmation email', 'Status', 'Notes'],
   Guests: ['Reference', 'Registered at', 'Name', 'Title', 'Organisation', 'Phone', 'Email', 'Invitation code', 'Attending', 'Confirmation email', 'Status', 'Notes', 'Language'],
-  Payments: ['Reference', 'Received at', 'Group', 'Name', 'Email', 'Phone used', 'Amount (RWF)', 'Method', 'MoMo transaction ID', 'Status', 'Receipt sent', 'Notes'],
+  Payments: ['Reference', 'Received at', 'Group', 'Name', 'Email', 'Phone used', 'Amount (RWF)', 'Method', 'MoMo transaction ID', 'Status', 'Receipt sent', 'Notes'],   // MoMo transaction ID: also the Chango transaction ID
   Emails: ['Queued at', 'Reference', 'To', 'Subject', 'Kind', 'Status', 'Sent at', 'Body']
 };
 // Schools and organisations that registered before the waitlist stay in their own tabs; lists sent later still reach them.
@@ -104,7 +106,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-12' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-12b' });
 }
 
 function doPost(e) {
@@ -228,18 +230,30 @@ function register_(ss, d) {
 }
 
 /* ---------- payment reported on the website (older links) ---------- */
+// "I've paid" on the website (or the link in an email): saved in the Payments tab and marked "Paid, to check".
+// Your team checks it on the Chango dashboard, then picks "Confirmed" (here or in the registration's own tab).
 function payment_(ss, d) {
-  const tab = GROUPS[CODES[d.ref.split('-')[1]]];
-  const r = find_(ss, tab, d.ref);
-  if (!r) return { ok: false, error: 'Reference not found.' };
-  const sh = ss.getSheetByName(tab), vals = sh.getRange(r, 1, 1, HEADERS[tab].length).getValues()[0];
-  const email = vals[col_(tab, EMAIL_HEAD[tab]) - 1] || d.email, name = vals[col_(tab, NAME_HEAD[tab]) - 1];
-  const method = d.method === 'invoice' ? 'Invoice' : 'MoMo';
+  const x = payable_(ss, d.ref);
+  const phone = String(d.phone || '').replace(/[\s\-().]/g, '');
+  if (!/^(\+?250|0)?7[2-9]\d{7}$/.test(phone)) return { ok: false, error: 'Please check the phone number, for example 078 123 4567.' };
+  let tab, name, email, amount = int_(d.amount);
+  if (x) {
+    tab = x.tab; name = x.name; email = x.o['Email'] || x.o[EMAIL_HEAD[tab]] || ''; amount = x.amount || amount;
+    if (x.paid) return { ok: true, ref: d.ref, already: true };
+  } else {   // older registrations (Families, Companies)
+    tab = GROUPS[CODES[d.ref.split('-')[1]]];
+    const r = tab && find_(ss, tab, d.ref);
+    if (!r) return { ok: false, error: 'We could not find this reference. Please check it, or call ' + PHONE + '.' };
+    const v = ss.getSheetByName(tab).getRange(r, 1, 1, HEADERS[tab].length).getValues()[0];
+    email = v[col_(tab, EMAIL_HEAD[tab]) - 1]; name = v[col_(tab, NAME_HEAD[tab]) - 1];
+  }
+  const status = { Sponsors: 'Gift status', Groups: 'Half status', 'Family registrations': 'Payment status' }[tab] || 'Payment';
   withLock_(() => {
-    add_(ss, 'Payments', [d.ref, new Date(), tab, name, email, tel_(d.phone), Number(d.amount) || 0, method, String(d.txn || '').slice(0, 40), method === 'Invoice' ? 'Invoice to send' : 'To check', '', '']);
-    if (col_(tab, 'Payment')) sh.getRange(r, col_(tab, 'Payment')).setValue(method === 'Invoice' ? 'Invoice requested' : 'Sent, to check');
+    add_(ss, 'Payments', [d.ref, new Date(), tab, name, email, tel_(d.phone), amount, d.method === 'invoice' ? 'Invoice' : 'Chango', String(d.txn || '').slice(0, 60), 'To check', '', '']);
+    const r = find_(ss, tab, d.ref);
+    if (r && col_(tab, status)) ss.getSheetByName(tab).getRange(r, col_(tab, status)).setValue('Paid, to check');
   });
-  const m = method === 'Invoice' ? invoiceAckMail_(d, name) : payAckMail_(d, name);
+  const m = payAckMail_({ ref: d.ref, amount: amount, txn: d.txn || '(not given)', phone: d.phone }, first_(name));
   sendMail_(ss, email, m.subject, m.html, d.ref, 'payment');
   return { ok: true, ref: d.ref };
 }
@@ -361,7 +375,13 @@ function onSheetEdit(e) {
   if (rg.getColumn() !== col_('Payments', 'Status') || String(e.value) !== 'Confirmed') return;
   const row = rg.getRow(), H = HEADERS.Payments, v = sh.getRange(row, 1, 1, H.length).getValues()[0];
   if (v[H.indexOf('Receipt sent')]) return;
-  const ss = e.source, ref = v[0], tab = v[2];
+  const ss = e.source, ref = v[0], tab = v[2], x = payable_(ss, ref);
+  if (x) {   // confirming here confirms the registration too, and sends its thank-you email
+    const txn = v[H.indexOf('MoMo transaction ID')];
+    const state = x.paid ? 'Already confirmed' : x.tab === 'Sponsors' ? confirmGift_(ss, x.r, 'Chango', txn) : x.tab === 'Groups' ? confirmHalf_(ss, x.r, 'Chango', txn) : confirmFamily_(ss, x.r, 'Chango', txn);
+    sh.getRange(row, col_('Payments', 'Receipt sent')).setValue(state === 'Sent' ? new Date() : state);
+    return;
+  }
   const m = receiptMail_(ref, v[H.indexOf('Name')], Number(v[H.indexOf('Amount (RWF)')]), v[H.indexOf('MoMo transaction ID')]);
   const state = sendMail_(ss, v[H.indexOf('Email')], m.subject, m.html, ref, 'receipt');
   sh.getRange(row, col_('Payments', 'Receipt sent')).setValue(state === 'Sent' ? new Date() : state);
@@ -602,30 +622,28 @@ function changoWebhook_(e) {
   // }
   return { ok: true };
 }
-// Run once when Chango is live: emails every sponsor still awaiting their gift, and every approved group still
-// awaiting its half, a link to give online.
-function sendGivingLinks() {
-  if (!CHANGO.live) { console.log('Switch CHANGO.live to true first.'); return; }
+// Run once (choose sendPayLinks, press Run): emails the Chango payment link to everyone still waiting to pay:
+// sponsors, families with seats, and approved schools and groups paying half. Each person gets it once.
+function sendPayLinks() {
   const ss = SpreadsheetApp.openById(SHEET_ID);
   let n = 0;
-  ['Sponsors', 'Groups'].forEach(tab => {
+  ['Sponsors', 'Family registrations', 'Groups'].forEach(tab => {
     const sh = ss.getSheetByName(tab), H = HEADERS[tab];
     if (!sh || sh.getLastRow() < 2) return;
     sh.getRange(2, 1, sh.getLastRow() - 1, H.length).getValues().forEach((v, i) => {
       const o = rowObj_(tab, v);
-      if (!o['Reference'] || o['Giving link sent']) return;
+      if (!o['Reference'] || o['Giving link sent'] || !o['Email']) return;
       const x = payable_(ss, o['Reference']);
-      if (!x || x.paid || !x.open || (tab === 'Sponsors' && o['Gift status'] !== 'Awaiting gift')) return;
-      const html = tab === 'Sponsors'
-        ? page_('You can now give online', 'Hello ' + esc_(first_(o['Name'])) + ', online giving with Chango is open. Your gift of <b>' + rwf_(x.amount) + '</b> ' + giftTxt_(x.poster.kids) + '.', o['Reference'], [], btn_('Give ' + rwf_(x.amount) + ' now', giveLink_(x)))
-        : page_('You can now send your half online', 'Hello ' + esc_(first_(o['Contact'])) + ', online payment with Chango is open. Your group' + "'" + 's half for ' + kidsTxt_(o['Children']) + ' is <b>' + rwf_(x.amount) + '</b>.', o['Reference'], [], btn_('Send ' + rwf_(x.amount) + ' now', giveLink_(x)));
-      const state = sendMail_(ss, o['Email'], 'Give online now: Toto Eve 2027 (' + o['Reference'] + ')', html, o['Reference'], 'giving link');
+      if (!x || x.paid || !x.open || !x.amount || /Paid, to check|Cancelled/.test(String(o['Gift status'] || o['Payment status'] || o['Half status']))) return;
+      const html = page_('You can now pay online', 'Hello ' + esc_(first_(x.name)) + ', online payment for Toto Eve 2027 is open, through Chango. Your amount is <b>' + rwf_(x.amount) + '</b>.', o['Reference'], [], changoBlock_(o['Reference'], x.amount, 'Pay in two minutes'));
+      const state = sendMail_(ss, o['Email'], 'Pay online now: Toto Eve 2027 (' + o['Reference'] + ')', html, o['Reference'], 'pay link');
       sh.getRange(i + 2, col_(tab, 'Giving link sent')).setValue(state === 'Sent' ? new Date() : state);
       n++;
     });
   });
-  console.log('Giving links sent or queued: ' + n);
+  console.log('Payment links sent or queued: ' + n);
 }
+function sendGivingLinks() { sendPayLinks(); }
 
 /* ---------- one-time setup ---------- */
 function setup() {
@@ -644,12 +662,12 @@ function setup() {
   const list = (tab, head, values) => ss.getSheetByName(tab).getRange(2, col_(tab, head), 4999, 1).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(values, true).build());
   list('Payments', 'Status', ['To check', 'Confirmed', 'Problem', 'Invoice to send', 'Invoice sent']);
-  list('Sponsors', 'Gift status', ['Awaiting gift', 'Confirmed', 'Cancelled']);
-  list('Family registrations', 'Payment status', ['Awaiting payment', 'Confirmed', 'Cancelled']);
+  list('Sponsors', 'Gift status', ['Awaiting gift', 'Paid, to check', 'Confirmed', 'Cancelled']);
+  list('Family registrations', 'Payment status', ['Awaiting payment', 'Paid, to check', 'Confirmed', 'Cancelled']);
   ss.getSheetByName('Family registrations').getRange(2, col_('Family registrations', 'Total (RWF)'), 4999, 1).setNumberFormat('#,##0');
   list('Volunteers', 'Status', ['New', 'Contacted', 'Assigned', 'Not this time']);
   list('Groups', 'Status', ['Waitlist', 'Approved', 'Declined']);
-  list('Groups', 'Half status', ['Awaiting approval', 'Awaiting', 'Confirmed', 'Not needed']);
+  list('Groups', 'Half status', ['Awaiting approval', 'Awaiting', 'Paid, to check', 'Confirmed', 'Not needed']);
   ss.getSheetByName('Sponsors').getRange(2, col_('Sponsors', 'Gift (RWF)'), 4999, 1).setNumberFormat('#,##0');
   ss.getSheetByName('Groups').getRange(2, col_('Groups', 'Half (RWF)'), 4999, 1).setNumberFormat('#,##0');
   posterKey_('TE27-SPN-TEST');   // creates the private key that protects poster links
@@ -711,8 +729,7 @@ function approvalMail_(o) {
     const x = { o: o, amount: Number(o['Half (RWF)']) || 0, back: '&n=' + n };
     bring.splice(2, 0, 'Your own transport, there and home');
     extra = '<h3 style="' + H3 + '">Your group' + "'" + 's half</h3>' +
-      (CHANGO.live ? '<p style="margin:0">Send it online with mobile money or a card, through Chango.</p>' + btn_('Send ' + rwf_(x.amount) + ' now', giveLink_(x))
-        : '<p style="margin:0">Online payment with Chango opens very soon, and we will email you the link. To send it today, call or WhatsApp <b>' + PHONE + '</b> and mention your reference.</p>') +
+      changoBlock_(ref, x.amount, 'Send it on Chango') +
       '<p style="margin:12px 0 0">Once it is in, you earn the Toto Partner badge and a poster to share, and your name joins the Wall of Badges.</p>';
   } else extra = '<p style="margin:18px 0 0">We will call you about getting your children to BK Arena.</p>';
   extra += '<h3 style="' + H3 + '">Please bring</h3>' + ul_(bring);
@@ -737,9 +754,7 @@ function partnerThankMail_(o) {
 function parentMail_(o) {
   const ref = o['Reference'], n = o['Children sponsored'], amt = o['Gift (RWF)'];
   const rows = DAY_ROWS.concat([['Children', String(o['Children (age)']).split('; ').map(x => x.split(' (')[0]).join(', ')], ['Parent or guardian', o['Name']], ['To pay', rwf_(amt)]]);
-  let extra = '<h3 style="' + H3 + '">How to pay</h3>';
-  if (CHANGO.live) extra += '<p style="margin:0">Pay online with mobile money or a card, through Chango.</p>' + btn_('Pay ' + rwf_(amt) + ' now', giveLink_({ o: o, amount: amt, back: '&t=' + levelFor_(amt) + '&n=' + n }));
-  else extra += '<p style="margin:0">Online payment with Chango opens very soon, and we will email you the link. To pay today, call or WhatsApp <b>' + PHONE + '</b> and mention your reference.</p>';
+  let extra = changoBlock_(ref, amt);
   extra += '<p style="margin:14px 0 0">Your places are confirmed once your payment is in. Your payment also helps bring a child who needs a sponsor.</p>' +
     '<h3 style="' + H3 + '">On the day</h3>' + ul_(['You come with your children as their guardian, at no extra cost, and stay with them all day.', 'Each child gets a name wristband at the gate and leaves only with you.', 'Bring this reference.']);
   return { subject: 'Your Toto Eve 2027 registration is saved (' + ref + ')',
@@ -753,7 +768,7 @@ function seatsRows_(o) {
   return rows;
 }
 function seatsMail_(o) {
-  const extra = '<h3 style="' + H3 + '">How to pay</h3><p style="margin:0">Online payment with Chango opens very soon, and we will send you the link. To pay today, call or WhatsApp <b>' + PHONE + '</b> and mention your reference.</p>' +
+  const extra = changoBlock_(o['Reference'], o['Total (RWF)']) +
     '<p style="margin:12px 0 0">Your seats are confirmed once your payment is in.' + (o['Badge'] ? ' Your sponsored seats bring children who can' + "'" + 't afford the day, and earn you the <b>' + esc_(o['Badge']) + '</b> badge.' : '') + '</p>' +
     '<h3 style="' + H3 + '">On the day</h3>' + ul_(['You come with your children and stay beside them all day.', 'Each child gets a name wristband at the gate and leaves only with you.', 'Bring this reference.']);
   return { subject: 'Your seats for Toto Eve 2027 are saved (' + o['Reference'] + ')',
@@ -765,8 +780,8 @@ function seatsPaidMail_(o) {
       seatsRows_(o), '<p style="margin:16px 0 0">Show this email or your reference at the gate. Doors open at 10:30.</p>') };
 }
 function volunteerMail_(o) {
-  return { subject: "You're on the Toto team (" + o['Reference'] + ')',
-    html: page_("You're on the team!", 'Hello ' + esc_(first_(o['Name'])) + ', thank you for joining the Toto Eve 2027 volunteer team. We will email you your role and next steps, and call you before the day.', o['Reference'],
+  return { subject: 'Thank you for applying to volunteer (' + o['Reference'] + ')',
+    html: page_('Thank you for applying!', 'Hello ' + esc_(first_(o['Name'])) + ', thank you for applying to volunteer at Toto Eve 2027. We have your application, and our team will reach out to you very soon.', o['Reference'],
       [['Helping with', o['How they would like to help']], ['Time you can give', o['Time they can give']]],
       dayBlock_('The day') + '<p style="margin:14px 0 0">Every volunteer follows the Toto child-safety rules in every task with children.</p>') };
 }
@@ -797,10 +812,18 @@ function sponsorMail_(o, badge) {
   return { subject: 'Thank you for joining Fill the Arena (' + ref + ')',
     html: page_(yes ? 'Your place is saved' : 'Your pledge is saved', 'Hello ' + esc_(first_(o['Name'])) + ', thank you' + (t ? ' for choosing the <b>' + esc_(t.name) + '</b> badge' : '') + '. Your gift of <b>' + rwf_(amt) + '</b> ' + giftTxt_(kids) + '.', ref, rows, extra) };
 }
+// How to pay, in every email: the amount, the reference, the Chango button, and the link to tell us it is done.
+function changoBlock_(ref, amount, title) {
+  return '<h3 style="' + H3 + '">' + (title || 'How to pay') + '</h3>' +
+    '<ol style="margin:0;padding-left:20px"><li style="margin:0 0 6px">Tap the button below to open our Chango page.</li>' +
+    '<li style="margin:0 0 6px">Enter <b>' + rwf_(amount) + '</b>. If Chango asks for a message, write your reference <b>' + esc_(ref) + '</b>. Pay with mobile money or a card.</li>' +
+    '<li style="margin:0 0 6px">Then tap <b>I' + "'" + 've paid</b>, so we can match your payment.</li></ol>' +
+    btn_('Pay ' + rwf_(amount) + ' on Chango', CHANGO_LINK) +
+    '<p style="margin:10px 0 0"><a href="' + SITE_URL + '?paid=' + ref + '&a=' + amount + '" style="color:#C81E6A;font-weight:bold">I' + "'" + 've paid: tell us</a></p>' +
+    '<p style="margin:10px 0 0;font-size:14px;color:#64708A">Trouble paying? Call or WhatsApp ' + PHONE + ' and mention your reference.</p>';
+}
 function giveBlock_(x, badge) {
-  let h = '<h3 style="' + H3 + '">How to give</h3>';
-  if (CHANGO.live) h += '<p style="margin:0">Give online with mobile money or a card, through Chango.</p>' + btn_('Give ' + rwf_(x.amount) + ' now', giveLink_(x));
-  else h += '<p style="margin:0">Online giving with Chango opens very soon. We will email you the link as soon as it is ready.</p><p style="margin:10px 0 0">Want to give today? Call or WhatsApp <b>' + PHONE + '</b> and mention your reference.</p>';
+  const h = changoBlock_(x.o['Reference'], x.amount, 'How to give');
   return h + '<p style="margin:14px 0 0">' + (badge ? 'Once your gift is in, we send your receipt and your badge poster to post on your story, and your name joins the Wall of Badges.' : 'Once your gift is in, we send your receipt.') + '</p>';
 }
 function thankMail_(o) {
@@ -822,8 +845,8 @@ function thankMail_(o) {
 }
 function payAckMail_(d, name) {
   return { subject: 'We received your payment details (' + d.ref + ')',
-    html: page_('Payment received for checking', 'Hello ' + esc_(name) + ', we received your MoMo payment details. We check them and send your receipt, usually within one working day.', d.ref,
-      [['Amount', rwf_(d.amount)], ['MoMo transaction ID', d.txn], ['Phone used', d.phone]], '') };
+    html: page_('Thank you, we are checking it', 'Hello ' + esc_(name) + ', thank you for paying on Chango. We match your payment and confirm it by email, usually the same day.', d.ref,
+      [['Amount', rwf_(d.amount)], ['Chango transaction ID', d.txn], ['Phone used', d.phone]], '') };
 }
 function invoiceAckMail_(d, name) {
   return { subject: 'Your invoice is on its way (' + d.ref + ')',

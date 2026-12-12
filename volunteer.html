@@ -275,7 +275,7 @@ const STEPS=[
  {t:"How would you like to help?",h:"Pick one or more. Bring your skill, your time, your heart.",
   v:()=>`<div class="fld"><span class="lab" id="lRoles">Come build it with us</span><div class="chips${V.err.roles?" bad":""}" role="group" aria-labelledby="lRoles">${ROLES.map(r=>`<button type="button" data-r="${esc(r)}" aria-pressed="${V.f.roles.includes(r)}">${esc(r)}</button>`).join("")}</div>${e("roles")}</div>`,
   c:()=>{const E={};if(!V.f.roles.length)E.roles="Pick at least one way to help.";return E},go:"Check my team pass"},
- {t:"Check and join",h:"This is your Toto team pass. Check your details, then join.",
+ {t:"Check and apply",h:"Check your details, then send your application.",
   v:()=>`<div class="minipass">${PASSHTML}</div>
    <ul class="sum">
     <li><span class="k">Name</span><span class="v">${esc(V.f.name.trim())}</span><button type="button" data-to="0">Change</button></li>
@@ -288,7 +288,7 @@ const STEPS=[
    </ul>
    <div class="ticks"><label class="${V.err.safe?"bad":""}"><input type="checkbox" data-f="safe"${V.f.safe?" checked":""}> I will follow the Toto child-safety rules in every task with children.</label></div>${e("safe")}
    <p class="vend">Bring your skill, your time, your heart. Together, we'll fill the arena.</p>`,
-  c:()=>{const E={};if(!V.f.safe)E.safe="Please confirm you will follow the child-safety rules.";return E},go:"Join the Toto team"}
+  c:()=>{const E={};if(!V.f.safe)E.safe="Please confirm you will follow the child-safety rules.";return E},go:"Send my application"}
 ];
 
 function draw(){const body=$("#wBody");
@@ -297,7 +297,7 @@ function draw(){const body=$("#wBody");
  $("#wBar").style.width=(V.done?100:(V.i+1)/N*100)+"%";
  let h;
  if(V.done){const first=esc(V.f.name.trim().split(/\s+/)[0]);
-  h=`<div class="done"><div class="ok">${ic("check")}</div><h3>You're on the team, ${first}!</h3><p>Thank you. We will email you at <b>${esc(V.f.email.trim())}</b> with your role and next steps.</p><span class="vref">${esc(V.ref)}</span>
+  h=`<div class="done"><div class="ok">${ic("check")}</div><h3>Thank you for applying, ${first}!</h3><p>We have your application to volunteer at Toto Eve 2027. Our team will reach out to you very soon at <b>${esc(V.f.email.trim())}</b> or by phone.</p><span class="vref">${esc(V.ref)}</span>
    <div class="minipass">${PASSHTML}</div>
    <div class="dbtns"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener">${ic("chat")}Invite a friend on WhatsApp</a><button type="button" class="btn bl" data-copy>${ic("share")}Copy the link to this page</button><p class="copied" id="copied" role="status"></p><a class="btn bn" href="index.html">Back to Toto Eve 2027</a></div></div>`}
  else{const S=STEPS[V.i];
@@ -313,7 +313,7 @@ addEventListener("popstate",ev=>{if(V.done||V.busy)return;const i=ev.state&&type
 try{history.replaceState({v:0},"")}catch(x){}
 
 const shareLink=()=>(CONFIG.site||"https://www.cirq360.com/")+"volunteer.html";
-const shareText=()=>`We can't do this alone! I just joined the Toto team for Toto Eve 2027 at BK Arena on 28 December. If you live in Kigali, come build it with us: ${shareLink()} #TotoEve2027 #FillTheArena`;
+const shareText=()=>`We can't do this alone! I just applied to volunteer at Toto Eve 2027 at BK Arena on 28 December. If you live in Kigali, come build it with us: ${shareLink()} #TotoEve2027 #FillTheArena`;
 const newRef=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=new Uint8Array(4);crypto.getRandomValues(b);return "TE27-V-"+[...b].map(x=>A[x%A.length]).join("")};
 
 async function send(){V.busy=true;V.err={};draw();

@@ -1031,6 +1031,24 @@ html.ivon,html.ivon body{overflow:hidden}
 .ln select.in{height:46px;font-size:16px}
 .ln.bad .sx2 button:not([aria-pressed=true]),.ln.bad select.in.miss{border-color:#F0B4B4}
 @media (max-width:420px){.ln .kfs{grid-template-columns:minmax(0,1fr)}}
+
+/* pay on Chango */
+.chbox{margin-top:18px;border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:16px 18px 14px;text-align:left}
+.chhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chlogo{font:700 15px var(--ft);color:var(--ink)}.chhead span{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#127A4B}.chhead span .i{width:15px;height:15px}
+.chsteps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.chsteps li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:var(--body)}
+.chsteps li>span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px/24px var(--ft);text-align:center;margin-top:1px}
+.chsteps b{color:var(--ink);white-space:nowrap}
+.chcp{margin:0 2px 0 6px;padding:2px 9px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:700 12.5px var(--ft);color:var(--ink);cursor:pointer;vertical-align:1px}
+.chcp.on{background:#127A4B;border-color:#127A4B;color:#fff}
+.chbox .btn{width:100%;justify-content:center}.chbox .chdone{margin-top:10px}
+.chhelp{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
+.chtell>b{display:block;font:600 19px/1.2 var(--fd);color:var(--ink)}.chtell>p{font-size:15px;color:var(--body);margin-top:4px}
+.chtell .btn{margin-top:14px}.chtell .link{display:block;margin:10px auto 0}
+.chok{display:flex;gap:12px;align-items:flex-start}.chok>.i{flex:none;width:28px;height:28px;color:#127A4B}.chok b{font:600 19px/1.2 var(--fd);color:var(--ink)}.chok p{margin-top:4px;font-size:15px;line-height:1.5}
+.chdlg{border:0;border-radius:22px;padding:22px;max-width:min(480px,92vw);width:100%}.chdlg::backdrop{background:rgba(8,14,32,.55)}
+.chdlg h3{font:600 22px/1.2 var(--fd);color:var(--ink);padding-right:44px}.chdlg .ivx{position:absolute;right:14px;top:14px}
 </style>
 </head>
 <body>
@@ -1212,7 +1230,7 @@ html.ivon,html.ivon body{overflow:hidden}
 
 <section class="sec help" id="help">
   <div class="w">
-    <div><h2>Need help?</h2><p class="lede" style="color:#2E3550">Call or WhatsApp us. We can also register you by phone.</p><p class="dnote on" id="note">Online payment with Chango opens very soon. Register or pick your badge now, and we email you the link to pay.</p></div>
+    <div><h2>Need help?</h2><p class="lede" style="color:#2E3550">Call or WhatsApp us. We can also register you by phone.</p><p class="dnote on" id="note">Pay online through Chango with mobile money or a card. Your reference and the amount are on your registration and in your email.</p></div>
     <ul class="contact">
       <li><span>Phone</span><a href="tel:+250789870584">+250 789 870 584</a></li>
       <li><span>WhatsApp</span><a href="https://wa.me/250789870584?text=Hello%2C%20I%20need%20help%20with%20Toto%20Eve%202027">Send us a message</a></li>
@@ -1250,7 +1268,7 @@ html.ivon,html.ivon body{overflow:hidden}
    submitUrl: Google Apps Script web app link (ends in /exec). Saves registrations to the Sheet and sends the emails.
    chango.live: switch to true once Chango's payment API is connected in the registration script (CHANGO.live there too).
    phone: shown wherever people need help. templateUrl: pupil list template. */
-const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx0O-TmSS-G4iL1V8LSkORbQfqBxUjXB6yrvvQwyMuGdh2I0LE7wHvCHgXkym3bSfg6/exec",chango:{live:false},phone:"+250 789 870 584",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
+const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx0O-TmSS-G4iL1V8LSkORbQfqBxUjXB6yrvvQwyMuGdh2I0LE7wHvCHgXkym3bSfg6/exec",chango:{live:false,link:"https://donate.changoapp.com/group/63cd053d-4c1c-4da0-85fe-768f7bc2baa5/campaign/09c74d0a-f2c8-472c-ab51-59fb190fcf32"},phone:"+250 789 870 584",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
 /* Fill the Arena. Update these as gifts are confirmed:
    children: children sponsored so far. badges: badges earned so far.
    schools: schools and groups registered so far. cheers: cheers sent on the live scoreboard so far (the script can count them, see pull below).
@@ -1671,12 +1689,10 @@ const start=(g,t,x)=>{Object.assign(W,{g,i:0,f:{...DEF[g],...(t?{tier:t,n:TIERS[
 function giveView(){const G=grp(),t=G?TIERS.partner:tier(),a=W.payAmount||amount(),n=W.kids||(G?gKids():kidsN()),k=G?"partner":bk(a),bn=k?TIERS[k].name:"";
  if(W.g==="family"){let h=`<h3>Last step: payment</h3><p class="hint">Your registration is saved as <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:#C81E6A;--ci:#fff"><small>Your registration</small><div class="amt">${fmt(a)}</div><p>For ${kidsTxt(n)}, with you as their guardian.</p></div>`;
   if(CONFIG.chango.live)return h+chips("gm","How would you like to pay?",["Mobile money","Card"])+(W.f.gm==="Mobile money"?inp("gphone","Mobile money number",{t:"tel"}):"")+`<p class="err" role="alert">${W.err._?esc(W.err._):""}</p><div class="wfoot"><button type="button" class="btn bm" id="wGive" ${W.busy?"disabled":""}>${W.busy?"Connecting to Chango…":"Pay "+fmt(a)}</button><button type="button" class="link" data-fin="later">Pay later</button></div>`;
-  const fm=encodeURIComponent(`Hello Toto Eve, I would like to pay for my registration (${kidsTxt(n)}, ${fmt(a)}). My reference is ${W.ref}.`);
-  return h+`<div class="soon"><b>Online payment with Chango opens very soon</b><p>Your registration is saved. We will ${W.mail?`email you at <b>${esc(W.mail)}</b>`:"contact you"} with the link to pay as soon as it opens. Your children's places are confirmed once payment is in.</p><p>Want to pay today? Call or WhatsApp us.</p><div class="ways2"><a class="btn bn" href="tel:${TEL}">${ic("phone")}Call ${esc(CONFIG.phone)}</a><a class="btn wa" href="https://wa.me/${WA}?text=${fm}" target="_blank" rel="noopener">${ic("chat")}WhatsApp us</a></div></div><div class="wfoot"><button type="button" class="btn bm" data-fin="later">Finish</button></div>`}
+  return h+changoBox(W.ref,a,{what:"registration",email:!!W.mail})+`<div class="wfoot"><button type="button" class="btn bg" data-fin="later">Finish</button></div>`}
  let h=`<h3>${G?"Your group's half":W.ref&&W.sent?"Last step: your gift":"Your gift"}</h3><p class="hint">${G?"Your places are approved. Your reference is":`Your ${t.a&&n>=1?"place":"pledge"} is saved as`} <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:${t.col};--ci:${t.ink}"><small>${esc(bn?bn+" badge":"Your gift")}</small><div class="amt">${fmt(a)}</div><p>${esc(G?`Half of the day for ${kidsTxt(n)}. Our sponsors cover the other half`:cap1(giftTxt(n,a)))}.</p></div>`;
  if(CONFIG.chango.live)return h+chips("gm",G?"How would you like to send it?":"How would you like to give?",["Mobile money","Card"])+(W.f.gm==="Mobile money"?inp("gphone","Mobile money number",{t:"tel"}):"")+`<p class="err" role="alert">${W.err._?esc(W.err._):""}</p><div class="wfoot"><button type="button" class="btn bm" id="wGive" ${W.busy?"disabled":""}>${W.busy?"Connecting to Chango…":(G?"Send ":"Give ")+fmt(a)}</button><button type="button" class="link" data-fin="later">${G?"Send it later":"Give later"}</button></div>`;
- const msg=encodeURIComponent(G?`Hello Toto Eve, we would like to send our group's half for ${kidsTxt(n)} (${fmt(a)}). Our reference is ${W.ref}.`:`Hello Toto Eve, I would like to give my ${bn?bn+" sponsorship":"gift"} today (${fmt(a)}). My reference is ${W.ref}.`);
- return h+`<div class="soon"><b>Online giving with Chango opens very soon</b><p>Thank you for your patience. We will ${W.mail?`email you at <b>${esc(W.mail)}</b>`:"call you"} as soon as it is ready.</p><p>Want to ${G?"send it":"give"} today? Call or WhatsApp us and we will help you right away.</p><div class="ways2"><a class="btn bn" href="tel:${TEL}">${ic("phone")}Call ${esc(CONFIG.phone)}</a><a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${ic("chat")}WhatsApp us</a></div></div><div class="wfoot"><button type="button" class="btn bm" data-fin="later">Finish</button></div>`}
+ return h+changoBox(W.ref,a,{what:G?"group's half":"gift",email:!!W.mail})+`<div class="wfoot"><button type="button" class="btn bg" data-fin="later">Finish</button></div>`}
 const waitView=()=>`<div class="done"><div class="spin" aria-hidden="true"></div><h3 style="margin-top:20px">Check your phone</h3><p class="hint" style="margin-top:10px">Approve ${fmt(W.payAmount||amount())} with your PIN. This page updates by itself.</p></div>`;
 
 /* done */
@@ -2020,7 +2036,7 @@ function billStep(){const n=B.kids.length,live=CONFIG.chango.live;
  <dl class="rl"><div><dt>Your seat</dt><dd>${fmt(SEAT.adult)}</dd></div><div><dt>${kidsWord(n)}</dt><dd>${fmt(n*SEAT.kid)}</dd></div>${B.spon?`<div class="sp"><dt>Sponsored ${B.spon===1?"seat":"seats"} (${B.spon})</dt><dd>${fmt(B.spon*SEAT.spon)}</dd></div>`:""}</dl>
  <div class="rtot"><span>Total</span><b data-tot>${fmt(bTot())}</b></div></div>
  <p class="bwho">For <b>${esc(B.name.trim())}</b> · ${esc(B.phone.trim())}${B.email.trim()?" · "+esc(B.email.trim()):""}</p>
- <p class="ivp">${live?"You pay on the next screen.":"Online payment opens very soon. Secure your seats now, and we send you the link to pay."}</p>
+ <p class="ivp">Secure your seats, then pay on the next screen with mobile money or a card, through Chango.</p>
  ${B.err._?`<p class="err" role="alert">${esc(B.err._)}</p>`:""}`}
 const famShare=()=>`We're going to Toto Eve 2027 at BK Arena on Monday 28 December! A day for children aged 6 to 15 to meet doctors, pilots, engineers and artists. Get your seats: ${CONFIG.site}#seats`;
 function payBox(){return `<div class="spay"><span class="lab">How would you like to pay?</span><div class="chips" role="group" aria-label="How would you like to pay?">${["Mobile money","Card"].map(x=>`<button type="button" data-gm="${x}" aria-pressed="${B.gm===x}">${x}</button>`).join("")}</div>${B.err.gm?`<p class="err">${esc(B.err.gm)}</p>`:""}${B.gm==="Mobile money"?`<div class="fld${B.err.gphone?" bad":""}"><label for="s_gphone">Mobile money number</label><input class="in" id="s_gphone" data-s="gphone" type="tel" inputmode="tel" value="${esc(B.gphone)}">${B.err.gphone?`<p class="err">${esc(B.err.gphone)}</p>`:""}</div>`:""}<button type="button" class="btn bm" data-spay${B.busy?" disabled":""}>${B.busy?"Connecting to Chango…":"Pay "+fmt(bTot())}</button>${B.err._?`<p class="err" role="alert">${esc(B.err._)}</p>`:""}</div>`}
@@ -2029,8 +2045,8 @@ function doneView(){const n=B.kids.length,nm=first(B.name),k=B.spon?levelFor(B.s
  return `<div class="sdone"><div class="tkt${B.paid?" ok":""}"><div class="tkl"><img src="assets/toto-white.png" alt="Toto" width="302" height="160"><span>${esc(B.ref)}</span></div>
   <div class="tkr"><small>Toto Eve 2027 · BK Arena</small><b>${esc(B.name.trim())}</b><p>With ${kidsWord(n)} aged ${esc(ages)}<br>Monday 28 December · Doors open at 10:30</p>${seatRow()}</div><span class="tks">${B.paid?"Confirmed":"Saved"}</span></div>
   <h3 class="ivh" tabindex="-1">${B.paid?`See you at BK Arena, ${esc(nm)}!`:`Your seats are saved, ${esc(nm)}!`}</h3>
-  <p class="hint">${B.paid?"Bring your reference number on the day.":live?`Pay ${fmt(bTot())} to confirm them.`:`Online payment opens very soon. We'll send the link to pay ${fmt(bTot())} to ${esc(B.phone.trim())}${B.email.trim()?" and "+esc(B.email.trim()):""}. Your seats are confirmed once it's in.`}</p>
-  ${!B.paid&&live?payBox():""}
+  <p class="hint">${B.paid?"Bring your reference number on the day.":`Pay ${fmt(bTot())} to confirm them.`}</p>
+  ${!B.paid?(live?payBox():changoBox(B.ref,bTot(),{what:"seats",email:!!B.email.trim(),phone:B.phone})):""}
   ${t?`<div class="sgift won"><canvas data-medal="${k}" aria-hidden="true"></canvas><div><b>${esc(t.name)} badge unlocked</b><small>For the ${B.spon===1?"child":B.spon+" children"} you're bringing who can't afford the day.</small>${B.paid||PREVIEW?`<button type="button" class="btn bg" data-spost>${ic("share")}Open your badge poster</button>`:"<small>Your badge poster opens once payment is in.</small>"}</div></div>`
    :`<div class="sgift"><canvas data-medal="friend" aria-hidden="true"></canvas><div><b>One more seat is waiting</b><small>For a child who can't afford the day. ${fmt(SEAT.spon)} brings them, and earns you the Toto Friend badge.</small><button type="button" class="btn bg" data-ivto="#sponsor">Sponsor a child</button></div></div>`}
   <a class="slink" href="https://wa.me/?text=${encodeURIComponent(famShare())}" target="_blank" rel="noopener">${ic("chat")}Invite another family on WhatsApp</a>
@@ -2107,6 +2123,41 @@ IV.addEventListener("input",ev=>{const t=ev.target,k=t.dataset.s;if(!k)return;B[
 IV.addEventListener("submit",ev=>{ev.preventDefault();ivNext()});
 if(location.hash==="#seats")invOpen();
 
+
+/* Paying on Chango: the campaign page opens in a new tab with the amount copied, then the person tells us they paid
+   (phone used, and the Chango transaction ID if they have it). That lands in the Sheet as "Paid, to check" in seconds. */
+const CH={};
+const cbCopy=(v,el)=>{const ok=()=>{if(el){const o=el.innerHTML;el.textContent="Copied";el.classList.add("on");setTimeout(()=>{el.innerHTML=o;el.classList.remove("on")},1600)}};try{navigator.clipboard.writeText(String(v)).then(ok,()=>{})}catch(x){}};
+function changoBox(ref,amt,o={}){const s=CH[ref]||(CH[ref]={step:"pay",phone:o.phone||"",txn:"",err:"",busy:false});
+ const inner=s.step==="sent"?`<div class="chok">${ic("check")}<div><b>Thank you, we got it</b><p>We check your payment on Chango and confirm it by ${o.email?"email":"text or call"}, usually the same day. Your reference: <b>${esc(ref)}</b>.</p></div></div>`
+ :s.step==="tell"?`<form class="chtell" data-chform="${esc(ref)}" novalidate><b>Tell us you've paid</b><p>So we can match your payment to your ${o.what||"registration"}.</p>
+   <div class="fld${s.err&&!telOk(s.phone)?" bad":""}"><label for="ch_p_${esc(ref)}">Phone number you paid with</label><input class="in" id="ch_p_${esc(ref)}" data-chf="phone" data-ref="${esc(ref)}" type="tel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567" value="${esc(s.phone)}"></div>
+   <div class="fld"><label for="ch_t_${esc(ref)}">Chango transaction ID <span class="opt">(optional)</span></label><input class="in" id="ch_t_${esc(ref)}" data-chf="txn" data-ref="${esc(ref)}" autocomplete="off" value="${esc(s.txn)}"></div>
+   ${s.err?`<p class="err" role="alert">${esc(s.err)}</p>`:""}<button type="submit" class="btn bm"${s.busy?" disabled":""}>${s.busy?"Sending…":"Send"}</button><button type="button" class="link" data-chback="${esc(ref)}">Back</button></form>`
+ :`<ol class="chsteps"><li><span>1</span><div>Tap <b>Pay on Chango</b>. We copy the amount for you.</div></li><li><span>2</span><div>On Chango, enter <b>${fmt(amt)}</b><button type="button" class="chcp" data-chcopy="${amt}">Copy</button>${o.note===false?"":` and, if it asks for a message, your reference <b>${esc(ref)}</b><button type="button" class="chcp" data-chcopy="${esc(ref)}">Copy</button>`}. Pay with mobile money or a card.</div></li><li><span>3</span><div>Come back and tap <b>I've paid</b>.</div></li></ol>
+   <a class="btn bm chgo" href="${esc(CONFIG.chango.link)}" target="_blank" rel="noopener" data-chgo="${amt}" data-ref="${esc(ref)}">Pay ${fmt(amt)} on Chango</a>
+   <button type="button" class="btn bn chdone" data-chtell="${esc(ref)}">${ic("check")}I've paid</button>
+   <p class="chhelp">Trouble paying? Call or WhatsApp <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hello Toto Eve, I need help paying ${fmt(amt)}. My reference is ${ref}.`)}" target="_blank" rel="noopener">${esc(CONFIG.phone)}</a>.</p>`;
+ return `<div class="chbox" data-chbox="${esc(ref)}" data-amt="${amt}" data-what="${esc(o.what||"")}" data-email="${o.email?1:""}"><div class="chhead"><b class="chlogo">Chango</b><span>${ic("check")}Mobile money or card</span></div>${inner}</div>`}
+function chRedraw(ref){const el=document.querySelector(`[data-chbox="${CSS.escape(ref)}"]`);if(!el)return;const amt=+el.dataset.amt;el.outerHTML=changoBox(ref,amt,{what:el.dataset.what,email:!!el.dataset.email});const n=document.querySelector(`[data-chbox="${CSS.escape(ref)}"] input`);n&&n.focus({preventScroll:true})}
+document.addEventListener("click",ev=>{const t=ev.target;
+ const go=t.closest("[data-chgo]");if(go){cbCopy(go.dataset.chgo);const s=CH[go.dataset.ref];if(s)s.opened=true;return}
+ const cp=t.closest("[data-chcopy]");if(cp){ev.preventDefault();cbCopy(cp.dataset.chcopy,cp);return}
+ const tl=t.closest("[data-chtell]");if(tl){CH[tl.dataset.chtell].step="tell";chRedraw(tl.dataset.chtell);return}
+ const bk=t.closest("[data-chback]");if(bk){Object.assign(CH[bk.dataset.chback],{step:"pay",err:""});chRedraw(bk.dataset.chback);return}},true);
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.chf&&CH[t.dataset.ref])CH[t.dataset.ref][t.dataset.chf]=t.value},true);
+document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-chform]");if(!f)return;ev.preventDefault();ev.stopPropagation();
+ const ref=f.dataset.chform,s=CH[ref],box=f.closest("[data-chbox]"),amt=+box.dataset.amt;
+ if(!telOk(s.phone)){s.err="Please check the phone number, for example 078 123 4567.";chRedraw(ref);return}
+ s.busy=true;s.err="";chRedraw(ref);
+ try{await post({action:"payment",ref,amount:amt,method:"Chango",phone:telNorm(s.phone),txn:String(s.txn||"").trim().slice(0,60)});s.step="sent"}
+ catch(x){s.err=failMsg(x)}
+ s.busy=false;chRedraw(ref)},true);
+/* from an email: ?paid=REF&a=AMOUNT opens the same box */
+{const q=new URLSearchParams(location.search),r=String(q.get("paid")||"").toUpperCase(),a=+q.get("a")||0;
+ if(/^TE27-(SPN|SCH|ORG|FAM)-[A-Z0-9]{4,6}$/.test(r)&&a>0){const d=document.createElement("dialog");d.className="chdlg";d.innerHTML=`<button type="button" class="ivx" aria-label="Close" data-chx>${ic("x")}</button><h3>Pay for ${esc(r)}</h3>`+changoBox(r,a,{what:/FAM/.test(r)?"seats":/SPN/.test(r)?"gift":"group",email:true});
+  document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target.closest("[data-chx]"))d.close()});try{d.showModal()}catch(x){d.setAttribute("open","")}}}
+
 const FQ=[["How do I register my child?","Tap Register, then Get your seats. It is RWF 20,000 per child aged 6 to 15, plus RWF 10,000 for the parent or guardian who comes with them. One parent with two children: RWF 50,000."],
  ["What does registration include?","Your child's whole day at BK Arena, from 10:30 to 16:30: the Career Village, their Passport to 2050, the shows and the Dream Wall, lunch, a snack and water. Toto Eve is a charity day: you can also add a seat for a child who can't afford it."],
  ["Does the parent pay too?","Yes, RWF 10,000 for the parent or guardian who comes with the children and stays with them all day."],
@@ -2121,8 +2172,8 @@ const FQ=[["How do I register my child?","Tap Register, then Get your seats. It 
  ["Can I give a different amount?","Yes. Choose Any amount and write what you can, big or small. Every RWF 30,000 brings one child, and from RWF 30,000 your gift earns a badge."],
  ["Do sponsors come on the day?","Only if they want to. Every badge includes seats on the day as a thank-you, and you choose whether to use them when you sponsor. Your gift works the same either way."],
  ["What do I get as a thank-you?","Every badge comes with your badge poster to post, your name on the Wall of Badges on this page, and a certificate and photos. Toto Champions and Toto Heroes also go on the Sponsors' Wall at BK Arena, and Toto Heroes are thanked from the stage. If you would like to come, your badge includes seats on the day. Schools and groups that pay half earn the Toto Partner badge."],
- ["How do I pay or give?","Online payment with Chango opens very soon. Register or pick your badge now: your details are saved, and we email you the link to pay as soon as it opens. To pay today, call or WhatsApp "+CONFIG.phone+"."],
- ["When does my name go on the Wall of Badges?","As soon as we confirm your payment. Online payment with Chango opens very soon. Until then, call or WhatsApp "+CONFIG.phone+" to pay."],
+ ["How do I pay or give?","Online, through Chango, with mobile money or a card. Register or pick your badge first: you get your reference and the amount, then tap Pay on Chango. Back on this page, tap I've paid so we can match it. The link is also in your email. Trouble paying? Call or WhatsApp "+CONFIG.phone+"."],
+ ["When does my name go on the Wall of Badges?","As soon as we confirm your payment on Chango, usually the same day."],
  ["Can my community, office or friends give together?","Yes. Sponsor together as one: 5 children make you Toto Champions, and 45 fill a whole bus and make you Toto Heroes. Or each give and tag one another."],
  ["Who can come?","Children aged 6 to 15: with a parent or guardian who registers and pays for them here, or with their school or community centre. Sponsors who choose to use their seats come too."],
  ["Can a child register on their own?","No. A grown-up registers them: a parent or guardian, or their school or group. A grown-up who knows the child looks after them all day."],
