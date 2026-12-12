@@ -1049,6 +1049,18 @@ html.ivon,html.ivon body{overflow:hidden}
 .chok{display:flex;gap:12px;align-items:flex-start}.chok>.i{flex:none;width:28px;height:28px;color:#127A4B}.chok b{font:600 19px/1.2 var(--fd);color:var(--ink)}.chok p{margin-top:4px;font-size:15px;line-height:1.5}
 .chdlg{border:0;border-radius:22px;padding:22px;max-width:min(480px,92vw);width:100%}.chdlg::backdrop{background:rgba(8,14,32,.55)}
 .chdlg h3{font:600 22px/1.2 var(--fd);color:var(--ink);padding-right:44px}.chdlg .ivx{position:absolute;right:14px;top:14px}
+
+.chtag{display:block;font:800 12.5px/1 var(--ft);letter-spacing:.06em;text-transform:uppercase;color:#127A4B;margin-bottom:8px}
+.chus{background:#F2FBF6;border:1.5px solid #BFE5CF;border-radius:14px;padding:14px 14px 12px;text-align:center}
+.chcode{display:block;font:700 clamp(30px,8vw,40px)/1.1 var(--fd);letter-spacing:.02em;color:var(--ink);text-decoration:none;margin:2px 0 8px}
+.chus p,.chweb p{font-size:15px;line-height:1.5;color:var(--body)}.chus b,.chweb b{color:var(--ink);white-space:nowrap}
+.chus2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.chus2 .btn{width:100%;justify-content:center;padding-left:10px;padding-right:10px}
+.chor{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--muted);font-size:13px;font-weight:700}.chor::before,.chor::after{content:"";flex:1;height:1px;background:var(--line)}
+.chweb{text-align:center}.chweb .btn{margin-top:10px}
+.chafter{margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
+@media (min-width:900px){.chus2 .btn.bm{display:none}.chus2{grid-template-columns:1fr}}
+.chdlg .ivx{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.chdlg .ivx .i{width:18px;height:18px;stroke:currentColor;fill:none}
+.chus2 .btn{font-size:15px;white-space:nowrap;gap:6px}.chus2 .btn .i{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -2129,15 +2141,18 @@ if(location.hash==="#seats")invOpen();
 const CH={};
 const cbCopy=(v,el)=>{const ok=()=>{if(el){const o=el.innerHTML;el.textContent="Copied";el.classList.add("on");setTimeout(()=>{el.innerHTML=o;el.classList.remove("on")},1600)}};try{navigator.clipboard.writeText(String(v)).then(ok,()=>{})}catch(x){}};
 function changoBox(ref,amt,o={}){const s=CH[ref]||(CH[ref]={step:"pay",phone:o.phone||"",txn:"",err:"",busy:false});
- const inner=s.step==="sent"?`<div class="chok">${ic("check")}<div><b>Thank you, we got it</b><p>We check your payment on Chango and confirm it by ${o.email?"email":"text or call"}, usually the same day. Your reference: <b>${esc(ref)}</b>.</p></div></div>`
- :s.step==="tell"?`<form class="chtell" data-chform="${esc(ref)}" novalidate><b>Tell us you've paid</b><p>So we can match your payment to your ${o.what||"registration"}.</p>
-   <div class="fld${s.err&&!telOk(s.phone)?" bad":""}"><label for="ch_p_${esc(ref)}">Phone number you paid with</label><input class="in" id="ch_p_${esc(ref)}" data-chf="phone" data-ref="${esc(ref)}" type="tel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567" value="${esc(s.phone)}"></div>
+ const inner=s.step==="sent"?`<div class="chok">${ic("check")}<div><b>Thank you, we got it</b><p>We check your donation on Chango and confirm it by ${o.email?"email":"text or call"}, usually the same day. Your reference: <b>${esc(ref)}</b>.</p></div></div>`
+ :s.step==="tell"?`<form class="chtell" data-chform="${esc(ref)}" novalidate><b>Tell us you've donated</b><p>So we can match your donation to your ${o.what||"registration"}.</p>
+   <div class="fld${s.err&&!telOk(s.phone)?" bad":""}"><label for="ch_p_${esc(ref)}">Phone number you donated with</label><input class="in" id="ch_p_${esc(ref)}" data-chf="phone" data-ref="${esc(ref)}" type="tel" inputmode="tel" autocomplete="tel" placeholder="078 123 4567" value="${esc(s.phone)}"></div>
    <div class="fld"><label for="ch_t_${esc(ref)}">Chango transaction ID <span class="opt">(optional)</span></label><input class="in" id="ch_t_${esc(ref)}" data-chf="txn" data-ref="${esc(ref)}" autocomplete="off" value="${esc(s.txn)}"></div>
    ${s.err?`<p class="err" role="alert">${esc(s.err)}</p>`:""}<button type="submit" class="btn bm"${s.busy?" disabled":""}>${s.busy?"Sending…":"Send"}</button><button type="button" class="link" data-chback="${esc(ref)}">Back</button></form>`
- :`<ol class="chsteps"><li><span>1</span><div>Tap <b>Pay on Chango</b>. We copy the amount for you.</div></li><li><span>2</span><div>On Chango, enter <b>${fmt(amt)}</b><button type="button" class="chcp" data-chcopy="${amt}">Copy</button>${o.note===false?"":` and, if it asks for a message, your reference <b>${esc(ref)}</b><button type="button" class="chcp" data-chcopy="${esc(ref)}">Copy</button>`}. Pay with mobile money or a card.</div></li><li><span>3</span><div>Come back and tap <b>I've paid</b>.</div></li></ol>
-   <a class="btn bm chgo" href="${esc(CONFIG.chango.link)}" target="_blank" rel="noopener" data-chgo="${amt}" data-ref="${esc(ref)}">Pay ${fmt(amt)} on Chango</a>
-   <button type="button" class="btn bn chdone" data-chtell="${esc(ref)}">${ic("check")}I've paid</button>
-   <p class="chhelp">Trouble paying? Call or WhatsApp <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hello Toto Eve, I need help paying ${fmt(amt)}. My reference is ${ref}.`)}" target="_blank" rel="noopener">${esc(CONFIG.phone)}</a>.</p>`;
+ :`<div class="chus"><span class="chtag">Fastest: dial on your phone</span><a class="chcode" href="tel:*582*10022%23" aria-label="Dial star 582 star 10022 hash">*582*10022#</a><p>Then enter <b>${fmt(amt)}</b><button type="button" class="chcp" data-chcopy="${amt}">Copy</button> and approve with your mobile money PIN.</p><div class="chus2"><a class="btn bm" href="tel:*582*10022%23">${ic("phone")}Dial now</a><button type="button" class="btn bn" data-chcopy="*582*10022#">Copy the code</button></div></div>
+   <div class="chor"><span>or</span></div>
+   <div class="chweb"><span class="chtag">On the Chango website</span><p>Enter <b>${fmt(amt)}</b>${o.note===false?"":` and, if it asks for a message, your reference <b>${esc(ref)}</b><button type="button" class="chcp" data-chcopy="${esc(ref)}">Copy</button>`}. Mobile money or card.</p>
+   <a class="btn bg chgo" href="${esc(CONFIG.chango.link)}" target="_blank" rel="noopener" data-chgo="${amt}" data-ref="${esc(ref)}">Donate ${fmt(amt)} on Chango</a></div>
+   <p class="chafter">Done? Tap below so we can match your donation to your ${esc(o.what||"registration")}.</p>
+   <button type="button" class="btn bn chdone" data-chtell="${esc(ref)}">${ic("check")}I've donated</button>
+   <p class="chhelp">Need help? Call or WhatsApp <a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hello Toto Eve, I need help donating ${fmt(amt)}. My reference is ${ref}.`)}" target="_blank" rel="noopener">${esc(CONFIG.phone)}</a>.</p>`;
  return `<div class="chbox" data-chbox="${esc(ref)}" data-amt="${amt}" data-what="${esc(o.what||"")}" data-email="${o.email?1:""}"><div class="chhead"><b class="chlogo">Chango</b><span>${ic("check")}Mobile money or card</span></div>${inner}</div>`}
 function chRedraw(ref){const el=document.querySelector(`[data-chbox="${CSS.escape(ref)}"]`);if(!el)return;const amt=+el.dataset.amt;el.outerHTML=changoBox(ref,amt,{what:el.dataset.what,email:!!el.dataset.email});const n=document.querySelector(`[data-chbox="${CSS.escape(ref)}"] input`);n&&n.focus({preventScroll:true})}
 document.addEventListener("click",ev=>{const t=ev.target;
@@ -2155,7 +2170,7 @@ document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-c
  s.busy=false;chRedraw(ref)},true);
 /* from an email: ?paid=REF&a=AMOUNT opens the same box */
 {const q=new URLSearchParams(location.search),r=String(q.get("paid")||"").toUpperCase(),a=+q.get("a")||0;
- if(/^TE27-(SPN|SCH|ORG|FAM)-[A-Z0-9]{4,6}$/.test(r)&&a>0){const d=document.createElement("dialog");d.className="chdlg";d.innerHTML=`<button type="button" class="ivx" aria-label="Close" data-chx>${ic("x")}</button><h3>Pay for ${esc(r)}</h3>`+changoBox(r,a,{what:/FAM/.test(r)?"seats":/SPN/.test(r)?"gift":"group",email:true});
+ if(/^TE27-(SPN|SCH|ORG|FAM)-[A-Z0-9]{4,6}$/.test(r)&&a>0){const d=document.createElement("dialog");d.className="chdlg";d.innerHTML=`<button type="button" class="ivx" aria-label="Close" data-chx>${ic("x")}</button><h3>Donate for ${esc(r)}</h3>`+changoBox(r,a,{what:/FAM/.test(r)?"seats":/SPN/.test(r)?"gift":"group",email:true});
   document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target.closest("[data-chx]"))d.close()});try{d.showModal()}catch(x){d.setAttribute("open","")}}}
 
 const FQ=[["How do I register my child?","Tap Register, then Get your seats. It is RWF 20,000 per child aged 6 to 15, plus RWF 10,000 for the parent or guardian who comes with them. One parent with two children: RWF 50,000."],
@@ -2172,7 +2187,7 @@ const FQ=[["How do I register my child?","Tap Register, then Get your seats. It 
  ["Can I give a different amount?","Yes. Choose Any amount and write what you can, big or small. Every RWF 30,000 brings one child, and from RWF 30,000 your gift earns a badge."],
  ["Do sponsors come on the day?","Only if they want to. Every badge includes seats on the day as a thank-you, and you choose whether to use them when you sponsor. Your gift works the same either way."],
  ["What do I get as a thank-you?","Every badge comes with your badge poster to post, your name on the Wall of Badges on this page, and a certificate and photos. Toto Champions and Toto Heroes also go on the Sponsors' Wall at BK Arena, and Toto Heroes are thanked from the stage. If you would like to come, your badge includes seats on the day. Schools and groups that pay half earn the Toto Partner badge."],
- ["How do I pay or give?","Online, through Chango, with mobile money or a card. Register or pick your badge first: you get your reference and the amount, then tap Pay on Chango. Back on this page, tap I've paid so we can match it. The link is also in your email. Trouble paying? Call or WhatsApp "+CONFIG.phone+"."],
+ ["How do I pay or donate?","Two ways, with mobile money or a card. The fastest: dial *582*10022# on your phone and enter your amount. Or tap Donate on Chango after you register. Then tap I've donated so we can match it. Need help? Call or WhatsApp "+CONFIG.phone+"."],
  ["When does my name go on the Wall of Badges?","As soon as we confirm your payment on Chango, usually the same day."],
  ["Can my community, office or friends give together?","Yes. Sponsor together as one: 5 children make you Toto Champions, and 45 fill a whole bus and make you Toto Heroes. Or each give and tag one another."],
  ["Who can come?","Children aged 6 to 15: with a parent or guardian who registers and pays for them here, or with their school or community centre. Sponsors who choose to use their seats come too."],

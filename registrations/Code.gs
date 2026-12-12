@@ -106,7 +106,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-12b' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-12c' });
 }
 
 function doPost(e) {
@@ -635,8 +635,8 @@ function sendPayLinks() {
       if (!o['Reference'] || o['Giving link sent'] || !o['Email']) return;
       const x = payable_(ss, o['Reference']);
       if (!x || x.paid || !x.open || !x.amount || /Paid, to check|Cancelled/.test(String(o['Gift status'] || o['Payment status'] || o['Half status']))) return;
-      const html = page_('You can now pay online', 'Hello ' + esc_(first_(x.name)) + ', online payment for Toto Eve 2027 is open, through Chango. Your amount is <b>' + rwf_(x.amount) + '</b>.', o['Reference'], [], changoBlock_(o['Reference'], x.amount, 'Pay in two minutes'));
-      const state = sendMail_(ss, o['Email'], 'Pay online now: Toto Eve 2027 (' + o['Reference'] + ')', html, o['Reference'], 'pay link');
+      const html = page_('You can now donate online', 'Hello ' + esc_(first_(x.name)) + ', you can now complete your Toto Eve 2027 donation through Chango, by phone or online. Your amount is <b>' + rwf_(x.amount) + '</b>.', o['Reference'], [], changoBlock_(o['Reference'], x.amount, 'Donate in two minutes'));
+      const state = sendMail_(ss, o['Email'], 'Donate now: Toto Eve 2027 (' + o['Reference'] + ')', html, o['Reference'], 'pay link');
       sh.getRange(i + 2, col_(tab, 'Giving link sent')).setValue(state === 'Sent' ? new Date() : state);
       n++;
     });
@@ -814,13 +814,15 @@ function sponsorMail_(o, badge) {
 }
 // How to pay, in every email: the amount, the reference, the Chango button, and the link to tell us it is done.
 function changoBlock_(ref, amount, title) {
-  return '<h3 style="' + H3 + '">' + (title || 'How to pay') + '</h3>' +
-    '<ol style="margin:0;padding-left:20px"><li style="margin:0 0 6px">Tap the button below to open our Chango page.</li>' +
-    '<li style="margin:0 0 6px">Enter <b>' + rwf_(amount) + '</b>. If Chango asks for a message, write your reference <b>' + esc_(ref) + '</b>. Pay with mobile money or a card.</li>' +
-    '<li style="margin:0 0 6px">Then tap <b>I' + "'" + 've paid</b>, so we can match your payment.</li></ol>' +
-    btn_('Pay ' + rwf_(amount) + ' on Chango', CHANGO_LINK) +
-    '<p style="margin:10px 0 0"><a href="' + SITE_URL + '?paid=' + ref + '&a=' + amount + '" style="color:#C81E6A;font-weight:bold">I' + "'" + 've paid: tell us</a></p>' +
-    '<p style="margin:10px 0 0;font-size:14px;color:#64708A">Trouble paying? Call or WhatsApp ' + PHONE + ' and mention your reference.</p>';
+  return '<h3 style="' + H3 + '">' + (title || 'How to donate') + '</h3>' +
+    '<div style="background:#F2FBF6;border:1px solid #BFE5CF;border-radius:14px;padding:14px;text-align:center">' +
+    '<p style="margin:0;font-size:13px;font-weight:bold;color:#127A4B;letter-spacing:1px">FASTEST: DIAL ON YOUR PHONE</p>' +
+    '<p style="margin:6px 0;font-size:32px;font-weight:bold;color:#15284B"><a href="tel:*582*10022%23" style="color:#15284B;text-decoration:none">*582*10022#</a></p>' +
+    '<p style="margin:0">Then enter <b>' + rwf_(amount) + '</b> and approve with your mobile money PIN.</p></div>' +
+    '<p style="margin:16px 0 0">Or donate on the Chango website: enter <b>' + rwf_(amount) + '</b> and, if it asks for a message, your reference <b>' + esc_(ref) + '</b>.</p>' +
+    btn_('Donate ' + rwf_(amount) + ' on Chango', CHANGO_LINK) +
+    '<p style="margin:14px 0 0">Done? <a href="' + SITE_URL + '?paid=' + ref + '&a=' + amount + '" style="color:#C81E6A;font-weight:bold">Tell us you' + "'" + 've donated</a>, so we can match it to your reference.</p>' +
+    '<p style="margin:10px 0 0;font-size:14px;color:#64708A">Need help? Call or WhatsApp ' + PHONE + ' and mention your reference.</p>';
 }
 function giveBlock_(x, badge) {
   const h = changoBlock_(x.o['Reference'], x.amount, 'How to give');
@@ -845,7 +847,7 @@ function thankMail_(o) {
 }
 function payAckMail_(d, name) {
   return { subject: 'We received your payment details (' + d.ref + ')',
-    html: page_('Thank you, we are checking it', 'Hello ' + esc_(name) + ', thank you for paying on Chango. We match your payment and confirm it by email, usually the same day.', d.ref,
+    html: page_('Thank you, we are checking it', 'Hello ' + esc_(name) + ', thank you for donating through Chango. We match your donation and confirm it by email, usually the same day.', d.ref,
       [['Amount', rwf_(d.amount)], ['Chango transaction ID', d.txn], ['Phone used', d.phone]], '') };
 }
 function invoiceAckMail_(d, name) {
