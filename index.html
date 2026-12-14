@@ -1197,7 +1197,7 @@ html.ivon,html.ivon body{overflow:hidden}
     <div class="sx">
       <div><svg class="i"><use href="#i-kids"/></svg><h3>Who you sponsor</h3><p>Children aged 6 to 15 who could not come otherwise. They come with their school or community centre, from Kigali and across Rwanda, with their teachers or leaders looking after them.</p></div>
       <div><svg class="i"><use href="#i-ticket"/></svg><h3>What RWF 30,000 pays for</h3><p>One child's whole day: the bus there and home, lunch, a snack and water, the Career Village and their Passport to 2050.</p></div>
-      <div><svg class="i"><use href="#i-heart"/></svg><h3>What you get</h3><p>A badge that rises with every child, your badge poster to post, and your name on the Wall of Badges. Seats on the day are optional: use them only if you would like to come.</p></div>
+      <div><svg class="i"><use href="#i-heart"/></svg><h3>What you get</h3><p>A badge that rises with every child, your badge poster to post, and your name on the Wall of Badges. Sponsors give from wherever they are. Coming on the day too? <a href="#register" data-inv>Get your own seats</a>.</p></div>
     </div>
     <ol class="chal" id="chal" aria-label="How the challenge works">
       <li style="--c:#C81E6A"><a href="#sponsor" data-shelf><span class="n" aria-hidden="true">1</span><b>Pick your badge</b></a></li>
@@ -1348,9 +1348,9 @@ const DISTRICTS=["Gasabo","Kicukiro","Nyarugenge","Bugesera","Gatsibo","Kayonza"
 /* sponsorship levels: same amounts and thank-yous as the printed sheet */
 const CHILD=30000;
 const TIERS={
- friend:{name:"Toto Friend",rw:"Inshuti",amt:30000,kids:1,a:1,c:2,g:1,seat:"Seats for 1 adult + up to 2 children",chip:"Sponsor 1 to 4 children",what:"For one person, or a family giving together. Every RWF 30,000 brings one child who needs a sponsor for the whole day.",quick:[1,2,3,4],perks:["Your badge poster and your name on the Wall of Badges","Thank-you certificate and photos from the day","Optional: seats for 1 adult + up to 2 children"],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"heart"}},
- champion:{name:"Toto Champion",amt:150000,kids:5,a:2,c:3,g:1,wall:1,seat:"Seats for 2 adults + up to 3 children",chip:"Sponsor 5 to 44 children",what:"For friends, teams, communities and companies giving together.",quick:[5,10,20,30],perks:["Your name on the Sponsors' Wall at BK Arena","Thank-you certificate and photos from the day","Optional: seats for 2 adults + up to 3 children"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
- hero:{name:"Toto Hero",rw:"Intwari",amt:1350000,kids:45,a:3,c:3,g:1,wall:1,seat:"Seats for 3 adults + 3 children",chip:"Sponsor 45 children or more",what:"Fill a whole bus (45 children), a block of seats (100) or a section of BK Arena (500).",quick:[45,100,500],perks:["Your name on the bus window and the Sponsors' Wall","Thanked from the stage","Optional: seats for 3 adults + 3 children"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
+ friend:{name:"Toto Friend",rw:"Inshuti",amt:30000,kids:1,a:1,c:2,g:1,seat:"Seats for 1 adult + up to 2 children",chip:"Sponsor 1 to 4 children",what:"For one person, or a family giving together. Every RWF 30,000 brings one child who needs a sponsor for the whole day.",quick:[1,2,3,4],perks:["Your badge poster and your name on the Wall of Badges","Thank-you certificate and photos from the day"],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"heart"}},
+ champion:{name:"Toto Champion",amt:150000,kids:5,a:2,c:3,g:1,wall:1,seat:"Seats for 2 adults + up to 3 children",chip:"Sponsor 5 to 44 children",what:"For friends, teams, communities and companies giving together.",quick:[5,10,20,30],perks:["Your name on the Sponsors' Wall at BK Arena","Thank-you certificate and photos from the day"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
+ hero:{name:"Toto Hero",rw:"Intwari",amt:1350000,kids:45,a:3,c:3,g:1,wall:1,seat:"Seats for 3 adults + 3 children",chip:"Sponsor 45 children or more",what:"Fill a whole bus (45 children), a block of seats (100) or a section of BK Arena (500).",quick:[45,100,500],perks:["Your name on the bus window and the Sponsors' Wall","Thanked from the stage"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
  partner:{name:"Toto Partner",rw:"Umufatanyabikorwa",amt:15000,kids:1,a:0,c:0,g:3,chip:"Covers half of each child's day",what:"For a school or group that covers half of each child's day.",perks:["Your group's badge poster to post","Your name on the Wall of Badges"],col:"#6A3FD0",ink:"#fff",cl:"#EEE8FF",cd:"#4F2BA8",m:{c:"#7C55E0",d:"#4F2BA8",ink:"#fff",face:"#fff",ico:"#6A3FD0",icon:"school"}}};
 const LEVELS=Object.keys(TIERS).filter(k=>TIERS[k].g<3);
 const BEYOND={name:"Any amount",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"plus"}};
@@ -1427,15 +1427,9 @@ function seatsView(){const t=tier();W.f.nA=Math.min(+W.f.nA||1,t.a||1);W.f.nC=Ma
 
 /* the questions, one screen at a time */
 const PERSON=[
- {t:"About you",h:()=>bk(amount())?"Your name goes on your badge poster.":"We send your thank-you to this email.",
-  v:()=>tsum()+inp("fullName","Your full name",{ac:"name"})+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`+(tier().wall?inp("wall","Name for the Sponsors' Wall",{opt:1,ph:"Your family, team or company"}):""),
-  c:()=>{const E={};req(["fullName","phone","email"],E);chkTel("phone",E);chkMail("email",E);return E}},
- {t:"Would you like to come on the day?",h:()=>`This is optional, and your gift works the same either way. As a thank-you, your ${tier().name} badge includes ${(tier().seat||"seats").replace("Seats","seats")}, if you would like to use them.`,
-  v:seatsView,
-  c:()=>{const E={};if(!W.f.coming)E.coming="Choose one.";else if(W.f.coming===YES&&(W.adults.some(p=>!String(p.name||"").trim())||W.people.some(p=>!String(p.name||"").trim()||!p.age)))E.rows="Write every name, and each child's age.";return E}},
- {t:"Last check",h:"Check the details, then save your place.",go:()=>`Save and give ${fmt(amount())}`,
-  v:()=>tsum()+sumRows([["Your name",W.f.fullName],["Phone",W.f.phone],["Email",W.f.email],["Sponsors' Wall",tier().wall?(W.f.wall||W.f.fullName):""],["Coming on the day",coming()?[...W.adults.map(p=>p.name),...W.people.map(p=>`${p.name} (${p.age})`)].join(", "):"Not using the seats"]])+ticks([...(coming()?[["c_stay","An adult stays with the children all day."]]:[]),DATA]),
-  c:()=>{const E={};chkTicks([...(coming()?["c_stay"]:[]),"c_data"],E);return E}}];
+ {t:"About you",h:()=>bk(amount())?"Your name goes on your badge poster. Then you donate.":"We send your thank-you to this email. Then you donate.",go:()=>`Continue to donate ${fmt(amount())}`,
+  v:()=>tsum()+inp("fullName","Your full name",{ac:"name"})+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`+(tier().wall?inp("wall","Name for the Sponsors' Wall",{opt:1,ph:"Your family, team or company"}):"")+ticks([DATA]),
+  c:()=>{const E={};req(["fullName","phone","email"],E);chkTel("phone",E);chkMail("email",E);chkTicks(["c_data"],E);return E}}];
 const AMOUNT={t:"How much would you like to give?",h:"Any amount, big or small. Every RWF 30,000 brings one child, and from RWF 30,000 you earn a badge that rises with your gift.",
  v:()=>`<div class="fld${W.err.amt?" bad":""}"><label for="f_amt">Your gift in RWF</label><input class="in" id="f_amt" data-f="amt" inputmode="numeric" autocomplete="off" value="${esc(W.f.amt||"")}" placeholder="For example: 20,000">${e("amt")}</div><div class="chips quick" role="group" aria-label="Quick amounts">${[5000,10000,20000,50000,100000,500000].map(v=>`<button type="button" data-amt="${v}" aria-pressed="${amtIn()===v}">${fmt(v)}</button>`).join("")}</div><div class="amtres" id="amtRes">${amtRes()}</div>`,
  c:()=>{const E={};if(amtIn()<1)E.amt="Write the amount you would like to give.";return E}};
@@ -1449,7 +1443,7 @@ const KIDS={t:"How many children will you sponsor?",h:"Every RWF 30,000 brings o
 function kidRes(){const n=nIn();if(n<1)return `<div><b>Write a number</b><small>RWF 30,000 brings one child.</small></div>`;
  const a=n*CHILD,k=levelFor(a),t=TIERS[k],next=LEVELS.map(x=>TIERS[x]).find(x=>x.kids>n);
  return `<canvas data-medal="${k}" aria-hidden="true"></canvas><div><b>${esc(t.name)} badge: ${fmt(a)}</b><small>Brings ${kidsTxt(n)} to Toto Eve.${next?` ${next.kids-n} more ${next.kids-n===1?"child makes":"children make"} you a ${esc(next.name)}.`:" The highest badge there is. Thank you!"}</small></div>`}
-const personFlow=()=>[isCustom()?AMOUNT:KIDS,PERSON[0],...(tier().a&&kidsN()>=1?[PERSON[1]]:[]),PERSON[2]];
+const personFlow=()=>[isCustom()?AMOUNT:KIDS,PERSON[0]];   /* sponsors give; anyone who wants to come registers for seats */
 /* parents paying for their own children: RWF 30,000 each, one parent or guardian comes with them */
 const REL=["Mother","Father","Guardian","Other relative"];
 const CLASSES=["P1","P2","P3","P4","P5","P6","S1","S2","S3","S4","Not in school"];
@@ -1701,10 +1695,10 @@ const start=(g,t,x)=>{Object.assign(W,{g,i:0,f:{...DEF[g],...(t?{tier:t,n:TIERS[
 function giveView(){const G=grp(),t=G?TIERS.partner:tier(),a=W.payAmount||amount(),n=W.kids||(G?gKids():kidsN()),k=G?"partner":bk(a),bn=k?TIERS[k].name:"";
  if(W.g==="family"){let h=`<h3>Last step: payment</h3><p class="hint">Your registration is saved as <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:#C81E6A;--ci:#fff"><small>Your registration</small><div class="amt">${fmt(a)}</div><p>For ${kidsTxt(n)}, with you as their guardian.</p></div>`;
   if(CONFIG.chango.live)return h+chips("gm","How would you like to pay?",["Mobile money","Card"])+(W.f.gm==="Mobile money"?inp("gphone","Mobile money number",{t:"tel"}):"")+`<p class="err" role="alert">${W.err._?esc(W.err._):""}</p><div class="wfoot"><button type="button" class="btn bm" id="wGive" ${W.busy?"disabled":""}>${W.busy?"Connecting to Chango…":"Pay "+fmt(a)}</button><button type="button" class="link" data-fin="later">Pay later</button></div>`;
-  return h+changoBox(W.ref,a,{what:"registration",email:!!W.mail})+`<div class="wfoot"><button type="button" class="btn bg" data-fin="later">Finish</button></div>`}
- let h=`<h3>${G?"Your group's half":W.ref&&W.sent?"Last step: your gift":"Your gift"}</h3><p class="hint">${G?"Your places are approved. Your reference is":`Your ${t.a&&n>=1?"place":"pledge"} is saved as`} <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:${t.col};--ci:${t.ink}"><small>${esc(bn?bn+" badge":"Your gift")}</small><div class="amt">${fmt(a)}</div><p>${esc(G?`Half of the day for ${kidsTxt(n)}. Our sponsors cover the other half`:cap1(giftTxt(n,a)))}.</p></div>`;
+  return h+changoBox(W.ref,a,{what:"registration",email:!!W.mail})+`<div class="wfoot"><button type="button" class="link" data-fin="later">I'll do it later</button></div>`}
+ let h=`<h3>${G?"Your group's half":W.ref&&W.sent?"Last step: your gift":"Your gift"}</h3><p class="hint">${G?"Your places are approved. Your reference is":"Thank you. Your pledge is saved as"} <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:${t.col};--ci:${t.ink}"><small>${esc(bn?bn+" badge":"Your gift")}</small><div class="amt">${fmt(a)}</div><p>${esc(G?`Half of the day for ${kidsTxt(n)}. Our sponsors cover the other half`:cap1(giftTxt(n,a)))}.</p></div>`;
  if(CONFIG.chango.live)return h+chips("gm",G?"How would you like to send it?":"How would you like to give?",["Mobile money","Card"])+(W.f.gm==="Mobile money"?inp("gphone","Mobile money number",{t:"tel"}):"")+`<p class="err" role="alert">${W.err._?esc(W.err._):""}</p><div class="wfoot"><button type="button" class="btn bm" id="wGive" ${W.busy?"disabled":""}>${W.busy?"Connecting to Chango…":(G?"Send ":"Give ")+fmt(a)}</button><button type="button" class="link" data-fin="later">${G?"Send it later":"Give later"}</button></div>`;
- return h+changoBox(W.ref,a,{what:G?"group's half":"gift",email:!!W.mail})+`<div class="wfoot"><button type="button" class="btn bg" data-fin="later">Finish</button></div>`}
+ return h+changoBox(W.ref,a,{what:G?"group's half":"gift",email:!!W.mail})+`<div class="wfoot"><button type="button" class="link" data-fin="later">I'll do it later</button></div>`}
 const waitView=()=>`<div class="done"><div class="spin" aria-hidden="true"></div><h3 style="margin-top:20px">Check your phone</h3><p class="hint" style="margin-top:10px">Approve ${fmt(W.payAmount||amount())} with your PIN. This page updates by itself.</p></div>`;
 
 /* done */
@@ -1824,7 +1818,7 @@ wiz.addEventListener("input",ev=>{const t=ev.target;
  if(t.dataset.r!==undefined){W.people[+t.dataset.r][t.dataset.k]=t.value;t.classList.remove("bad");clearP(t)}
  if(t.dataset.ad!==undefined){W.adults[+t.dataset.ad].name=t.value;W.adults[+t.dataset.ad].edited=1;t.classList.remove("bad")}});
 wiz.addEventListener("change",ev=>{const t=ev.target;
- if(t.type==="checkbox"&&t.dataset.f){W.f[t.dataset.f]=t.checked;t.closest("label").classList.remove("bad")}
+ if(t.type==="checkbox"&&t.dataset.f){W.f[t.dataset.f]=t.checked;t.closest("label").classList.remove("bad");const tk=t.closest(".ticks");delete W.err[t.dataset.f];if(tk&&!tk.querySelector("input:not(:checked)")){const m=tk.nextElementSibling;m&&m.classList.contains("err")&&m.remove()}}
  if(t.tagName==="SELECT"&&t.dataset.f)W.f[t.dataset.f]=t.value;
  if(t.tagName==="SELECT"&&t.dataset.r!==undefined){W.people[+t.dataset.r][t.dataset.k]=t.value;clearP(t)}
  if(t.id==="file"&&t.files&&t.files[0])readList(t.files[0])});
@@ -2185,8 +2179,8 @@ const FQ=[["How do I register my child?","Tap Register, then Get your seats. It 
  ["How does the challenge work?","Pick a badge and give. When your gift is in, post your badge poster and tag three friends in your caption or the comments. They have 48 hours to take part and tag three more. Any amount counts, and badges start at RWF 30,000."],
  ["Which badge is mine?","It depends on how many children you sponsor, at RWF 30,000 each: 1 to 4 children make you a Toto Friend, 5 to 44 a Toto Champion, and 45 or more a Toto Hero. Your badge rises with every child."],
  ["Can I give a different amount?","Yes. Choose Any amount and write what you can, big or small. Every RWF 30,000 brings one child, and from RWF 30,000 your gift earns a badge."],
- ["Do sponsors come on the day?","Only if they want to. Every badge includes seats on the day as a thank-you, and you choose whether to use them when you sponsor. Your gift works the same either way."],
- ["What do I get as a thank-you?","Every badge comes with your badge poster to post, your name on the Wall of Badges on this page, and a certificate and photos. Toto Champions and Toto Heroes also go on the Sponsors' Wall at BK Arena, and Toto Heroes are thanked from the stage. If you would like to come, your badge includes seats on the day. Schools and groups that pay half earn the Toto Partner badge."],
+ ["Do sponsors come on the day?","No, you don't need to: your gift brings children who need a sponsor, and we send you photos from the day. If you would also like to come, or bring your own children, get your seats under Register."],
+ ["What do I get as a thank-you?","Every badge comes with your badge poster to post, your name on the Wall of Badges on this page, and a certificate and photos. Toto Champions and Toto Heroes also go on the Sponsors' Wall at BK Arena, and Toto Heroes are thanked from the stage. Schools and groups that pay half earn the Toto Partner badge."],
  ["How do I pay or donate?","Two ways, with mobile money or a card. The fastest: dial *582*10022# on your phone and enter your amount. Or tap Donate on Chango after you register. Then tap I've donated so we can match it. Need help? Call or WhatsApp "+CONFIG.phone+"."],
  ["When does my name go on the Wall of Badges?","As soon as we confirm your payment on Chango, usually the same day."],
  ["Can my community, office or friends give together?","Yes. Sponsor together as one: 5 children make you Toto Champions, and 45 fill a whole bus and make you Toto Heroes. Or each give and tag one another."],
