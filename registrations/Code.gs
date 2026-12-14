@@ -46,13 +46,15 @@ const SENDER_NAME = 'Toto Eve 2027';
 const MOMO = { code: '', name: '', dial: '*182*8*1*{code}#' };      // older pay-by-MoMo links only
 const CHANGO = { live: false };   // true only once Chango gives API access (see "Chango" below)
 // The Fill the Arena campaign page on Chango, where people pay today. After paying they tap "I've paid" on the website.
-const CHANGO_LINK = 'https://donate.changoapp.com/group/63cd053d-4c1c-4da0-85fe-768f7bc2baa5/campaign/09c74d0a-f2c8-472c-ab51-59fb190fcf32';   // true once Chango is connected (see "Chango" below); set chango.live on the website too
+const SINC_LINK = 'https://sinc.events/toto-eve-2-3888';   // tickets and sponsorships are booked and paid on Sinc
+const CHANGO_LINK = SINC_LINK;   // true once Chango is connected (see "Chango" below); set chango.live on the website too
 // Fill the Arena badges, the same as on the website. The badge always follows the amount given.
 // a / c: seats (adults / children) that come with the badge. wall: name goes on the Sponsors' Wall.
 const TIERS = {
-  friend: { name: 'Toto Friend', amount: 30000, a: 1, c: 2 },
-  champion: { name: 'Toto Champion', amount: 150000, a: 2, c: 3, wall: 1 },
-  hero: { name: 'Toto Hero', amount: 1350000, a: 3, c: 3, wall: 1 }
+  friend: { name: 'Toto Friend', amount: 30000, a: 0, c: 0 },
+  hero: { name: 'Toto Hero', amount: 100000, a: 0, c: 0 },
+  champion: { name: 'Toto Champion', amount: 300000, a: 0, c: 0, wall: 1 },
+  busload: { name: 'Toto Busload', amount: 1000000, a: 0, c: 0, wall: 1 }
 };
 const PARTNER = 'Toto Partner';   // the badge of a school or group that covers half
 const SEAT_KID = 20000, SEAT_ADULT = 10000, FAMILY_MAX = 10;   // families: per child, and the parent or guardian with them
@@ -106,7 +108,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-12c' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-14' });
 }
 
 function doPost(e) {
@@ -701,7 +703,7 @@ function sendWaitingEmails() {
 }
 
 /* ---------- email texts ---------- */
-const DAY_ROWS = [['Date', 'Monday 28 December 2026'], ['Doors open', '10:30'], ['Place', 'BK Arena, Remera, Kigali']];
+const DAY_ROWS = [['Date', 'Monday 28 December 2026'], ['Time', '9:00 to 16:00'], ['Place', 'BK Arena, Remera, Kigali']];
 const H3 = 'font-family:Arial,sans-serif;font-size:17px;color:#15284B;margin:22px 0 8px';
 const ul_ = items => '<ul style="margin:0;padding-left:20px">' + items.map(x => '<li style="margin:0 0 6px">' + x + '</li>').join('') + '</ul>';
 const dayBlock_ = title => '<h3 style="' + H3 + '">' + title + '</h3>' + DAY_ROWS.map(r => '<p style="margin:0">' + esc_(r[0]) + ': <b>' + esc_(r[1]) + '</b></p>').join('');
@@ -777,7 +779,7 @@ function seatsMail_(o) {
 function seatsPaidMail_(o) {
   return { subject: 'Payment confirmed: see you at Toto Eve 2027 (' + o['Reference'] + ')',
     html: page_('See you at BK Arena, ' + first_(o['Parent or guardian']) + '!', 'Your payment is in, and your seats are confirmed.' + (o['Badge'] ? ' Thank you for the sponsored seats: you earned the <b>' + esc_(o['Badge']) + '</b> badge, and your name is on the Wall of Badges.' : ''), o['Reference'],
-      seatsRows_(o), '<p style="margin:16px 0 0">Show this email or your reference at the gate. Doors open at 10:30.</p>') };
+      seatsRows_(o), '<p style="margin:16px 0 0">Show this email or your reference at the gate. Doors open at 9:00.</p>') };
 }
 function volunteerMail_(o) {
   return { subject: 'Thank you for applying to volunteer (' + o['Reference'] + ')',
@@ -813,16 +815,12 @@ function sponsorMail_(o, badge) {
     html: page_(yes ? 'Your place is saved' : 'Your pledge is saved', 'Hello ' + esc_(first_(o['Name'])) + ', thank you' + (t ? ' for choosing the <b>' + esc_(t.name) + '</b> badge' : '') + '. Your gift of <b>' + rwf_(amt) + '</b> ' + giftTxt_(kids) + '.', ref, rows, extra) };
 }
 // How to pay, in every email: the amount, the reference, the Chango button, and the link to tell us it is done.
+// How to pay, in every email: on Sinc, with mobile money or a card.
 function changoBlock_(ref, amount, title) {
-  return '<h3 style="' + H3 + '">' + (title || 'How to donate') + '</h3>' +
-    '<div style="background:#F2FBF6;border:1px solid #BFE5CF;border-radius:14px;padding:14px;text-align:center">' +
-    '<p style="margin:0;font-size:13px;font-weight:bold;color:#127A4B;letter-spacing:1px">FASTEST: DIAL ON YOUR PHONE</p>' +
-    '<p style="margin:6px 0;font-size:32px;font-weight:bold;color:#15284B"><a href="tel:*582*10022%23" style="color:#15284B;text-decoration:none">*582*10022#</a></p>' +
-    '<p style="margin:0">Then enter <b>' + rwf_(amount) + '</b> and approve with your mobile money PIN.</p></div>' +
-    '<p style="margin:16px 0 0">Or donate on the Chango website: enter <b>' + rwf_(amount) + '</b> and, if it asks for a message, your reference <b>' + esc_(ref) + '</b>.</p>' +
-    btn_('Donate ' + rwf_(amount) + ' on Chango', CHANGO_LINK) +
-    '<p style="margin:14px 0 0">Done? <a href="' + SITE_URL + '?paid=' + ref + '&a=' + amount + '" style="color:#C81E6A;font-weight:bold">Tell us you' + "'" + 've donated</a>, so we can match it to your reference.</p>' +
-    '<p style="margin:10px 0 0;font-size:14px;color:#64708A">Need help? Call or WhatsApp ' + PHONE + ' and mention your reference.</p>';
+  return '<h3 style="' + H3 + '">' + (title || 'How to pay') + '</h3>' +
+    '<p style="margin:0">Book and pay on Sinc with mobile money or a card. Your amount: <b>' + rwf_(amount) + '</b>.</p>' +
+    btn_('Continue on Sinc', SINC_LINK) +
+    '<p style="margin:10px 0 0;font-size:14px;color:#64708A">Need help? Call or WhatsApp ' + PHONE + ' and mention your reference ' + esc_(ref) + '.</p>';
 }
 function giveBlock_(x, badge) {
   const h = changoBlock_(x.o['Reference'], x.amount, 'How to give');

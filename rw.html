@@ -797,6 +797,14 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 .tplt th{background:#15284B;color:#fff;text-align:left;padding:7px 9px;font-weight:700;white-space:nowrap}
 .tplt td{padding:7px 9px;border-top:1px solid #E6EBF3;height:30px;white-space:nowrap}.tplt tbody tr:first-child td{color:#8A94A8;font-style:italic;background:#F7F9FC}
 .tplb{width:100%;justify-content:center}.tpla{display:block;text-align:center;margin-top:10px;font-size:14px;color:#53607A}
+
+.tix{margin:0 0 18px;border:1.5px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;max-width:620px}
+.tk{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.tk b{display:block;font:600 18px/1.25 var(--fd);color:var(--ink)}.tk small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.tk>div{min-width:0;flex:1}.tk>span{flex:none;font:700 17px var(--ft);color:var(--ink);white-space:nowrap}
+.tkx{padding:12px 16px;font-size:14.5px;line-height:1.5;background:#F7F9FC;margin:0;color:var(--body)}.tkx b{color:var(--ink)}
+#register>.w>.ivbig{display:inline-flex;margin:0 0 10px}#register>.w>.salt{margin:0 0 34px;color:var(--muted);font-size:15px}
+.chbox{margin-top:14px}.tier .pick{display:block;margin-top:8px;font-size:13px;color:var(--muted);text-align:center}.tier .pick b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -851,7 +859,7 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 
 <div class="facts">
   <div class="w">
-    <div class="fact"><svg class="i"><use href="#i-cal"/></svg><div>Ku wa Mbere, 28 Ukuboza<small>Imiryango irafungurwa saa yine n'igice (10:30)</small></div></div>
+    <div class="fact"><svg class="i"><use href="#i-cal"/></svg><div>Ku wa Mbere, 28 Ukuboza<small>Kuva saa tatu (9:00) kugeza saa kumi (16:00)</small></div></div>
     <div class="fact"><svg class="i"><use href="#i-pin"/></svg><div>BK Arena, Kigali<small>I Remera, iruhande rwa Sitade Amahoro</small></div></div>
     <div class="fact"><svg class="i"><use href="#i-kids"/></svg><div>Abana bafite imyaka 6–15<small>Baje n'ishuri, itsinda cyangwa umuterankunga</small></div></div>
     <div class="count" id="count" aria-live="polite"><div><b id="cd">–</b><small>iminsi</small></div><div><b id="ch">–</b><small>amasaha</small></div><div><b id="cm">–</b><small>iminota</small></div></div>
@@ -874,7 +882,7 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
   </div>
   <div class="bar" aria-hidden="true"><i id="sBar"></i></div>
   <div class="w">
-    <ol class="times" aria-label="Ingengabihe"><li><b>08:00</b><span>Guhurira ku ishuri</span></li><li><b>09:00</b><span>Bisi zirahaguruka</span></li><li><b>10:30</b><span>Imiryango irafungurwa</span></li><li><b>11:00</b><span>Umudugudu w'Imyuga</span></li><li><b>12:30</b><span>Ifunguro rya saa sita hamwe</span></li><li><b>13:30</b><span>Ibitaramo n'Urukuta rw'Inzozi</span></li><li><b>16:30</b><span>Gutaha amahoro</span></li></ol>
+    <ol class="times" aria-label="Ingengabihe"><li><b>07:30</b><span>Guhurira ku ishuri</span></li><li><b>08:15</b><span>Bisi zirahaguruka</span></li><li><b>09:00</b><span>Imiryango irafungurwa</span></li><li><b>09:30</b><span>Umudugudu w'Imyuga</span></li><li><b>12:00</b><span>Ifunguro rya saa sita hamwe</span></li><li><b>13:00</b><span>Ibitaramo n'Urukuta rw'Inzozi</span></li><li><b>16:00</b><span>Gutaha amahoro</span></li></ol>
     <div class="safe"><div><svg class="i"><use href="#i-list"/></svg>Buri mwana arandikwa</div><div><svg class="i"><use href="#i-ucheck"/></svg>Abana bataha gusa n'umuntu mukuru wabazanye</div><div><svg class="i"><use href="#i-plus"/></svg>Abaganga bahari umunsi wose</div><div><svg class="i"><use href="#i-shield"/></svg>Buri mukozi akurikiza amategeko yo kurinda abana</div></div>
   </div>
 </section>
@@ -901,6 +909,13 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
         <p class="lede"><b>Aba bana ni abacu.</b> Ku nshuro ya mbere, BK Arena irafungura imiryango yayo ku munsi wagenewe abana gusa, kandi ni twe, umuryango mugari, tugomba kuyuzuza. Impano yawe izana umwana ukeneye umuterankunga ku munsi wose, ikaguhesha umudari wo gusangiza abandi, maze ugatera umukoro inshuti eshatu.</p>
       </div>
     </div>
+    <div class="tix" aria-label="Amatike">
+      <div class="tk"><div><b>My Child's Dream</b><small>Itike imwe kuri buri mwana, ufite imyaka 6 kugeza 15</small></div><span>20.000 Frw</span></div>
+      <div class="tk"><div><b>Dream Guardian</b><small>Umubyeyi cyangwa urera abana uzaza nabo</small></div><span>10.000 Frw</span></div>
+      <p class="tkx">Umubyeyi umwe n'abana babiri: <b>50.000 Frw</b>. Ushaka no guha undi mwana umunsi we? Ongeraho itike ya <b>Toto Friend</b> (30.000 Frw).</p>
+    </div>
+    <a class="btn bm ivbig" href="https://sinc.events/toto-eve-2-3888" target="_blank" rel="noopener">Gura amatike kuri Sinc</a>
+    <p class="salt">Wishyura ukoresheje mobile money cyangwa ikarita kuri Sinc. Abaterankunga: hitamo umudari wawe hepfo.</p>
     <div class="board" id="board" aria-live="polite"></div>
     <ol class="chal" id="chal" aria-label="Uko umukoro ukorwa">
       <li style="--c:#C81E6A"><a href="#register" data-shelf><span class="n" aria-hidden="true">1</span><b>Hitamo umudari wawe</b></a></li>
@@ -947,7 +962,7 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 
 <section class="sec help" id="help">
   <div class="w">
-    <div><h2>Ukeneye ubufasha?</h2><p class="lede" style="color:#2E3550">Duhamagare cyangwa utwandikire kuri WhatsApp. Dushobora no kukwandika kuri telefoni.</p><p class="dnote on" id="note">Gutanga kuri internet binyuze kuri Chango biratangira vuba. Niba ushaka gutanga uyu munsi, duhamagare cyangwa utwandikire kuri WhatsApp.</p></div>
+    <div><h2>Ukeneye ubufasha?</h2><p class="lede" style="color:#2E3550">Duhamagare cyangwa utwandikire kuri WhatsApp. Dushobora no kukwandika kuri telefoni.</p><p class="dnote on" id="note">Amatike n'inkunga bigurirwa kandi byishyurirwa kuri Sinc, ukoresheje mobile money cyangwa ikarita.</p></div>
     <ul class="contact">
       <li><span>Telefoni</span><a href="tel:+250789870584">+250 789 870 584</a></li>
       <li><span>WhatsApp</span><a href="https://wa.me/250789870584?text=Muraho%2C%20nkeneye%20ubufasha%20kuri%20Toto%20Eve%202027">Twandikire ubutumwa</a></li>
@@ -958,7 +973,7 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 <footer>
   <div class="w fgrid">
     <div class="flogo"><div><img src="assets/toto-white.png" alt="Toto" width="302" height="160"><img src="assets/casmir-white.png" alt="Casmir Foundation" width="355" height="120"></div><p>Play Today, Dream 2050. Gahunda ya Casmir Foundation igenewe abana b'u Rwanda bafite imyaka 6 kugeza kuri 15.</p></div>
-    <div><h4>Toto Eve 2027</h4><p>Ku wa Mbere, 28 Ukuboza 2026<br>Imiryango irafungurwa saa yine n'igice (10:30)<br>BK Arena, Remera, Kigali</p></div>
+    <div><h4>Toto Eve 2027</h4><p>Ku wa Mbere, 28 Ukuboza 2026<br>Kuva saa tatu (9:00) kugeza saa kumi (16:00)<br>BK Arena, Remera, Kigali</p></div>
     <div><h4>Twandikire</h4><p><a href="tel:+250789870584">+250 789 870 584</a><br><a href="mailto:info@casmirfoundation.org">info@casmirfoundation.org</a></p></div>
     <div><h4>Kuri uru rupapuro</h4><p><a href="#day">Umunsi</a><br><a href="#register">Tera inkunga umwana</a><br><a href="#register" data-groups>Amashuri n'amatsinda</a><br><a href="#faq">Ibibazo</a></p></div>
   </div>
@@ -981,7 +996,7 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
    submitUrl: Google Apps Script web app link (ends in /exec). Saves registrations to the Sheet and sends the emails.
    chango.live: switch to true once Chango's payment API is connected in the registration script (CHANGO.live there too).
    phone: shown wherever people need help. templateUrl: pupil list template. */
-const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx0O-TmSS-G4iL1V8LSkORbQfqBxUjXB6yrvvQwyMuGdh2I0LE7wHvCHgXkym3bSfg6/exec",chango:{live:false},phone:"+250 789 870 584",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
+const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx0O-TmSS-G4iL1V8LSkORbQfqBxUjXB6yrvvQwyMuGdh2I0LE7wHvCHgXkym3bSfg6/exec",sinc:"https://sinc.events/toto-eve-2-3888",chango:{live:false},phone:"+250 789 870 584",templateUrl:"https://docs.google.com/spreadsheets/d/1YQ67ap282Fd0DQvqcBFsuRc86EPh7_Q4iaywEhG8Ll8/edit?usp=sharing",site:"https://www.cirq360.com/"};
 /* Fill the Arena. Update these as gifts are confirmed:
    children: children sponsored so far. badges: badges earned so far.
    schools: schools and groups registered so far. cheers: cheers sent on the live scoreboard so far (the script can count them, see pull below).
@@ -1016,8 +1031,8 @@ mb.onclick=()=>setMenu(!dr.classList.contains("open"));dr.addEventListener("clic
 const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 ["day","passport","register","faq"].forEach(id=>navIO.observe(document.getElementById(id)));
 
-/* countdown to 28 Dec 2026, 10:30 Kigali (UTC+2) */
-const T=Date.UTC(2026,11,28,8,30);
+/* countdown to 28 Dec 2026, 9:00 Kigali (UTC+2) */
+const T=Date.UTC(2026,11,28,7,0);
 const tick=()=>{const d=T-Date.now();if(d<=0){$("#count").innerHTML='<div style="flex:1"><b>Uyu munsi</b><small>Toto Eve iri kuba</small></div>';return}
  $("#cd").textContent=Math.floor(d/864e5);$("#ch").textContent=Math.floor(d/36e5)%24;$("#cm").textContent=String(Math.floor(d/6e4)%60).padStart(2,"0")};
 tick();setInterval(tick,20000);
@@ -1049,9 +1064,10 @@ const DISTRICTS=["Gasabo","Kicukiro","Nyarugenge","Bugesera","Gatsibo","Kayonza"
 /* sponsorship levels: same amounts and thank-yous as the printed sheet */
 const CHILD=30000;
 const TIERS={
- friend:{name:"Toto Friend",rw:"Inshuti",amt:30000,kids:1,a:1,c:2,g:1,seat:"Imyanya y'umuntu mukuru 1 n'abana bagera kuri 2",chip:"Abana 1 kugeza kuri 4",what:"Kuri wowe, umuryango wawe cyangwa inshuti yawe. Buri 30.000 Frw azana umwana umwe ku munsi wose.",quick:[1,2,3,4],perks:["Icyapa cy'umudari wawe n'izina ryawe ku Rukuta rw'Imidari","Icyemezo cy'ishimwe n'amafoto y'uwo munsi"],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"heart"}},
- champion:{name:"Toto Champion",rw:"Indashyikirwa",amt:150000,kids:5,a:2,c:3,g:1,wall:1,seat:"Imyanya y'abantu bakuru 2 n'abana bagera kuri 3",chip:"Abana 5 kugeza kuri 44",what:"Mufatanyije n'inshuti, ikipe, umuryango mugari cyangwa sosiyete yanyu.",quick:[5,10,20,30],perks:["Izina ryawe ku Rukuta rw'Abaterankunga muri BK Arena","Icyemezo cy'ishimwe n'amafoto y'uwo munsi"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
- hero:{name:"Toto Hero",rw:"Intwari",amt:1350000,kids:45,a:3,c:3,g:1,wall:1,seat:"Imyanya y'abantu bakuru 3 n'abana 3",chip:"Abana 45 cyangwa barenga",what:"Uzuza bisi yose (abana 45), igice cy'imyanya (abana 100) cyangwa uruhande rwose rwa BK Arena (abana 500).",quick:[45,100,500],perks:["Izina ryawe ku idirishya rya bisi no ku Rukuta rw'Abaterankunga","Gushimirwa ku rubyiniro"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
+ friend:{name:"Toto Friend",sinc:"TOTO FRIEND",rw:"Inshuti",amt:30000,kids:1,a:0,c:0,g:1,chip:"Bizana umwana 1",what:"Kuri wowe cyangwa umuryango wawe. 30.000 Frw azana umwana umwe ukeneye umuterankunga ku munsi wose.",quick:[1],perks:["Icyemezo cy'ishimwe n'amafoto y'uwo munsi","Izina ryawe ku Rukuta rw'Imidari"],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"heart"}},
+ hero:{name:"Toto Hero",sinc:"TOTO HERO",rw:"Intwari",amt:100000,kids:3,a:0,c:0,g:1,chip:"Bizana abana 3",what:"Mufatanyije n'inshuti, ikipe cyangwa umuryango mugari.",quick:[3],perks:["Icyemezo cy'ishimwe n'amafoto y'uwo munsi","Izina ryawe ku Rukuta rw'Imidari"],col:"#2F6FDB",ink:"#fff",cl:"#E3EEFF",cd:"#1D4FA8",m:{c:"#2F6FDB",d:"#1D4FA8",ink:"#fff",face:"#fff",ico:"#2F6FDB",icon:"heart"}},
+ champion:{name:"Toto Champion",sinc:"TOTO CHAMPION",rw:"Indashyikirwa",amt:300000,kids:10,a:0,c:0,g:1,wall:1,chip:"Bizana abana 10",what:"Ku masosiyete, ibiro n'amatsinda manini.",quick:[10],perks:["Izina ryawe ku Rukuta rw'Abaterankunga muri BK Arena","Icyemezo cy'ishimwe n'amafoto y'uwo munsi"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
+ busload:{name:"Toto Busload",sinc:"TOTO BUSLOAD",rw:"Bisi yuzuye",amt:1000000,kids:33,a:0,c:0,g:1,wall:1,chip:"Bizana bisi yuzuye abana",what:"Uzuza bisi: abana nka 33 bakeneye umuterankunga, n'urugendo rwabo bajya kandi bataha.",quick:[33],perks:["Izina ryawe ku idirishya rya bisi no ku Rukuta rw'Abaterankunga","Gushimirwa ku rubyiniro"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
  partner:{name:"Toto Partner",rw:"Umufatanyabikorwa",amt:15000,kids:1,a:0,c:0,g:3,chip:"Ritanga kimwe cya kabiri cy'umunsi wa buri mwana",what:"Ku ishuri cyangwa itsinda ritanga kimwe cya kabiri cy'umunsi wa buri mwana.",perks:["Icyapa cy'umudari w'itsinda ryanyu","Izina ryanyu ku Rukuta rw'Imidari"],col:"#6A3FD0",ink:"#fff",cl:"#EEE8FF",cd:"#4F2BA8",m:{c:"#7C55E0",d:"#4F2BA8",ink:"#fff",face:"#fff",ico:"#6A3FD0",icon:"school"}}};
 const LEVELS=Object.keys(TIERS).filter(k=>TIERS[k].g<3);
 const BEYOND={name:"Icyo ushoboye",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"plus"}};
@@ -1321,8 +1337,8 @@ const flow=()=>W.mode==="list"?[{t:"Ohereza urutonde rwanyu",h:"Nimero yanyu y'i
 const val=v=>typeof v==="function"?v():v;
 /* the badges as packages: one card each */
 function badgeCard(k){const t=TIERS[k];
- return `<article class="tier" style="--c:${t.col};--ci:${t.ink};--cl:${t.cl};--cd:${t.cd}"><canvas data-medal="${k}" aria-hidden="true"></canvas><h3>${esc(t.name)}</h3><p class="rw">${t.rw?esc(t.rw):"&nbsp;"}</p><p class="pfrom">Guhera</p><p class="price${t.amt>=1e6?" big":""}">${fmt(t.amt)}</p><p class="for">${esc(t.chip)}</p><p class="what">${esc(t.what)}</p><ul class="pk">${t.perks.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn" data-tier="${k}">Hitamo uyu mudari</button></article>`}
-function beyondCard(){return `<article class="tier beyond" style="--c:var(--mag);--ci:#fff;--cd:#A3124F"><canvas data-medal="beyond" aria-hidden="true"></canvas><h3>Icyo ushoboye</h3><p class="rw">Buri wese yagira uruhare</p><p class="pfrom">Tanga</p><p class="price">Ayo ari yo yose</p><p class="for">Buri mpano irafasha</p><p class="what">Yaba nini cyangwa nto, impano yawe ifasha kuzana abana bakeneye umuterankunga. Guhera ku 30.000 Frw, iguhesha umudari.</p><ul class="pk"><li>Tanga ayo ushoboye, n'iyo yaba make</li><li>Tera umukoro inshuti eshatu</li></ul><button type="button" class="btn" data-tier="custom">Hitamo amafaranga</button></article>`}
+ return `<article class="tier" style="--c:${t.col};--ci:${t.ink};--cl:${t.cl};--cd:${t.cd}"><canvas data-medal="${k}" aria-hidden="true"></canvas><h3>${esc(t.name)}</h3><p class="rw">${t.rw?esc(t.rw):"&nbsp;"}</p><p class="price${t.amt>=1e6?" big":""}">${fmt(t.amt)}</p><p class="for">${esc(t.chip)}</p><p class="what">${esc(t.what)}</p><ul class="pk">${t.perks.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn" href="${esc(CONFIG.sinc)}" target="_blank" rel="noopener">Tera inkunga kuri Sinc</a><small class="pick">Kuri Sinc, hitamo <b>${esc(t.sinc)}</b></small></article>`}
+function beyondCard(){return `<article class="tier beyond" style="--c:var(--mag);--ci:#fff;--cd:#A3124F"><canvas data-medal="beyond" aria-hidden="true"></canvas><h3>Icyo ushoboye</h3><p class="rw">Buri wese yagira uruhare</p><p class="price">Ayo ari yo yose</p><p class="for">Buri mpano irafasha</p><p class="what">Yaba nini cyangwa nto, impano yawe ifasha kuzana abana bakeneye umuterankunga. Guhera ku 30.000 Frw, iguhesha umudari.</p><ul class="pk"><li>Tanga ayo ushoboye, n'iyo yaba make</li><li>Tera umukoro inshuti eshatu</li></ul><button type="button" class="btn" data-tier="custom">Hitamo amafaranga</button></article>`}
 function groupSec(){return `<div class="gsec" id="gs"><div class="ghead"><canvas data-medal="partner" aria-hidden="true"></canvas><div><h4>Amashuri n'amatsinda</h4><p>Amashuri, ibigo by'urubyiruko, imiryango mugari, imiryango itari iya Leta n'ibindi bigo. Abana bafite imyaka 6 kugeza kuri 15. Ku mashuri, turasaba P3 kugeza kuri S3.</p></div></div>
  <div class="gcard">
   <p class="glead">Umunsi wa buri mwana uhagaze 30.000 Frw. Tuwufatanya namwe.</p>
@@ -1334,7 +1350,7 @@ function groupSec(){return `<div class="gsec" id="gs"><div class="ghead"><canvas
 function whoView(){
  return `<div class="paths"><button type="button" class="path" data-jump="sp"><span class="ic" style="--c:var(--mag)">${ic("heart")}</span><span><b>Tera inkunga abana</b><small>Imidari guhera ku 30.000 Frw, cyangwa ayo ushoboye</small></span>${ic("down")}</button><button type="button" class="path" data-jump="gs"><span class="ic" style="--c:#6A3FD0">${ic("cap")}</span><span><b>Zana ishuri cyangwa itsinda</b><small>Iyandikishe ku rutonde. Abaterankunga batanga kimwe cya kabiri cyangwa kirenzeho</small></span>${ic("down")}</button></div>
  <div class="where">${ic("pin")}<p><b>Inkunga zijya he?</b> Abana bakeneye umuterankunga biyandikisha mu bigo by'urubyiruko dufatanya na byo, naho abana batiga bashobora kunyura mu miryango mugari batuyemo. Buri nkunga izana abo bana, ndetse n'amashuri n'amatsinda ari ku rutonde rw'abategereje.</p></div>
- <div id="sp"><div class="tgrp"><h4>${TGROUPS[1][0]}</h4><p>${TGROUPS[1][1]}</p><div class="tiers">${LEVELS.map(badgeCard).join("")}${beyondCard()}</div></div></div>
+ <div id="sp"><div class="tgrp"><h4>${TGROUPS[1][0]}</h4><p>${TGROUPS[1][1]}</p><div class="tiers">${LEVELS.map(badgeCard).join("")}</div></div></div>
  ${groupSec()}
  <button type="button" class="guest" data-g="guest">Mfite ubutumire</button>`}
 function draw(){const F=flow(),scr=["who","give","wait","done"].includes(W.mode)?null:F[W.i];
@@ -1364,7 +1380,7 @@ function giveView(){const G=grp(),t=G?TIERS.partner:tier(),a=W.payAmount||amount
  let h=`<h3>${G?"Igice cy'itsinda ryanyu":W.ref&&W.sent?"Intambwe ya nyuma: impano yawe":"Impano yawe"}</h3><p class="hint">${G?"Imyanya yanyu yemejwe. Nimero yanyu y'iyandikisha ni":`Isezerano ryawe ryabitswe kuri nimero`} <b>${esc(W.ref)}</b>.</p><div class="gv" style="--c:${t.col};--ci:${t.ink}"><small>${esc(bn?"Umudari wa "+bn:"Impano yawe")}</small><div class="amt">${fmt(a)}</div><p>${esc(G?`Kimwe cya kabiri cy'umunsi ${kuK(n)}. Abaterankunga bacu batanga ikindi gice`:"Impano yawe "+giftTxt(n,a))}.</p></div>`;
  if(CONFIG.chango.live)return h+chips("gm",G?"Murifuza kuyohereza mute?":"Urifuza gutanga ute?",["Mobile money","Ikarita ya banki"])+(W.f.gm==="Mobile money"?inp("gphone","Nimero ya Mobile Money",{t:"tel"}):"")+`<p class="err" role="alert">${W.err._?esc(W.err._):""}</p><div class="wfoot"><button type="button" class="btn bm" id="wGive" ${W.busy?"disabled":""}>${W.busy?"Turimo guhuza na Chango…":(G?"Ohereza ":"Tanga ")+fmt(a)}</button><button type="button" class="link" data-fin="later">${G?"Tuzohereza nyuma":"Nzatanga nyuma"}</button></div>`;
  const msg=encodeURIComponent(G?`Muraho Toto Eve, twifuza kohereza igice cy'itsinda ryacu ${kuK(n)} (${fmt(a)}). Nimero yacu y'iyandikisha ni ${W.ref}.`:`Muraho Toto Eve, nifuza gutanga ${bn?"inkunga yanjye ya "+bn:"impano yanjye"} uyu munsi (${fmt(a)}). Nimero yanjye y'iyandikisha ni ${W.ref}.`);
- return h+`<div class="soon"><b>Gutanga kuri internet binyuze kuri Chango biratangira vuba</b><p>Murakoze kwihangana. ${W.mail?`Tuzakwandikira kuri <b>${esc(W.mail)}</b>`:"Tuzaguhamagara"} bikimara gutangira.</p><p>Urifuza ${G?"kuyohereza":"gutanga"} uyu munsi? Duhamagare cyangwa utwandikire kuri WhatsApp tugufashe ako kanya.</p><div class="ways2"><a class="btn bn" href="tel:${TEL}">${ic("phone")}Hamagara ${esc(CONFIG.phone)}</a><a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${ic("chat")}Twandikire kuri WhatsApp</a></div></div><div class="wfoot"><button type="button" class="btn bm" data-fin="later">Soza</button></div>`}
+ return h+`<div class="chbox"><a class="btn bm" href="${esc(CONFIG.sinc)}" target="_blank" rel="noopener">Komeza kuri Sinc</a></div><div class="soon" hidden><b>Gutanga kuri internet binyuze kuri Chango biratangira vuba</b><p>Murakoze kwihangana. ${W.mail?`Tuzakwandikira kuri <b>${esc(W.mail)}</b>`:"Tuzaguhamagara"} bikimara gutangira.</p><p>Urifuza ${G?"kuyohereza":"gutanga"} uyu munsi? Duhamagare cyangwa utwandikire kuri WhatsApp tugufashe ako kanya.</p><div class="ways2"><a class="btn bn" href="tel:${TEL}">${ic("phone")}Hamagara ${esc(CONFIG.phone)}</a><a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${ic("chat")}Twandikire kuri WhatsApp</a></div></div><div class="wfoot"><button type="button" class="btn bm" data-fin="later">Soza</button></div>`}
 const waitView=()=>`<div class="done"><div class="spin" aria-hidden="true"></div><h3 style="margin-top:20px">Reba kuri telefoni yawe</h3><p class="hint" style="margin-top:10px">Emeza ${fmt(W.payAmount||amount())} ukoresheje umubare wawe w'ibanga (PIN). Uru rupapuro rwivugurura rwonyine.</p></div>`;
 
 /* done */
@@ -1662,13 +1678,13 @@ const FQ=[["Umwana abona umwanya ate?","Abana bakeneye umuterankunga biyandikish
  ["Urutonde rw'abategereje rukora rute?","Ubusabe bwose butangirwa hano: ubw'amashuri, ubw'ibigo by'urubyiruko, ubw'imiryango mugari, ubw'imiryango itari iya Leta n'ubw'ibindi bigo. Dusuzuma buri busabe, tugahamagara uhagarariye itsinda. Amatsinda yemejwe atanga kimwe cya kabiri cy'umunsi wa buri mwana kandi akitwara ubwayo, abaterankunga bacu bagatanga ibisigaye. Amatsinda yasabye inkunga yuzuye yemezwa uko impano z'abaterankunga zigenda ziboneka."],
  ["Ishuri ryazana abanyeshuri biga mu yihe myaka?","Turasaba abanyeshuri bo kuva muri P3 kugeza muri S3, kugira ngo bungukire byinshi mu Mudugudu w'Imyuga. Buri mwana agomba kuba afite imyaka 6 kugeza kuri 15."],
  ["Umukoro ukorwa ute?","Hitamo umudari, utange. Impano yawe nimara kutugeraho, shyira icyapa cy'umudari wawe ku mbuga nkoranyambaga, maze ushyireho (tag) inshuti eshatu mu butumwa cyangwa mu bitekerezo. Zifite amasaha 48 yo kugira uruhare no gutera umukoro abandi batatu. Amafaranga ayo ari yo yose arafasha, kandi imidari itangirira ku 30.000 Frw."],
- ["Umudari wanjye ni uwuhe?","Biterwa n'umubare w'abana utera inkunga, ku 30.000 Frw kuri buri mwana: abana 1 kugeza kuri 4 bakugira Toto Friend, abana 5 kugeza kuri 44 bakugira Toto Champion, naho abana 45 cyangwa barenga bakakugira Toto Hero. Umudari wawe uzamuka uko wongeraho umwana."],
+ ["Umudari wanjye ni uwuhe?","Ni itike uhitamo kuri Sinc: Toto Friend (30.000 Frw, bizana umwana 1), Toto Hero (100.000 Frw, abana 3), Toto Champion (300.000 Frw, abana 10) cyangwa Toto Busload (1.000.000 Frw, bisi yuzuye abana)."],
  ["Nshobora gutanga amafaranga atari ayo ku midari?","Yego. Hitamo «Icyo ushoboye», maze wandike amafaranga ushoboye, menshi cyangwa make. Buri 30.000 Frw azana umwana umwe, kandi guhera ku 30.000 Frw impano yawe iguhesha umudari."],
  ["Inkunga yanjye ikoreshwa iki?","30.000 Frw azana umwana umwe ukeneye umuterankunga ku munsi wose: bisi imujyana ikanamucyura, amafunguro, ibikorwa byose na Pasiporo ye ya 2050."],
- ["Ntanga nte?","Gutanga kuri internet binyuze kuri Chango biratangira vuba, kandi tuzakwandikira kuri imeri nibitangira. Niba ushaka gutanga uyu munsi, duhamagare cyangwa utwandikire kuri WhatsApp kuri "+CONFIG.phone+"."],
- ["Ni iki mpabwa nk'ishimwe?","Buri mudari uzana n'icyapa cy'umudari wawe cyo gusangiza abandi, izina ryawe ku Rukuta rw'Imidari kuri uru rupapuro, icyemezo cy'ishimwe n'amafoto. Toto Champion na Toto Hero banandikwa ku Rukuta rw'Abaterankunga muri BK Arena, kandi Toto Hero bashimirwa ku rubyiniro. Amashuri n'amatsinda atanga kimwe cya kabiri ahabwa umudari wa Toto Partner."],
- ["Izina ryanjye rijya ku Rukuta rw'Imidari ryari?","Ako kanya tumaze kwemeza impano yawe. Gutanga kuri internet binyuze kuri Chango biratangira vuba. Kugeza icyo gihe, duhamagare cyangwa utwandikire kuri WhatsApp kuri "+CONFIG.phone+" kugira ngo utange."],
- ["Dushobora gutanga hamwe n'abo dukorana, inshuti cyangwa umuryango mugari?","Yego. Nimutere inkunga hamwe nk'itsinda rimwe: abana 5 babagira Toto Champion, naho abana 45 buzuza bisi yose bakabagira Toto Hero. Cyangwa buri wese atange, maze mushyiraneho (tag) mu butumwa."],
+ ["Ntanga nte?","Kuri Sinc, ukoresheje mobile money cyangwa ikarita. Kanda kuri Gura amatike kuri Sinc cyangwa Tera inkunga kuri Sinc, uhitemo itike cyangwa umudari wawe, hanyuma wishyure. Ukeneye ubufasha? Duhamagare cyangwa utwandikire kuri WhatsApp: +250 789 870 584."],
+ ["Ni iki mpabwa nk'ishimwe?","Buri mudari uzana n'icyemezo cy'ishimwe, amafoto y'uwo munsi n'izina ryawe ku Rukuta rw'Imidari. Toto Champion na Toto Busload banandikwa ku Rukuta rw'Abaterankunga muri BK Arena, kandi Toto Busload bashimirwa ku rubyiniro. Amashuri n'amatsinda atanga kimwe cya kabiri ahabwa umudari wa Toto Partner."],
+ ["Izina ryanjye rijya ku Rukuta rw'Imidari ryari?","Tumaze kubona inkunga yawe kuri Sinc, akenshi mu munsi umwe."],
+ ["Dushobora gutanga hamwe n'abo dukorana, inshuti cyangwa umuryango mugari?","Yego. Nimutange hamwe nk'itsinda rimwe: itike ya Toto Champion izana abana 10, naho Toto Busload ikuzuza bisi. Cyangwa buri wese atange, maze mushyiraneho (tag) mu butumwa."],
  ["Ni bande bashobora kuza?","Abana bafite imyaka 6 kugeza kuri 15: baje n'ishuri cyangwa itsinda ryabo, banyuze mu kigo cy'urubyiruko dufatanya na cyo cyangwa mu muryango mugari batuyemo, cyangwa baje n'umuntu mukuru wanditswe ku nkunga."],
  ["Umwana ashobora kwiyandikisha?","Yego. Umwana ashobora kuzuza ifishi akoresheje telefoni n'imeri by'umuntu mukuru, kuko umuntu mukuru azamuherekeza kuri uwo munsi."],
  ["Ishuri ry'umwana wanjye ntiriyandikishije.","Saba umuyobozi w'ishuri kwiyandikisha hano ku rutonde rw'abategereje. Mu biruhuko, abana bashobora no kwiyandikisha mu kigo cy'urubyiruko dufatanya na cyo cyangwa binyuze mu muryango mugari batuyemo."],
