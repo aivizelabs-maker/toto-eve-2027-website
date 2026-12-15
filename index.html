@@ -1243,7 +1243,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     <div class="sx">
       <div><svg class="i"><use href="#i-kids"/></svg><h3>Who you sponsor</h3><p>Children aged 6 to 15 who couldn't come otherwise, with their school or community centre.</p></div>
       <div><svg class="i"><use href="#i-ticket"/></svg><h3>What RWF 30,000 pays for</h3><p>One child's bus, lunch and every activity.</p></div>
-      <div><svg class="i"><use href="#i-heart"/></svg><h3>What you get</h3><p>A badge to post, a thank-you certificate, photos from the day and your name on the Wall of Badges.</p></div>
+      <div><svg class="i"><use href="#i-heart"/></svg><h3>What you get</h3><p>A badge to post, a thank-you certificate and photos from the day.</p></div>
     </div>
     <ol class="chal" id="chal" aria-label="How the challenge works">
       <li style="--c:#C81E6A"><a href="#sponsor" data-shelf><span class="n" aria-hidden="true">1</span><b>Pick your badge</b></a></li>
@@ -1252,7 +1252,6 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     </ol>
     <div class="tgrp" id="sponsorStart"><div class="tiers" id="tierList"></div></div>
     <div class="slot" id="slotS"></div>
-    <div class="wallb" id="bwall"></div>
   </div>
 </section>
 
@@ -1397,7 +1396,7 @@ const TIERS={
  hero:{name:"Toto Hero",sinc:"TOTO HERO",rw:"Intwari",amt:100000,kids:3,a:0,c:0,g:1,chip:"Brings 3 children",what:"For friends and teams.",quick:[3],perks:[],col:"#2F6FDB",ink:"#fff",cl:"#E3EEFF",cd:"#1D4FA8",m:{c:"#2F6FDB",d:"#1D4FA8",ink:"#fff",face:"#fff",ico:"#2F6FDB",icon:"heart"}},
  champion:{name:"Toto Champion",sinc:"TOTO CHAMPION",rw:"Indashyikirwa",amt:300000,kids:10,a:0,c:0,g:1,wall:1,chip:"Brings 10 children",what:"For companies and big groups.",quick:[10],perks:["Your name on the Sponsors' Wall at BK Arena"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
  busload:{name:"Toto Busload",sinc:"TOTO BUSLOAD",rw:"Bisi yuzuye",amt:1000000,kids:33,a:0,c:0,g:1,wall:1,chip:"Brings a busload of children",what:"About 33 children, transport included.",quick:[33],perks:["Your name on the bus and the Sponsors' Wall","Thanked from the stage"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
- partner:{name:"Toto Partner",rw:"Umufatanyabikorwa",amt:15000,kids:1,a:0,c:0,g:3,chip:"Covers half of each child's day",what:"For a school or group that covers half of each child's day.",perks:["Your group's badge poster to post","Your name on the Wall of Badges"],col:"#6A3FD0",ink:"#fff",cl:"#EEE8FF",cd:"#4F2BA8",m:{c:"#7C55E0",d:"#4F2BA8",ink:"#fff",face:"#fff",ico:"#6A3FD0",icon:"school"}}};
+ partner:{name:"Toto Partner",rw:"Umufatanyabikorwa",amt:15000,kids:1,a:0,c:0,g:3,chip:"Covers half of each child's day",what:"For a school or group that covers half of each child's day.",perks:["Your group's badge poster to post","Photos from the day"],col:"#6A3FD0",ink:"#fff",cl:"#EEE8FF",cd:"#4F2BA8",m:{c:"#7C55E0",d:"#4F2BA8",ink:"#fff",face:"#fff",ico:"#6A3FD0",icon:"school"}}};
 const LEVELS=Object.keys(TIERS).filter(k=>TIERS[k].g<3);
 const BEYOND={name:"Any amount",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"plus"}};
 const GIFT={name:"Your gift",amt:0,kids:0,a:0,c:0,g:-1,col:"#C81E6A",ink:"#fff",perks:[],m:BEYOND.m};
@@ -1777,7 +1776,7 @@ function doneView(){const g=W.g,f=W.f,mail=f.email||W.mail||"";let title="You're
  else if(g==="sponsor"){const nm=first(f.fullName),n=W.kids||kidsN(),a=W.payAmount||amount();
   title=W.paid?`Thank you${nm?", "+nm:""}!`:`Thank you${nm?", "+nm:""}! Your ${tier().a&&n>=1?"place":"pledge"} is saved`;
   const hasB=!!bk(a);
-  L=W.paid?[`Your gift ${giftTxt(n,a)}`,hasB?"Your name joins the Wall of Badges":"Thank you for helping fill the arena","Your receipt is on its way to your email"]:[`Your gift of ${fmt(a)} ${giftTxt(n,a)}`,CONFIG.chango.live?"Give any time from the link in your email":"We email you as soon as online giving opens. To give today, call or WhatsApp us",hasB?"Your badge poster unlocks and your name joins the Wall of Badges once your gift is in":"We send your receipt once your gift is in"];
+  L=W.paid?[`Your gift ${giftTxt(n,a)}`,"Thank you for bringing a child into the story","Your receipt is on its way to your email"]:[`Your gift of ${fmt(a)} ${giftTxt(n,a)}`,CONFIG.chango.live?"Give any time from the link in your email":"We email you as soon as online giving opens. To give today, call or WhatsApp us",hasB?"Your badge poster unlocks once your gift is in":"We send your receipt once your gift is in"];
   const cp=captionFor(posterData());
   extra=`${hasB?'<div id="tz"></div>':""}<div class="cap"><b>Pass the challenge on</b><small>${hasB?"Post your badge poster with this caption, and tag three friends where it says.":"Post this caption, and tag three friends where it says."}</small><p class="capt">${esc(cp)}</p><div class="ways2"><button type="button" class="btn bm" data-copy="${esc(cp)}">${ic("share")}Copy the caption</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(cp)}" target="_blank" rel="noopener">${ic("chat")}Send on WhatsApp</a></div></div>`}
  return `<div class="done"><div class="ok">${ic("check")}</div><h3 style="margin-top:18px">${esc(title)}</h3><p class="hint" style="margin-top:12px">Your reference number</p><div class="ref" id="refv">${esc(W.ref)}</div><div><button type="button" class="link" data-copy="${esc(W.ref)}">Copy it</button></div>${grp()?"":extra}<ul>${L.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}${mail?`<li>${ic("mail")}<span>We sent everything to <b>${esc(mail)}</b>. Check your spam folder if you don't see it.</span></li>`:""}</ul>${grp()?extra:""}<div class="wfoot" style="justify-content:center"><button type="button" class="btn bn" data-again="1">Register someone else</button></div></div>`}
@@ -1944,7 +1943,7 @@ $("#pstClose").onclick=()=>pst.close();pst.addEventListener("click",ev=>{if(ev.t
 
 
 /* the arena's seat map and the Wall of Badges */
-function wallOfBadges(){const L=FILL.wall.filter(w=>w&&w.name),n=Math.max(FILL.badges,L.length);
+function wallOfBadges(){if(!$("#bwall"))return;const L=FILL.wall.filter(w=>w&&w.name),n=Math.max(FILL.badges,L.length);
  $("#bwall").innerHTML=`<h3>The Wall of Badges</h3><p>${n?`${n.toLocaleString("en-US")} ${n===1?"badge":"badges"} so far, newest first.`:"Every sponsor, newest first."}</p>`+(L.length?`<div class="wgrid">${L.map((w,i)=>`<div class="wcard"><canvas data-medal="${TIERS[w.tier]?w.tier:"friend"}" aria-hidden="true"></canvas><div><b></b><small></small></div></div>`).join("")}</div>`:`<p class="wempty">No names yet. Yours could be the first.</p>`);
  $$("#bwall .wcard").forEach((c,i)=>{c.querySelector("b").textContent=L[i].name;c.querySelector("small").textContent=(TIERS[L[i].tier]||TIERS.friend).name})}
 /* the live board: a scoreboard of rolling counters, each racing to its next milestone */
@@ -2240,7 +2239,6 @@ const FQ=[
  ["Do sponsors come on the day?","No need: we send you photos. To come too, book your own tickets."],
  ["Can I give a different amount?","Badges have set amounts. To give another amount, call or WhatsApp +250 789 870 584."],
  ["How does the challenge work?","Give, post your badge and tag three friends. They have 48 hours to do the same."],
- ["When does my name go on the Wall of Badges?","Usually within a day of your gift."],
  ["Can I volunteer?","Yes, if you live in Kigali. Tap Volunteer at the top of the page."]];
 $("#fqList").innerHTML=FQ.map(()=>`<details><summary></summary><p></p></details>`).join("");
 $$("#fqList details").forEach((d,i)=>{d.querySelector("summary").textContent=FQ[i][0];d.querySelector("p").textContent=FQ[i][1]});

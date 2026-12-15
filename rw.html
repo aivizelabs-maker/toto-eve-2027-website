@@ -1243,7 +1243,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     <div class="sx">
       <div><svg class="i"><use href="#i-kids"/></svg><h3>Abo utera inkunga</h3><p>Abana bafite imyaka 6 kugeza kuri 15 batabona uko baza ukundi, baje n'ishuri ryabo cyangwa ikigo babarizwamo.</p></div>
       <div><svg class="i"><use href="#i-ticket"/></svg><h3>Icyo 30.000 Frw yishyura</h3><p>Bisi, ifunguro n'ibikorwa byose by'umwana umwe.</p></div>
-      <div><svg class="i"><use href="#i-heart"/></svg><h3>Icyo uhabwa</h3><p>Umudari wo gusangiza abandi, icyemezo cy'ishimwe, amafoto y'uwo munsi n'izina ryawe ku Rukuta rw'Imidari.</p></div>
+      <div><svg class="i"><use href="#i-heart"/></svg><h3>Icyo uhabwa</h3><p>Umudari wo gusangiza abandi, icyemezo cy'ishimwe n'amafoto y'uwo munsi.</p></div>
     </div>
     <ol class="chal" id="chal" aria-label="Uko umukoro ukorwa">
       <li style="--c:#C81E6A"><a href="#sponsor" data-shelf><span class="n" aria-hidden="true">1</span><b>Hitamo umudari wawe</b></a></li>
@@ -1252,7 +1252,6 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     </ol>
     <div class="tgrp" id="sponsorStart"><div class="tiers" id="tierList"></div></div>
     <div class="slot" id="slotS"></div>
-    <div class="wallb" id="bwall"></div>
   </div>
 </section>
 
@@ -1397,7 +1396,7 @@ const TIERS={
  hero:{name:"Toto Hero",sinc:"TOTO HERO",rw:"Intwari",amt:100000,kids:3,a:0,c:0,g:1,chip:"Bizana abana 3",what:"Ku nshuti n'amakipe.",quick:[3],perks:[],col:"#2F6FDB",ink:"#fff",cl:"#E3EEFF",cd:"#1D4FA8",m:{c:"#2F6FDB",d:"#1D4FA8",ink:"#fff",face:"#fff",ico:"#2F6FDB",icon:"heart"}},
  champion:{name:"Toto Champion",sinc:"TOTO CHAMPION",rw:"Indashyikirwa",amt:300000,kids:10,a:0,c:0,g:1,wall:1,chip:"Bizana abana 10",what:"Ku masosiyete n'amatsinda manini.",quick:[10],perks:["Izina ryawe ku Rukuta rw'Abaterankunga muri BK Arena"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
  busload:{name:"Toto Busload",sinc:"TOTO BUSLOAD",rw:"Bisi yuzuye",amt:1000000,kids:33,a:0,c:0,g:1,wall:1,chip:"Bizana bisi yuzuye abana",what:"Abana nka 33, n'urugendo rwabo.",quick:[33],perks:["Izina ryawe kuri bisi no ku Rukuta rw'Abaterankunga","Gushimirwa ku rubyiniro"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
- partner:{name:"Toto Partner",rw:"Umufatanyabikorwa",amt:15000,kids:1,a:0,c:0,g:3,chip:"Ritanga kimwe cya kabiri cy'umunsi wa buri mwana",what:"Ku ishuri cyangwa itsinda ritanga kimwe cya kabiri cy'umunsi wa buri mwana.",perks:["Icyapa cy'umudari w'itsinda ryanyu","Izina ryanyu ku Rukuta rw'Imidari"],col:"#6A3FD0",ink:"#fff",cl:"#EEE8FF",cd:"#4F2BA8",m:{c:"#7C55E0",d:"#4F2BA8",ink:"#fff",face:"#fff",ico:"#6A3FD0",icon:"school"}}};
+ partner:{name:"Toto Partner",rw:"Umufatanyabikorwa",amt:15000,kids:1,a:0,c:0,g:3,chip:"Ritanga kimwe cya kabiri cy'umunsi wa buri mwana",what:"Ku ishuri cyangwa itsinda ritanga kimwe cya kabiri cy'umunsi wa buri mwana.",perks:["Icyapa cy'umudari w'itsinda ryanyu","Amafoto y'uwo munsi"],col:"#6A3FD0",ink:"#fff",cl:"#EEE8FF",cd:"#4F2BA8",m:{c:"#7C55E0",d:"#4F2BA8",ink:"#fff",face:"#fff",ico:"#6A3FD0",icon:"school"}}};
 const LEVELS=Object.keys(TIERS).filter(k=>TIERS[k].g<3);
 const BEYOND={name:"Icyo ushoboye",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"plus"}};
 const GIFT={name:"Impano yawe",amt:0,kids:0,a:0,c:0,g:-1,col:"#C81E6A",ink:"#fff",perks:[],m:BEYOND.m};
@@ -1779,7 +1778,7 @@ function doneView(){const g=W.g,f=W.f,mail=f.email||W.mail||"";let title="Mwiyan
  else if(g==="sponsor"){const nm=first(f.fullName),n=W.kids||kidsN(),a=W.payAmount||amount();
   title=W.paid?`Urakoze${nm?", "+nm:""}!`:`Urakoze${nm?", "+nm:""}! ${tier().a&&n>=1?"Umwanya wawe wabitswe":"Isezerano ryawe ryabitswe"}`;
   const hasB=!!bk(a);
-  L=W.paid?[`Impano yawe ${giftTxt(n,a)}`,hasB?"Izina ryawe rijya ku Rukuta rw'Imidari":"Urakoze kudufasha kuzuza Arena","Inyemezabwishyu yawe iri mu nzira ije kuri imeri yawe"]:[`Impano yawe ya ${fmt(a)} ${giftTxt(n,a)}`,CONFIG.chango.live?"Ushobora gutanga igihe icyo ari cyo cyose ukoresheje umurongo (link) uri muri imeri yawe":"Tuzakwandikira kuri imeri igihe gutanga kuri internet bizaba byatangiye. Niba ushaka gutanga uyu munsi, duhamagare cyangwa utwandikire kuri WhatsApp",hasB?"Impano yawe nimara kutugeraho, uzabona icyapa cy'umudari wawe kandi izina ryawe rijye ku Rukuta rw'Imidari":"Tuzakoherereza inyemezabwishyu impano yawe nimara kutugeraho"];
+  L=W.paid?[`Impano yawe ${giftTxt(n,a)}`,"Urakoze kwinjiza umwana mu nkuru","Inyemezabwishyu yawe iri mu nzira ije kuri imeri yawe"]:[`Impano yawe ya ${fmt(a)} ${giftTxt(n,a)}`,CONFIG.chango.live?"Ushobora gutanga igihe icyo ari cyo cyose ukoresheje umurongo (link) uri muri imeri yawe":"Tuzakwandikira kuri imeri igihe gutanga kuri internet bizaba byatangiye. Niba ushaka gutanga uyu munsi, duhamagare cyangwa utwandikire kuri WhatsApp",hasB?"Impano yawe nimara kutugeraho, uzabona icyapa cy'umudari wawe":"Tuzakoherereza inyemezabwishyu impano yawe nimara kutugeraho"];
   const cp=captionFor(posterData());
   extra=`${hasB?'<div id="tz"></div>':""}<div class="cap"><b>Komeza umukoro</b><small>${hasB?"Shyira icyapa cy'umudari wawe ku mbuga nkoranyambaga hamwe n'ubu butumwa, maze ushyireho (tag) inshuti eshatu aho byanditswe.":"Shyira ubu butumwa ku mbuga nkoranyambaga, maze ushyireho (tag) inshuti eshatu aho byanditswe."}</small><p class="capt">${esc(cp)}</p><div class="ways2"><button type="button" class="btn bm" data-copy="${esc(cp)}">${ic("share")}Koporora ubutumwa</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(cp)}" target="_blank" rel="noopener">${ic("chat")}Ohereza kuri WhatsApp</a></div></div>`}
  return `<div class="done"><div class="ok">${ic("check")}</div><h3 style="margin-top:18px">${esc(title)}</h3><p class="hint" style="margin-top:12px">Nimero yawe y'iyandikisha</p><div class="ref" id="refv">${esc(W.ref)}</div><div><button type="button" class="link" data-copy="${esc(W.ref)}">Yikoporore</button></div>${grp()?"":extra}<ul>${L.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}${mail?`<li>${ic("mail")}<span>Twakoherereje byose kuri <b>${esc(mail)}</b>. Niba utabibona, reba no muri spam.</span></li>`:""}</ul>${grp()?extra:""}<div class="wfoot" style="justify-content:center"><button type="button" class="btn bn" data-again="1">Andika undi muntu</button></div></div>`}
@@ -1946,7 +1945,7 @@ $("#pstClose").onclick=()=>pst.close();pst.addEventListener("click",ev=>{if(ev.t
 
 
 /* the arena's seat map and the Wall of Badges */
-function wallOfBadges(){const L=FILL.wall.filter(w=>w&&w.name),n=Math.max(FILL.badges,L.length);
+function wallOfBadges(){if(!$("#bwall"))return;const L=FILL.wall.filter(w=>w&&w.name),n=Math.max(FILL.badges,L.length);
  $("#bwall").innerHTML=`<h3>Urukuta rw'Imidari</h3><p>${n?`${n===1?"Umudari 1 umaze kuboneka":`Imidari ${n.toLocaleString("en-US").replace(/,/g,".")} imaze kuboneka`}. Iya vuba ni yo ibanza.`:"Abaterankunga bose, abaheruka ni bo babanza."}</p>`+(L.length?`<div class="wgrid">${L.map((w,i)=>`<div class="wcard"><canvas data-medal="${TIERS[w.tier]?w.tier:"friend"}" aria-hidden="true"></canvas><div><b></b><small></small></div></div>`).join("")}</div>`:`<p class="wempty">Nta zina riragaragara hano. Iryawe rishobora kuba irya mbere.</p>`);
  $$("#bwall .wcard").forEach((c,i)=>{c.querySelector("b").textContent=L[i].name;c.querySelector("small").textContent=(TIERS[L[i].tier]||TIERS.friend).name})}
 /* the live board: a scoreboard of rolling counters, each racing to its next milestone */
@@ -2242,7 +2241,6 @@ const FQ=[
  ["Abaterankunga baza kuri uwo munsi?","Ntibikenewe: tukoherereza amafoto. Niba nawe ushaka kuza, gura amatike yawe."],
  ["Nshobora gutanga amafaranga atari ayo ku midari?","Imidari ifite amafaranga azwi. Ushaka gutanga andi, duhamagare cyangwa utwandikire kuri WhatsApp: +250 789 870 584."],
  ["Umukoro ukorwa ute?","Tanga, sangiza umudari wawe, ushyiremo (tag) inshuti eshatu. Zifite amasaha 48 yo gukora nk'ibyo."],
- ["Izina ryanjye rijya ku Rukuta rw'Imidari ryari?","Akenshi mu munsi umwe nyuma y'impano yawe."],
  ["Nshobora kuba umukorerabushake?","Yego, niba utuye i Kigali. Kanda kuri \"Ba umukorerabushake\" hejuru kuri uru rupapuro."]];
 $("#fqList").innerHTML=FQ.map(()=>`<details><summary></summary><p></p></details>`).join("");
 $$("#fqList details").forEach((d,i)=>{d.querySelector("summary").textContent=FQ[i][0];d.querySelector("p").textContent=FQ[i][1]});
