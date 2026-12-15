@@ -1021,6 +1021,7 @@ html.ivon,html.ivon body{overflow:hidden}
 .ivcard .lp{font-weight:700;font-size:15px;color:var(--muted)}
 .ivtot b{font-size:19px}
 .ivteaser .lede{margin-top:12px}
+.ivteaser.solo{grid-template-columns:minmax(0,720px)}
 
 /* each child: girl or boy, and age from a list */
 .ln .kfs{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:6px}
@@ -1123,7 +1124,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     <button class="menu" id="menuBtn" aria-label="Fungura menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
-<div class="drawer" id="drawer"><a href="#day">Umunsi</a><a href="#passport">Pasiporo ya 2050</a><a href="#register">Iyandikishe</a><a href="#groups">Amashuri n'amatsinda</a><a href="#sponsor">Tera inkunga umwana</a><a href="#faq">Ibibazo</a><a href="#help">Ubufasha</a><a class="dlang" href="index.html" hreflang="en" lang="en">Read in English</a><a class="btn bm" href="#register">Iyandikishe nonaha</a><a class="btn bg" href="volunteer.html">Ba umukorerabushake</a></div>
+<div class="drawer" id="drawer"><a href="#day">Umunsi</a><a href="#register">Iyandikishe</a><a href="#groups">Amashuri n'amatsinda</a><a href="#sponsor">Tera inkunga umwana</a><a href="#faq">Ibibazo</a><a href="#help">Ubufasha</a><a class="dlang" href="index.html" hreflang="en" lang="en">Read in English</a><a class="btn bm" href="#register">Iyandikishe nonaha</a><a class="btn bg" href="volunteer.html">Ba umukorerabushake</a></div>
 
 <section class="hero" id="home">
   <img class="kids" src="assets/kids2050-navy.webp" srcset="assets/kids2050-navy-900.webp 900w, assets/kids2050-navy.webp 1700w" sizes="(max-width:760px) 100vw, (orientation:portrait) and (max-width:1100px) 90vw, 52vw" alt="Abana icumi b'Abanyarwanda bambaye nk'umuganga, umuforomo, umupolisi, umupilote, umusirikare, injeniyeri, umukanishi, umwarimu n'abacuruzi, bamwenyura bareba kamera" width="1700" height="1670" fetchpriority="high">
@@ -1165,22 +1166,8 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
   </div>
 </section>
 
-<section class="sec dark" id="passport">
-  <div class="w pp">
-    <div>
-      <h2>Pasiporo kuri buri mwana</h2>
-      <p class="lede">Kuri buri meza y'umwuga, abana bahabwa kashe. Mbere yo gutaha, bandika icyo bazaba muri 2050.</p>
-      <div class="ppnote"><span>Umupilote</span><span>Umuganga</span><span>Injeniyeri</span><span>Umuhanzi</span><span>Umuhanga mu ikoranabuhanga</span><span>n'indi myuga myinshi</span></div>
-    </div>
-    <div class="book" id="book" aria-label="Pasiporo ya 2050 yuzuramo kashe z'imyuga" role="img">
-      <div class="page p1"><img class="l" src="assets/toto-white.png" alt="" width="302" height="160"><div class="photos"><div class="photo"><img src="assets/past-facepaint.jpg" alt="" loading="lazy"></div><div class="photo"><img src="assets/past-cheering.jpg" alt="" loading="lazy"></div></div><div><h3>Pasiporo ya 2050</h3><small>Toto Eve 2027, BK Arena</small></div></div>
-      <div class="page p2" id="stamps"></div>
-    </div>
-  </div>
-</section>
-
 <section class="sec reg" id="register">
-  <div class="w ivteaser">
+  <div class="w ivteaser solo">
     <div class="ivtx">
       <h2>Iyandikishe</h2>
       <p class="lede">Umunsi muri BK Arena wagenewe abana bafite imyaka 6 kugeza kuri 15, uri kumwe na bo. Ku wa Mbere, 28 Ukuboza, kuva saa tatu kugeza saa kumi.</p>
@@ -1195,13 +1182,6 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
       <a class="btn bm ivbig" href="https://sinc.events/toto-eve-2-3888" target="_blank" rel="noopener">Gura amatike</a>
       <p class="salt">Wishyura ukoresheje mobile money cyangwa ikarita, mu minota ibiri. Muzaza ari ishuri cyangwa itsinda? <a class="lnk" href="#groups">Mwiyandikishe nk'itsinda</a>.<span aria-hidden="true"> · </span><button type="button" class="lnk" data-g="guest">Watumiwe nk'umushyitsi?</button></p>
     </div>
-    <a class="ivmini" href="https://sinc.events/toto-eve-2-3888" target="_blank" rel="noopener" aria-label="Gura amatike ya Toto Eve 2027">
-      <span class="ivk">Uratumiwe</span>
-      <img src="assets/toto-white.png" alt="" width="302" height="160">
-      <b>Toto Eve 2027</b>
-      <span class="ivm">Ku wa Mbere, 28 Ukuboza · BK Arena</span>
-      <span class="ivo">Gura amatike<svg class="i"><use href="#i-right"/></svg></span>
-    </a>
   </div>
   <div class="w">
     <div class="slot" id="slotR"></div>
@@ -1357,7 +1337,7 @@ const dr=$("#drawer"),mb=$("#menuBtn");
 const setMenu=o=>{dr.classList.toggle("open",o);mb.setAttribute("aria-expanded",String(o));mb.innerHTML=ic(o?"x":"menu");document.body.style.overflow=o?"hidden":""};
 mb.onclick=()=>setMenu(!dr.classList.contains("open"));dr.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
 const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-["day","passport","register","sponsor","faq"].forEach(id=>navIO.observe(document.getElementById(id)));
+["day","register","groups","sponsor","faq"].forEach(id=>navIO.observe(document.getElementById(id)));
 
 /* countdown to 28 Dec 2026, 9:00 Kigali (UTC+2) */
 const T=Date.UTC(2026,11,28,7,0);
@@ -1384,8 +1364,8 @@ addEventListener("pointerup",()=>{if(!dx)return;const m=dx.m;dx=null;if(m){const
 
 /* passport stamps */
 const ST=[["Umupilote","#C81E6A"],["Umuganga","#2F7FE0"],["Injeniyeri","#B87900"],["Ikoranabuhanga","#14A37F"],["Umuhanzi","#C81E6A"],["Umushakashatsi","#15284B"]];
-$("#stamps").innerHTML=ST.map(([w,c],i)=>{const r=[-12,8,-5,11,-9,6][i];return `<svg class="stamp" viewBox="0 0 100 100" style="--r:${r}deg;--d:${i}" aria-hidden="true"><defs><path id="sp${i}" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs><circle cx="50" cy="50" r="46" fill="none" stroke="${c}" stroke-width="4"/><circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="1.4" stroke-dasharray="3 2"/><text font-size="8.6" font-weight="600" fill="${c}" letter-spacing=".6"><textPath href="#sp${i}">Toto Eve 2027 ✦ BK Arena ✦ 28/12 ✦</textPath></text><text x="50" y="56" text-anchor="middle" font-size="${w.length>12?9.5:w.length>9?12:w.length>7?14:16.5}" font-weight="700" fill="${c}">${w}</text></svg>`}).join("");
-const bookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$("#book").classList.add("go");bookIO.disconnect()}}),{threshold:.35});bookIO.observe($("#book"));
+if($("#stamps"))$("#stamps").innerHTML=ST.map(([w,c],i)=>{const r=[-12,8,-5,11,-9,6][i];return `<svg class="stamp" viewBox="0 0 100 100" style="--r:${r}deg;--d:${i}" aria-hidden="true"><defs><path id="sp${i}" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs><circle cx="50" cy="50" r="46" fill="none" stroke="${c}" stroke-width="4"/><circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="1.4" stroke-dasharray="3 2"/><text font-size="8.6" font-weight="600" fill="${c}" letter-spacing=".6"><textPath href="#sp${i}">Toto Eve 2027 ✦ BK Arena ✦ 28/12 ✦</textPath></text><text x="50" y="56" text-anchor="middle" font-size="${w.length>12?9.5:w.length>9?12:w.length>7?14:16.5}" font-weight="700" fill="${c}">${w}</text></svg>`}).join("");
+const bookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$("#book").classList.add("go");bookIO.disconnect()}}),{threshold:.35});if($("#book"))bookIO.observe($("#book"));
 
 /* ---------------- registration ---------------- */
 const DISTRICTS=["Gasabo","Kicukiro","Nyarugenge","Bugesera","Gatsibo","Kayonza","Kirehe","Ngoma","Nyagatare","Rwamagana","Burera","Gakenke","Gicumbi","Musanze","Rulindo","Gisagara","Huye","Kamonyi","Muhanga","Nyamagabe","Nyanza","Nyaruguru","Ruhango","Karongi","Ngororero","Nyabihu","Nyamasheke","Rubavu","Rusizi","Rutsiro"];
