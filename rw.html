@@ -1022,6 +1022,20 @@ html.ivon,html.ivon body{overflow:hidden}
 .ivtot b{font-size:19px}
 .ivteaser .lede{margin-top:12px}
 .ivteaser.solo{grid-template-columns:minmax(0,720px)}
+/* Toto Heroes teaser */
+.thero{background:radial-gradient(120% 90% at 80% 20%,#2A3B70 0%,#16224A 55%,#0E1733 100%);color:#fff;overflow:hidden}
+.thero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.thero .tk3{font:800 15px/1.35 var(--ft);color:#fff;margin:0}.thero .tk3 mark{background:#F4B12A;color:#16224A;padding:1px 6px;border-radius:4px}
+.thero h2{color:#fff;font-size:clamp(40px,6vw,68px);line-height:.98;margin:12px 0 0}
+.thero .lede{color:#D6DDF2;margin-top:16px;max-width:46ch}
+.thero .lede b{color:#F4B12A}
+.thero .hacts{margin-top:26px}
+.thero .bo{color:#fff;border-color:rgba(255,255,255,.55)}
+.thero figure{margin:0;position:relative}
+.thero figure img{width:100%;height:auto;display:block;border-radius:22px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.thero .reveal{position:absolute;left:18px;bottom:24px;background:#C81E6A;color:#fff;font:800 14px/1 var(--ft);padding:9px 13px;border-radius:9px}
+@media (max-width:860px){.thero .w{grid-template-columns:minmax(0,1fr);gap:22px}.thero figure{order:-1;margin:0 -6px}}
+
 
 /* each child: girl or boy, and age from a list */
 .ln .kfs{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:6px}
@@ -1147,6 +1161,19 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
 
 <div class="rwrap"><div class="ribbon" aria-hidden="true"><div class="run" id="ribbon"></div></div></div>
 
+<section class="sec thero" id="heroes">
+  <div class="w">
+    <div>
+      <p class="tk3">Tera inkunga umwana. <mark>Mwinjize mu nkuru.</mark></p>
+      <h2>Sanga Toto Heroes</h2>
+      <p class="lede">Itsinda ry'intwari zikiri nto riraje. Ku itariki ya <b>28 Ukuboza</b>, muri BK Arena, zizagaragazwa bwa mbere, kandi buri mwana aratumiwe kwinjira mu nkuru yazo.</p>
+      <p class="lede">Fata itike yawe, uzabe uhari zigaragazwa.</p>
+      <div class="hacts"><a class="btn bm" href="https://sinc.events/toto-eve-2-3888" target="_blank" rel="noopener">Fata itike yawe</a><a class="btn bo" href="#sponsor">Tera inkunga umwana</a></div>
+    </div>
+    <figure><img src="assets/toto-heroes.webp" srcset="assets/toto-heroes-560.webp 560w, assets/toto-heroes.webp 810w" sizes="(max-width:860px) 100vw, 50vw" width="810" height="804" alt="Toto Heroes, itsinda ry'intwari z'abana b'Abanyarwanda, bahagaze hamwe" loading="lazy"><span class="reveal">Zizagaragazwa · 28 Ukuboza</span></figure>
+  </div>
+</section>
+
 <section class="sec" id="day">
   <div class="w head">
     <div><h2>Umunsi wo guhura n'ejo hazaza</h2><p class="lede">Abana bahura n'abanyamwuga nyabo, bakagerageza imirimo yabo, bagataha bazi icyo bifuza kuzaba.</p></div>
@@ -1213,7 +1240,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
   <div class="w">
     <div class="rhead">
       <div>
-        <span class="kick2">Twuzuze Arena</span>
+        <span class="kick2">Mwinjize mu nkuru</span>
         <h2>Tera inkunga umwana</h2>
         <p class="lede"><b>Aba bana ni abacu.</b> Ntibisaba ko uza kuri uwo munsi kugira ngo uhe umwana umunsi w'ibyishimo atazibagirwa. Buri 30.000 Frw azana muri BK Arena umwana umwe ukeneye umuterankunga, akaguhesha umudari wo gusangiza abandi, maze ugatera umukoro inshuti eshatu, kugeza Arena yuzuye.</p>
       </div>

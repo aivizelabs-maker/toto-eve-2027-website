@@ -1022,6 +1022,20 @@ html.ivon,html.ivon body{overflow:hidden}
 .ivtot b{font-size:19px}
 .ivteaser .lede{margin-top:12px}
 .ivteaser.solo{grid-template-columns:minmax(0,720px)}
+/* Toto Heroes teaser */
+.thero{background:radial-gradient(120% 90% at 80% 20%,#2A3B70 0%,#16224A 55%,#0E1733 100%);color:#fff;overflow:hidden}
+.thero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.thero .tk3{font:800 15px/1.35 var(--ft);color:#fff;margin:0}.thero .tk3 mark{background:#F4B12A;color:#16224A;padding:1px 6px;border-radius:4px}
+.thero h2{color:#fff;font-size:clamp(40px,6vw,68px);line-height:.98;margin:12px 0 0}
+.thero .lede{color:#D6DDF2;margin-top:16px;max-width:46ch}
+.thero .lede b{color:#F4B12A}
+.thero .hacts{margin-top:26px}
+.thero .bo{color:#fff;border-color:rgba(255,255,255,.55)}
+.thero figure{margin:0;position:relative}
+.thero figure img{width:100%;height:auto;display:block;border-radius:22px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.thero .reveal{position:absolute;left:18px;bottom:24px;background:#C81E6A;color:#fff;font:800 14px/1 var(--ft);padding:9px 13px;border-radius:9px}
+@media (max-width:860px){.thero .w{grid-template-columns:minmax(0,1fr);gap:22px}.thero figure{order:-1;margin:0 -6px}}
+
 
 /* each child: girl or boy, and age from a list */
 .ln .kfs{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:6px}
@@ -1147,6 +1161,19 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
 
 <div class="rwrap"><div class="ribbon" aria-hidden="true"><div class="run" id="ribbon"></div></div></div>
 
+<section class="sec thero" id="heroes">
+  <div class="w">
+    <div>
+      <p class="tk3">Sponsor a child. Bring <mark>them into the story.</mark></p>
+      <h2>Join the Toto Heroes</h2>
+      <p class="lede">A team of young heroes is on its way. On <b>28 December</b>, at BK Arena, they are revealed for the very first time, and every child is invited into their story.</p>
+      <p class="lede">Get your pass and be part of the Reveal.</p>
+      <div class="hacts"><a class="btn bm" href="https://sinc.events/toto-eve-2-3888" target="_blank" rel="noopener">Get your pass</a><a class="btn bo" href="#sponsor">Sponsor a child</a></div>
+    </div>
+    <figure><img src="assets/toto-heroes.webp" srcset="assets/toto-heroes-560.webp 560w, assets/toto-heroes.webp 810w" sizes="(max-width:860px) 100vw, 50vw" width="810" height="804" alt="The Toto Heroes, a team of young Rwandan superheroes, standing together" loading="lazy"><span class="reveal">The Reveal · 28 December</span></figure>
+  </div>
+</section>
+
 <section class="sec" id="day">
   <div class="w head">
     <div><h2>A day to meet the future</h2><p class="lede">Children meet real professionals, try their jobs and leave knowing who they want to become.</p></div>
@@ -1213,7 +1240,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
   <div class="w">
     <div class="rhead">
       <div>
-        <span class="kick2">Fill the Arena</span>
+        <span class="kick2">Bring them into the story</span>
         <h2>Sponsor a child</h2>
         <p class="lede"><b>These children are ours.</b> You don't have to come on the day to give a child the day of their life. Every RWF 30,000 brings one child who needs a sponsor to BK Arena, earns you a badge to post, and passes the challenge on to three friends, until the arena is full.</p>
       </div>
