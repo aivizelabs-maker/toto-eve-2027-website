@@ -75,7 +75,7 @@ const CODES = { SCH: 'school', SPN: 'sponsor', FAM: 'family', ORG: 'organisation
 const HEADERS = {
   Groups: ['Reference', 'Registered at', 'Type', 'Name', 'District', 'Sector', 'Contact', 'Role', 'Phone', 'Email', 'Children', 'Adults', 'Support', 'Half (RWF)', 'Leaders',
     'Children on list', 'Children list file', 'List status', 'Language', 'Confirmation email', 'Status', 'Approval email', 'Half status', 'Paid with', 'Transaction ID',
-    'Half confirmed at', 'Thank-you email', 'Giving link sent', 'Notes'],
+    'Half confirmed at', 'Thank-you email', 'Giving link sent', 'Notes', 'Own adults', 'Own transport', 'Vehicles', 'Estimate (RWF)'],
   Pupils: ['Reference', 'School or organisation', 'No.', 'Name', 'Sex', 'Age', 'Class', 'Parent or guardian', 'Parent phone', 'Consent', 'Teacher in charge', 'Medical needs', 'Support needs', 'Notes'],
   Teachers: ['Reference', 'School or organisation', 'Name', 'Phone', 'Role', 'Notes'],
   Sponsors: ['Reference', 'Registered at', 'Level', 'Gift (RWF)', 'Children sponsored', 'Name', 'Company', 'Job title', 'Phone', 'Email', 'TIN', "Sponsors' Wall", 'Coming on the day', 'Adults', 'Children (age)',
@@ -108,7 +108,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-14' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-15' });
 }
 
 function doPost(e) {
@@ -158,7 +158,7 @@ function register_(ss, d) {
   if (tab === 'Groups') {
     // the waitlist (older pages sent schoolName, headName, headPhone and pupilsPlanned: those are read too)
     label = txt_(f.orgName || f.schoolName);
-    const kids = int_(f.kids || f.pupilsPlanned || f.children), half = f.plan === 'half';
+    const kids = int_(f.kids || f.pupilsPlanned || f.children), half = f.plan === 'half', selfPay = f.plan === 'self';
     if (!label) return { ok: false, error: 'Please write the name of your school or group.' };
     if (kids < 1) return { ok: false, error: 'Please write how many children are coming.' };
     if (kids > MAX_GROUP) return { ok: false, error: 'For more than 300 children, please call ' + PHONE + ' and we plan it together.' };
@@ -167,7 +167,10 @@ function register_(ss, d) {
     const o = {
       'Reference': d.ref, 'Registered at': now, 'Type': type, 'Name': label, 'District': f.district, 'Sector': f.sector,
       'Contact': txt_(f.contactName || f.headName), 'Role': f.role, 'Phone': tel_(f.phone || f.headPhone), 'Email': txt_(f.email),
-      'Children': kids, 'Adults': int_(f.nAdults) || leaders.length, 'Support': half ? 'Half: RWF 15,000 per child' : 'Full sponsorship', 'Half (RWF)': half ? kids * GROUP_HALF : 0,
+      'Children': kids, 'Adults': int_(f.nAdults) || leaders.length,
+      'Support': selfPay ? 'Covers own costs' : half ? 'Half: RWF 15,000 per child' : 'Applying for sponsorship', 'Half (RWF)': half ? kids * GROUP_HALF : 0,
+      'Own adults': txt_(f.hasAdults), 'Own transport': txt_(f.transport), 'Vehicles': int_(f.vehicles) || '',
+      'Estimate (RWF)': selfPay ? kids * SEAT_KID + (f.hasAdults === 'No' ? 0 : int_(f.nAdults)) * SEAT_ADULT : 0,
       'Leaders': leaders.map(p => txt_(p.name) + (p.phone ? ' (' + p.phone + ')' : '')).join(', '),
       'Children on list': pupils.length, 'Children list file': saveFile_(d.ref, d.file), 'List status': pupils.length ? 'Received' : 'To send',
       'Language': lang, 'Status': 'Waitlist', 'Half status': half ? 'Awaiting approval' : 'Not needed'
@@ -419,6 +422,7 @@ function posterData_(o) {
 
 /* ---------- schools and groups: approval, their half, the Toto Partner badge ---------- */
 const half_ = o => String(o['Support']).indexOf('Half') === 0;
+const selfPay_ = o => String(o['Support']).indexOf('Covers own') === 0;
 function groupPoster_(o) { return { name: String(o['Name'] || ''), tier: 'partner', kids: Number(o['Children']) || 0, amt: Number(o['Half (RWF)']) || 0 }; }
 function approveGroup_(ss, r) {
   const sh = ss.getSheetByName('Groups'), H = HEADERS.Groups, C = n => H.indexOf(n) + 1;
@@ -711,16 +715,19 @@ const listBtn_ = ref => btn_('Upload the children' + "'" + 's list', SITE_URL + 
 
 function groupMail_(o) {
   const ref = o['Reference'], half = half_(o), n = o['Children'];
-  const rows = [['Group', o['Name']], ['Children', n], ['Adults with them', o['Adults']], ['Support', half ? 'You cover half: ' + rwf_(o['Half (RWF)']) : 'Full sponsorship']];
+  const own = selfPay_(o);
+  const rows = [['Group', o['Name']], ['Children', n], ['Adults with them', o['Own adults'] === 'No' ? 'To discuss' : o['Adults']], ['Own transport', o['Own transport'] === 'No' ? 'We help you plan it' : 'Yes'],
+    ['Costs', own ? 'You cover them: ' + rwf_(o['Estimate (RWF)']) : half ? 'You cover half: ' + rwf_(o['Half (RWF)']) : 'Applying for sponsorship']];
   let extra = '<h3 style="' + H3 + '">What happens next</h3>' + ul_([
     'We review your application and call ' + esc_(first_(o['Contact']) || 'you') + ' on ' + esc_(String(o['Phone']).replace(/^'/, '')) + '.',
-    half ? 'Once approved, your group covers half (RWF 15,000 per child), our sponsors cover the rest, and you earn the Toto Partner badge. You bring your children by your own transport, there and home.'
+    own ? 'Once approved, we send you how to pay ' + rwf_(o['Estimate (RWF)']) + ' (RWF 20,000 per child and RWF 10,000 per adult).'
+      : half ? 'Once approved, your group covers half (RWF 15,000 per child), our sponsors cover the rest, and you earn the Toto Partner badge. You bring your children by your own transport, there and home.'
       : 'Sponsors' + "'" + ' gifts bring children from the waitlist. Once your places are sponsored, your children come at no cost to you.',
     'Every child gets a name wristband at the gate and goes home only with their group.']);
   if (o['List status'] === 'To send') extra += '<p style="margin:16px 0 0">When you are ready, and before 21 December, send us the children' + "'" + 's list: one row per child with name, age, class, a parent' + "'" + 's phone and their consent.</p>' + listBtn_(ref);
   extra += dayBlock_('The day');
-  return { subject: "You're on the Toto Eve 2027 waitlist (" + ref + ')',
-    html: page_("You're on the waitlist", 'Hello ' + esc_(first_(o['Contact'])) + ', thank you. <b>' + esc_(o['Name']) + '</b> has applied to bring ' + kidsTxt_(n) + ' to Toto Eve 2027 at BK Arena.', ref, rows, extra) };
+  return { subject: 'Your application is waiting for approval (' + ref + ')',
+    html: page_('Waiting for approval', 'Hello ' + esc_(first_(o['Contact'])) + ', thank you. <b>' + esc_(o['Name']) + '</b> has applied to bring ' + kidsTxt_(n) + ' to Toto Eve 2027 at BK Arena.', ref, rows, extra) };
 }
 function approvalMail_(o) {
   const ref = o['Reference'], half = half_(o), n = o['Children'], school = o['Type'] === 'School';
@@ -733,12 +740,16 @@ function approvalMail_(o) {
     extra = '<h3 style="' + H3 + '">Your group' + "'" + 's half</h3>' +
       changoBlock_(ref, x.amount, 'Send it on Chango') +
       '<p style="margin:12px 0 0">Once it is in, you earn the Toto Partner badge and a poster to share, and your name joins the Wall of Badges.</p>';
+  } else if (selfPay_(o)) {
+    const ad = o['Own adults'] === 'No' ? 0 : Number(o['Adults']) || 0;
+    extra = '<h3 style="' + H3 + '">Book your tickets</h3><p style="margin:0">Book <b>' + n + ' My Child' + "'" + 's Dream</b>' + (ad ? ' and <b>' + ad + ' Dream Guardian</b>' : '') + ' tickets, and pay with mobile money or a card. Total: <b>' + rwf_(o['Estimate (RWF)']) + '</b>.</p>' + btn_('Book your tickets', SINC_LINK) +
+      '<p style="margin:10px 0 0;font-size:14px;color:#64708A">Paying by bank or invoice instead? Reply to this email.</p>';
   } else extra = '<p style="margin:18px 0 0">We will call you about getting your children to BK Arena.</p>';
   extra += '<h3 style="' + H3 + '">Please bring</h3>' + ul_(bring);
   if (o['List status'] === 'To send') extra += '<p style="margin:16px 0 0">We still need your children' + "'" + 's list, by 21 December.</p>' + listBtn_(ref);
   const rows = DAY_ROWS.concat([['Group', o['Name']], ['Children', n]]).concat(half ? [['Your group' + "'" + 's half', rwf_(o['Half (RWF)'])]] : []);
   return { subject: 'Your places at Toto Eve 2027 are approved (' + ref + ')',
-    html: page_('Your places are approved!', 'Hello ' + esc_(first_(o['Contact'])) + ', good news. ' + (half
+    html: page_('Your places are approved!', 'Hello ' + esc_(first_(o['Contact'])) + ', good news. ' + (selfPay_(o) ? '<b>' + esc_(o['Name']) + '</b> is approved to bring ' + kidsTxt_(n) + ' to Toto Eve 2027.' : half
       ? '<b>' + esc_(o['Name']) + '</b> is approved to bring ' + kidsTxt_(n) + ' to Toto Eve 2027. Your group covers half of each child' + "'" + 's day, and our sponsors cover the rest.'
       : 'Sponsors have covered the places of <b>' + esc_(o['Name']) + '</b>. Your ' + kidsTxt_(n) + ' come to Toto Eve 2027 at no cost to you.'), ref, rows, extra) };
 }
