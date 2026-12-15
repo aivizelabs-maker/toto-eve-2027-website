@@ -1238,7 +1238,6 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
         <p class="lede"><b>Aba bana ni abacu.</b> Ntibisaba ko uza kuri uwo munsi kugira ngo uhe umwana umunsi w'ibyishimo atazibagirwa. Buri 30.000 Frw azana muri BK Arena umwana umwe ukeneye umuterankunga, akaguhesha umudari wo gusangiza abandi, maze ugatera umukoro inshuti eshatu, kugeza Arena yuzuye.</p>
       </div>
     </div>
-    <div class="board" id="board" aria-live="polite"></div>
     <div class="sx">
       <div><svg class="i"><use href="#i-kids"/></svg><h3>Abo utera inkunga</h3><p>Abana bafite imyaka 6 kugeza kuri 15 batabona uko baza ukundi. Baza n'ishuri ryabo cyangwa ikigo babarizwamo, baturutse i Kigali no mu Rwanda hose, bitaweho n'abarimu cyangwa abayobozi babo.</p></div>
       <div><svg class="i"><use href="#i-ticket"/></svg><h3>Icyo 30.000 Frw yishyura</h3><p>Umunsi wose w'umwana umwe: urugendo rwa bisi ajya kandi ataha, ifunguro rya saa sita, ibyo kurya byoroheje n'amazi, Umudugudu w'Imyuga na Pasiporo ye ya 2050.</p></div>
@@ -2031,7 +2030,7 @@ function board(){
 setInterval(()=>{if(FX.on&&!document.hidden&&WALL().length>1)latest(true)},6000);
 /* social-proof pop-ups: the newest badges, one at a time, while the visitor reads the rest of the page */
 const SP={n:0,stop:false};try{SP.stop=sessionStorage.getItem("totoSpOff")==="1"}catch(x){}
-function toast(w,fresh){if(SP.stop&&!fresh)return;$$(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");
+function toast(w,fresh){return;/* live pop-ups switched off */if(SP.stop&&!fresh)return;$$(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");
  t.innerHTML=`${pavH(w)}<div><b class="tn"></b> <span class="tt"></span><small><a href="#board">Twuzuze Arena irakomeje</a>${w.at&&!fresh?" · "+esc(ago(w.at)):""}</small></div><button type="button" class="x" aria-label="Hisha ubu butumwa">&times;</button>`;
  t.querySelector(".tn").textContent=whoN(w);t.querySelector(".tt").textContent=`${fresh?"amaze kubona":"yabonye"} ${tierOf(w).name}`;
  t.querySelector(".x").onclick=()=>{SP.stop=true;try{sessionStorage.setItem("totoSpOff","1")}catch(x){}t.remove()};

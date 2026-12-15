@@ -1238,7 +1238,6 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
         <p class="lede"><b>These children are ours.</b> You don't have to come on the day to give a child the day of their life. Every RWF 30,000 brings one child who needs a sponsor to BK Arena, earns you a badge to post, and passes the challenge on to three friends, until the arena is full.</p>
       </div>
     </div>
-    <div class="board" id="board" aria-live="polite"></div>
     <div class="sx">
       <div><svg class="i"><use href="#i-kids"/></svg><h3>Who you sponsor</h3><p>Children aged 6 to 15 who could not come otherwise. They come with their school or community centre, from Kigali and across Rwanda, with their teachers or leaders looking after them.</p></div>
       <div><svg class="i"><use href="#i-ticket"/></svg><h3>What RWF 30,000 pays for</h3><p>One child's whole day: the bus there and home, lunch, a snack and water, the Career Village and their Passport to 2050.</p></div>
@@ -2029,7 +2028,7 @@ function board(){
 setInterval(()=>{if(FX.on&&!document.hidden&&WALL().length>1)latest(true)},6000);
 /* social-proof pop-ups: the newest badges, one at a time, while the visitor reads the rest of the page */
 const SP={n:0,stop:false};try{SP.stop=sessionStorage.getItem("totoSpOff")==="1"}catch(x){}
-function toast(w,fresh){if(SP.stop&&!fresh)return;$$(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");
+function toast(w,fresh){return;/* live pop-ups switched off */if(SP.stop&&!fresh)return;$$(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");
  t.innerHTML=`${pavH(w)}<div><b class="tn"></b> <span class="tt"></span><small><a href="#board">Fill the Arena is live</a>${w.at&&!fresh?" · "+esc(ago(w.at)):""}</small></div><button type="button" class="x" aria-label="Hide these pop-ups">&times;</button>`;
  t.querySelector(".tn").textContent=whoN(w);t.querySelector(".tt").textContent=`${fresh?"just earned":"earned"} ${tierOf(w).name}`;
  t.querySelector(".x").onclick=()=>{SP.stop=true;try{sessionStorage.setItem("totoSpOff","1")}catch(x){}t.remove()};
