@@ -57,8 +57,8 @@ const TIERS = {
   busload: { name: 'Toto Busload', amount: 1000000, a: 0, c: 0, wall: 1 }
 };
 const PARTNER = 'Toto Partner';   // the badge of a school or group that covers half
-const SEAT_KID = 20000, SEAT_ADULT = 10000, FAMILY_MAX = 10;   // families: per child, and the parent or guardian with them
-const CHILD_DAY = 30000, GROUP_HALF = 15000, MAX_GROUP = 300, MAX_GIFT = 1000000000;
+const SEAT_KID = 10000, SEAT_ADULT = 0, FAMILY_MAX = 10;   // families: per child, and the parent or guardian with them
+const CHILD_DAY = 10000, GROUP_HALF = 15000, MAX_GROUP = 300, MAX_GIFT = 1000000000;
 function levelFor_(a) { let k = ''; Object.keys(TIERS).forEach(x => { if (Number(a) >= TIERS[x].amount) k = x; }); return k; }
 // what a gift does, in words (the same wording as the website)
 function giftTxt_(n) { n = Number(n) || 0; return n >= 1 ? 'brings ' + kidsTxt_(n) + ' to Toto Eve' : 'helps bring a child to Toto Eve'; }
@@ -108,7 +108,7 @@ function doGet(e) {
   if (p.action === 'poster') return json_(poster_(p));
   if (p.action === 'stats') return json_(stats_());
   if (p.action === 'cheer') return json_(cheer_());
-  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-15' });
+  return json_({ ok: true, message: 'Toto Eve 2027 registration receiver is running.', version: '2026-12-22' });
 }
 
 function doPost(e) {
@@ -707,7 +707,7 @@ function sendWaitingEmails() {
 }
 
 /* ---------- email texts ---------- */
-const DAY_ROWS = [['Date', 'Monday 28 December 2026'], ['Time', '9:00 to 16:00'], ['Place', 'BK Arena, Remera, Kigali']];
+const DAY_ROWS = [['Date', 'Monday 28 December 2026'], ['Time', '12:00 to 16:00 (arrive before 12:00)'], ['Place', 'BK Arena, Remera, Kigali']];
 const H3 = 'font-family:Arial,sans-serif;font-size:17px;color:#15284B;margin:22px 0 8px';
 const ul_ = items => '<ul style="margin:0;padding-left:20px">' + items.map(x => '<li style="margin:0 0 6px">' + x + '</li>').join('') + '</ul>';
 const dayBlock_ = title => '<h3 style="' + H3 + '">' + title + '</h3>' + DAY_ROWS.map(r => '<p style="margin:0">' + esc_(r[0]) + ': <b>' + esc_(r[1]) + '</b></p>').join('');
@@ -720,7 +720,7 @@ function groupMail_(o) {
     ['Costs', own ? 'You cover them: ' + rwf_(o['Estimate (RWF)']) : half ? 'You cover half: ' + rwf_(o['Half (RWF)']) : 'Applying for sponsorship']];
   let extra = '<h3 style="' + H3 + '">What happens next</h3>' + ul_([
     'We review your application and call ' + esc_(first_(o['Contact']) || 'you') + ' on ' + esc_(String(o['Phone']).replace(/^'/, '')) + '.',
-    own ? 'Once approved, we send you how to pay ' + rwf_(o['Estimate (RWF)']) + ' (RWF 20,000 per child and RWF 10,000 per adult).'
+    own ? 'Once approved, we send you how to pay ' + rwf_(o['Estimate (RWF)']) + ' (RWF 10,000 per child; teachers come free).'
       : half ? 'Once approved, your group covers half (RWF 15,000 per child), our sponsors cover the rest, and you earn the Toto Partner badge. You bring your children by your own transport, there and home.'
       : 'Sponsors' + "'" + ' gifts bring children from the waitlist. Once your places are sponsored, your children come at no cost to you.',
     'Every child gets a name wristband at the gate and goes home only with their group.']);
@@ -741,8 +741,7 @@ function approvalMail_(o) {
       changoBlock_(ref, x.amount, 'Send it on Chango') +
       '<p style="margin:12px 0 0">Once it is in, you earn the Toto Partner badge and a poster to share, and your name joins the Wall of Badges.</p>';
   } else if (selfPay_(o)) {
-    const ad = o['Own adults'] === 'No' ? 0 : Number(o['Adults']) || 0;
-    extra = '<h3 style="' + H3 + '">Book your tickets</h3><p style="margin:0">Book <b>' + n + ' My Child' + "'" + 's Dream</b>' + (ad ? ' and <b>' + ad + ' Dream Guardian</b>' : '') + ' tickets, and pay with mobile money or a card. Total: <b>' + rwf_(o['Estimate (RWF)']) + '</b>.</p>' + btn_('Book your tickets', SINC_LINK) +
+    extra = '<h3 style="' + H3 + '">Book your tickets</h3><p style="margin:0">Book <b>' + n + ' children' + "'" + 's seats</b> (RWF 10,000 each; teachers come free), and pay with mobile money or a card. Total: <b>' + rwf_(o['Estimate (RWF)']) + '</b>.</p>' + btn_('Book your tickets', SINC_LINK) +
       '<p style="margin:10px 0 0;font-size:14px;color:#64708A">Paying by bank or invoice instead? Reply to this email.</p>';
   } else extra = '<p style="margin:18px 0 0">We will call you about getting your children to BK Arena.</p>';
   extra += '<h3 style="' + H3 + '">Please bring</h3>' + ul_(bring);
@@ -775,7 +774,7 @@ function parentMail_(o) {
 }
 function seatsRows_(o) {
   const rows = DAY_ROWS.concat([['Parent or guardian', o['Parent or guardian']], ['Children', String(o['Children (sex, age)']).split('; ').map(x => x.replace(/(\d+)$/, '$1 years')).join('; ')]]);
-  rows.push(['Your seat', rwf_(SEAT_ADULT)], [kidsTxt_(o['Children']), rwf_(Number(o['Children']) * SEAT_KID)]);
+  rows.push(['Your seat', SEAT_ADULT ? rwf_(SEAT_ADULT) : 'Free'], [kidsTxt_(o['Children']), rwf_(Number(o['Children']) * SEAT_KID)]);
   if (Number(o['Sponsored seats'])) rows.push(['Sponsored seats (' + o['Sponsored seats'] + ')', rwf_(Number(o['Sponsored seats']) * CHILD_DAY)]);
   rows.push(['Total', rwf_(o['Total (RWF)'])]);
   return rows;
@@ -790,7 +789,7 @@ function seatsMail_(o) {
 function seatsPaidMail_(o) {
   return { subject: 'Payment confirmed: see you at Toto Eve 2027 (' + o['Reference'] + ')',
     html: page_('See you at BK Arena, ' + first_(o['Parent or guardian']) + '!', 'Your payment is in, and your seats are confirmed.' + (o['Badge'] ? ' Thank you for the sponsored seats: you earned the <b>' + esc_(o['Badge']) + '</b> badge, and your name is on the Wall of Badges.' : ''), o['Reference'],
-      seatsRows_(o), '<p style="margin:16px 0 0">Show this email or your reference at the gate. Doors open at 9:00.</p>') };
+      seatsRows_(o), '<p style="margin:16px 0 0">Show this email or your reference at the gate. Please arrive before 12:00.</p>') };
 }
 function volunteerMail_(o) {
   return { subject: 'Thank you for applying to volunteer (' + o['Reference'] + ')',

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toto Eve 2027</title>
 <meta name="claude:search" content="The website of a children's day at an indoor arena in Kigali, with the day's programme, a passport of careers, a photo wall and registration for families, schools and groups. Its sponsorship section is a community challenge: visitors pick one of three badges or give any amount, post their badge poster and tag three friends to go next, while schools and groups join a waitlist. Also known as an event landing page, donation drive or sponsor-a-child page.">
-<meta name="description" content="A day just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026. Register your child (RWF 20,000 per child, RWF 10,000 for the parent who comes with them), bring your school or group, or sponsor a child and earn a badge.">
+<meta name="description" content="An afternoon just for children aged 6 to 15 at BK Arena, Kigali, on Monday 28 December 2026, 12:00 to 16:00. RWF 10,000 per child, and the parent or teacher who comes along is free. Book on www.cirq360.com or dial *669*3888#.">
 <meta name="theme-color" content="#0B1530">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -957,6 +957,11 @@ footer .w.fbase{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8p
 .ivteaser{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .ivbig{margin-top:26px;min-height:58px;padding:14px 34px;font-size:18px}
 .reg .salt{text-align:left;margin-top:18px}
+/* USSD code under the booking button */
+.ussd{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15.5px;color:var(--muted)}
+.ussd b{font:800 22px/1 var(--ft);color:var(--navy,#15284B);letter-spacing:.02em;background:#FFF1D2;border-radius:10px;padding:9px 14px}
+.closes{margin-top:10px;font-weight:700;color:var(--mag,#C81E6A);font-size:15px}
+
 .ivmini{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:0;cursor:pointer;padding:36px 34px;border-radius:26px;color:#C9D3E8;font:inherit;background:linear-gradient(160deg,#1D3366,#0E1A3C);box-shadow:0 30px 60px -30px rgba(11,21,48,.75),inset 0 0 0 1.5px rgba(244,177,42,.6),inset 0 0 0 10px #13234A,inset 0 0 0 11px rgba(244,177,42,.25);transform:rotate(2deg);transition:transform .4s var(--ease)}
 .ivmini:hover,.ivmini:focus-visible{transform:rotate(0) translateY(-4px)}
 .ivmini img{width:100px;height:auto;margin:12px 0 4px}
@@ -1152,7 +1157,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
 
 <div class="facts">
   <div class="w">
-    <div class="fact"><svg class="i"><use href="#i-cal"/></svg><div>Monday 28 December<small>9:00 to 16:00</small></div></div>
+    <div class="fact"><svg class="i"><use href="#i-cal"/></svg><div>Monday 28 December<small>12:00 to 16:00</small></div></div>
     <div class="fact"><svg class="i"><use href="#i-pin"/></svg><div>BK Arena, Kigali<small>Remera, next to Amahoro Stadium</small></div></div>
     <div class="fact"><svg class="i"><use href="#i-kids"/></svg><div>Children aged 6 to 15<small>With a parent, or their school or group</small></div></div>
     <div class="count" id="count" aria-live="polite"><div><b id="cd">–</b><small>days</small></div><div><b id="ch">–</b><small>hours</small></div><div><b id="cm">–</b><small>min</small></div></div>
@@ -1174,20 +1179,19 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
 
 <section class="sec" id="day">
   <div class="w head">
-    <div><h2>A day to meet the future</h2><p class="lede">Children meet real professionals, try their jobs and leave knowing who they want to become.</p></div>
+    <div><h2>An afternoon to meet the future</h2><p class="lede">Children meet real professionals, try their jobs and leave knowing who they want to become.</p></div>
     <div class="ctrl"><button id="sPrev" aria-label="Previous"><svg class="i"><use href="#i-left"/></svg></button><button id="sNext" aria-label="Next"><svg class="i"><use href="#i-right"/></svg></button></div>
   </div>
   <div class="slider" id="slider" tabindex="0" aria-label="What happens on the day">
     <figure class="card"><img src="assets/career-village-3d.jpg" alt="3D drawing of the Career Village inside BK Arena" loading="lazy"><span class="tag">New this year</span><figcaption><h3>Career Village</h3><p>Doctors, pilots, engineers, coders and artists, each at their own desk.</p></figcaption></figure>
-    <figure class="card"><img src="assets/past-facepaint.jpg" alt="A boy with face paint at a past Toto Eve" loading="lazy"><figcaption><h3>Passport to 2050</h3><p>A stamp at every job you try.</p></figcaption></figure>
-    <figure class="card"><img src="assets/past-stage.jpg" alt="A singer on stage in front of children" loading="lazy"><figcaption><h3>The Reveal and the shows</h3><p>The Toto Heroes, artists and role models on the big stage.</p></figcaption></figure>
-    <figure class="card"><img src="assets/past-stand.jpg" alt="Children in school uniform clapping in the stands" loading="lazy"><figcaption><h3>The Dream Wall</h3><p>Write your dream for 2050 and sign it.</p></figcaption></figure>
-    <figure class="card plain"><span class="big">5,000</span><h3>Lunch for everyone</h3><p>Every child gets lunch, a snack and water.</p></figure>
+    <figure class="card"><img src="assets/past-facepaint.jpg" alt="A boy with face paint at a past Toto Eve" loading="lazy"><figcaption><h3>Passport to 2050</h3><p>A stamp for every career, and their own dream written down.</p></figcaption></figure>
+    <figure class="card"><img src="assets/past-stage.jpg" alt="A singer on stage in front of children" loading="lazy"><figcaption><h3>Role models</h3><p>Entertainment, the Toto Heroes and short talks from people children look up to.</p></figcaption></figure>
+    <figure class="card"><img src="assets/past-stand.jpg" alt="Children in school uniform clapping in the stands" loading="lazy"><figcaption><h3>Snacks and drinks</h3><p>Light refreshments through the afternoon.</p></figcaption></figure>
   </div>
   <div class="bar" aria-hidden="true"><i id="sBar"></i></div>
   <div class="w">
-    <ol class="times" aria-label="Timetable"><li><b>07:30</b><span>Meet at school</span></li><li><b>08:15</b><span>Buses leave</span></li><li><b>09:00</b><span>Doors open</span></li><li><b>09:30</b><span>Career Village</span></li><li><b>12:00</b><span>Lunch together</span></li><li><b>13:00</b><span>Shows and Dream Wall</span></li><li><b>16:00</b><span>Home, safe</span></li></ol>
-    <div class="safe"><div><svg class="i"><use href="#i-list"/></svg>Every child is registered</div><div><svg class="i"><use href="#i-ucheck"/></svg>Children leave only with their adult</div><div><svg class="i"><use href="#i-plus"/></svg>Medics on site all day</div><div><svg class="i"><use href="#i-shield"/></svg>Child protection rules for every staff member</div></div>
+    <ol class="times" aria-label="Timetable"><li><b>11:00</b><span>Arrive and check in</span></li><li><b>12:00</b><span>The afternoon begins</span></li><li><b>12:00</b><span>Career Village and Passport to 2050</span></li><li><b>14:00</b><span>Role models and shows</span></li><li><b>16:00</b><span>Home, safe</span></li></ol>
+    <div class="safe"><div><svg class="i"><use href="#i-list"/></svg>Every child registered, with a QR pass and wristband</div><div><svg class="i"><use href="#i-ucheck"/></svg>Children leave only with their adult</div><div><svg class="i"><use href="#i-plus"/></svg>Protocol team and medics on site</div><div><svg class="i"><use href="#i-shield"/></svg>Child protection rules for every staff member</div></div>
   </div>
 </section>
 
@@ -1195,13 +1199,15 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
   <div class="w ivteaser solo">
     <div class="ivtx">
       <h2>Register</h2>
-      <p class="lede">Each ticket covers the whole day: careers, shows and lunch.</p>
+      <p class="lede">One seat covers the whole afternoon: careers, role models, snacks and drinks.</p>
       <div class="tix" aria-label="Tickets">
-        <div class="tk"><div><b>My Child's Dream</b><small>One per child, aged 6 to 15</small></div><span>RWF 20,000</span></div>
-        <div class="tk"><div><b>Dream Guardian</b><small>For the parent who comes along</small></div><span>RWF 10,000</span></div>
-        <p class="tkx">One parent and two children: <b>RWF 50,000</b>. Add a <b>Toto Friend</b> ticket (RWF 30,000) to bring a child who can't afford it.</p>
+        <div class="tk"><div><b>Child's seat</b><small>One per child, aged 6 to 15</small></div><span>RWF 10,000</span></div>
+        <div class="tk"><div><b>Parent or teacher</b><small>The adult who comes along</small></div><span>Free</span></div>
+        <p class="tkx">One parent and two children: <b>RWF 20,000</b>. Add a <b>Toto Friend</b> (RWF 30,000) to bring three children who can't afford it.</p>
       </div>
       <a class="btn bm ivbig" href="https://sinc.events/toto-eve-2-3888" target="_blank" rel="noopener">Book your tickets</a>
+      <p class="ussd">No internet? Dial <b>*669*3888#</b></p>
+      <p class="closes">Few seats remain. Registration closes on 23 December.</p>
       <p class="salt">Mobile money or card. School or group? <a class="lnk" href="#groups">Apply here</a>.<span aria-hidden="true"> · </span><button type="button" class="lnk" data-g="guest">Invited as a guest?</button></p>
     </div>
   </div>
@@ -1215,12 +1221,12 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     <div class="ghero">
       <div>
         <h2>Bring your school or group</h2>
-        <p class="lede">For schools, NGOs, churches, youth centres and communities.</p>
+        <p class="lede">For schools, NGOs, churches, youth centres and communities. RWF 10,000 per child, teachers come free, and your school becomes a Toto Partner.</p>
       </div>
       <ol class="gflow" aria-label="How it works">
-        <li><b>Apply</b><span>5 minutes. Pay yourselves or ask for sponsorship.</span></li>
+        <li><b>Apply</b><span>5 minutes. Children in need can be put forward for a sponsored seat.</span></li>
         <li><b>We approve</b><span>We call you within two working days.</span></li>
-        <li><b>Send your list</b><span>Fill our template and upload it.</span></li>
+        <li><b>Send your list</b><span>Name, class, age, girl or boy and a parent's phone, by 23 December.</span></li>
       </ol>
     </div>
     <div class="gstart" id="gStart"><button type="button" class="btn bm" data-grp="1">Start your application</button><a class="btn bg" href="assets/children-list-template.xlsx" download="Toto Eve 2027 - children list.xlsx">Download the list template</a><p>Stuck? Call or WhatsApp <a href="https://wa.me/250789870584" target="_blank" rel="noopener">+250 789 870 584</a> and we'll fill it in with you.</p></div>
@@ -1237,12 +1243,12 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
       <div>
         <span class="kick2">Bring them into the story</span>
         <h2>Sponsor a child</h2>
-        <p class="lede"><b>These children are ours.</b> RWF 30,000 gives a child who can't afford it the whole day. You don't need to come yourself.</p>
+        <p class="lede"><b>These children are ours.</b> RWF 10,000 gives a child who can't afford it a seat. You don't need to come yourself.</p>
       </div>
     </div>
     <div class="sx">
       <div><svg class="i"><use href="#i-kids"/></svg><h3>Who you sponsor</h3><p>Children aged 6 to 15 who couldn't come otherwise, with their school or community centre.</p></div>
-      <div><svg class="i"><use href="#i-ticket"/></svg><h3>What RWF 30,000 pays for</h3><p>One child's bus, lunch and every activity.</p></div>
+      <div><svg class="i"><use href="#i-ticket"/></svg><h3>What RWF 10,000 pays for</h3><p>One child's seat: every activity, snacks and drinks.</p></div>
       <div><svg class="i"><use href="#i-heart"/></svg><h3>What you get</h3><p>A badge to post, a thank-you certificate and photos from the day.</p></div>
     </div>
     <ol class="chal" id="chal" aria-label="How the challenge works">
@@ -1297,7 +1303,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
 <footer>
   <div class="w fgrid">
     <div class="flogo"><div><img src="assets/toto-white.png" alt="Toto" width="302" height="160"><img src="assets/casmir-white.png" alt="Casmir Foundation" width="355" height="120"></div><p>Play Today, Dream 2050. A Casmir Foundation programme for Rwandan children aged 6 to 15.</p></div>
-    <div><h4>Toto Eve 2027</h4><p>Monday 28 December 2026<br>9:00 to 16:00<br>BK Arena, Remera, Kigali</p></div>
+    <div><h4>Toto Eve 2027</h4><p>Monday 28 December 2026<br>12:00 to 16:00<br>BK Arena, Remera, Kigali</p></div>
     <div><h4>Contact</h4><p><a href="tel:+250789870584">+250 789 870 584</a><br><a href="mailto:info@casmirfoundation.org">info@casmirfoundation.org</a></p></div>
     <div><h4>On this page</h4><p><a href="#day">The day</a><br><a href="#register">Register</a><br><a href="#groups">Schools and groups</a><br><a href="#sponsor">Sponsor a child</a><br><a href="volunteer.html">Volunteer</a><br><a href="#faq">Questions</a></p></div>
   </div>
@@ -1359,8 +1365,8 @@ mb.onclick=()=>setMenu(!dr.classList.contains("open"));dr.addEventListener("clic
 const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 ["day","register","groups","sponsor","faq"].forEach(id=>navIO.observe(document.getElementById(id)));
 
-/* countdown to 28 Dec 2026, 9:00 Kigali (UTC+2) */
-const T=Date.UTC(2026,11,28,7,0);
+/* countdown to 28 Dec 2026, 12:00 Kigali (UTC+2) */
+const T=Date.UTC(2026,11,28,10,0);
 const tick=()=>{const d=T-Date.now();if(d<=0){$("#count").innerHTML='<div style="flex:1"><b>Today</b><small>Toto Eve is on</small></div>';return}
  $("#cd").textContent=Math.floor(d/864e5);$("#ch").textContent=Math.floor(d/36e5)%24;$("#cm").textContent=String(Math.floor(d/6e4)%60).padStart(2,"0")};
 tick();setInterval(tick,20000);
@@ -1390,17 +1396,17 @@ const bookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){
 /* ---------------- registration ---------------- */
 const DISTRICTS=["Gasabo","Kicukiro","Nyarugenge","Bugesera","Gatsibo","Kayonza","Kirehe","Ngoma","Nyagatare","Rwamagana","Burera","Gakenke","Gicumbi","Musanze","Rulindo","Gisagara","Huye","Kamonyi","Muhanga","Nyamagabe","Nyanza","Nyaruguru","Ruhango","Karongi","Ngororero","Nyabihu","Nyamasheke","Rubavu","Rusizi","Rutsiro"];
 /* sponsorship levels: same amounts and thank-yous as the printed sheet */
-const CHILD=30000;
+const CHILD=10000;
 const TIERS={
- friend:{name:"Toto Friend",sinc:"TOTO FRIEND",rw:"Inshuti",amt:30000,kids:1,a:0,c:0,g:1,chip:"Brings 1 child",what:"For you or your family.",quick:[1],perks:[],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"heart"}},
- hero:{name:"Toto Hero",sinc:"TOTO HERO",rw:"Intwari",amt:100000,kids:3,a:0,c:0,g:1,chip:"Brings 3 children",what:"For friends and teams.",quick:[3],perks:[],col:"#2F6FDB",ink:"#fff",cl:"#E3EEFF",cd:"#1D4FA8",m:{c:"#2F6FDB",d:"#1D4FA8",ink:"#fff",face:"#fff",ico:"#2F6FDB",icon:"heart"}},
- champion:{name:"Toto Champion",sinc:"TOTO CHAMPION",rw:"Indashyikirwa",amt:300000,kids:10,a:0,c:0,g:1,wall:1,chip:"Brings 10 children",what:"For companies and big groups.",quick:[10],perks:["Your name on the Sponsors' Wall at BK Arena"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
- busload:{name:"Toto Busload",sinc:"TOTO BUSLOAD",rw:"Bisi yuzuye",amt:1000000,kids:33,a:0,c:0,g:1,wall:1,chip:"Brings a busload of children",what:"About 33 children, transport included.",quick:[33],perks:["Your name on the bus and the Sponsors' Wall","Thanked from the stage"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
+ friend:{name:"Toto Friend",sinc:"TOTO FRIEND",rw:"Inshuti",amt:30000,kids:3,a:0,c:0,g:1,chip:"Brings 3 children",what:"For you or your family.",quick:[3],perks:[],col:"#C81E6A",ink:"#fff",cl:"#FFE6F0",cd:"#A3124F",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"heart"}},
+ hero:{name:"Toto Hero",sinc:"TOTO HERO",rw:"Intwari",amt:100000,kids:10,a:0,c:0,g:1,chip:"Brings 10 children",what:"For friends and teams.",quick:[10],perks:[],col:"#2F6FDB",ink:"#fff",cl:"#E3EEFF",cd:"#1D4FA8",m:{c:"#2F6FDB",d:"#1D4FA8",ink:"#fff",face:"#fff",ico:"#2F6FDB",icon:"heart"}},
+ champion:{name:"Toto Champion",sinc:"TOTO CHAMPION",rw:"Indashyikirwa",amt:300000,kids:30,a:0,c:0,g:1,wall:1,chip:"Brings 30 children",what:"For companies and big groups.",quick:[30],perks:["Your name on the Sponsors' Wall at BK Arena"],col:"#F4B12A",ink:"#15284B",cl:"#FFF1D2",cd:"#7A5200",m:{c:"#F4B12A",d:"#C98A0B",ink:"#15284B",face:"#15284B",ico:"#F4B12A",icon:"trophy"}},
+ busload:{name:"Toto Busload",sinc:"TOTO BUSLOAD",rw:"Bisi yuzuye",amt:1000000,kids:100,a:0,c:0,g:1,wall:1,chip:"Brings 100 children",what:"A whole block of seats in the arena.",quick:[100],perks:["Your name on the Sponsors' Wall at BK Arena","Thanked from the stage"],col:"#15284B",ink:"#fff",cl:"#E3EAF7",cd:"#15284B",m:{c:"#15284B",d:"#081026",ink:"#F4B12A",face:"#F4B12A",ico:"#15284B",icon:"crown",rim:"#F4B12A"}},
  partner:{name:"Toto Partner",rw:"Umufatanyabikorwa",amt:15000,kids:1,a:0,c:0,g:3,chip:"Covers half of each child's day",what:"For a school or group that covers half of each child's day.",perks:["Your group's badge poster to post","Photos from the day"],col:"#6A3FD0",ink:"#fff",cl:"#EEE8FF",cd:"#4F2BA8",m:{c:"#7C55E0",d:"#4F2BA8",ink:"#fff",face:"#fff",ico:"#6A3FD0",icon:"school"}}};
 const LEVELS=Object.keys(TIERS).filter(k=>TIERS[k].g<3);
 const BEYOND={name:"Any amount",m:{c:"#C81E6A",d:"#8F0F48",ink:"#fff",face:"#fff",ico:"#C81E6A",icon:"plus"}};
 const GIFT={name:"Your gift",amt:0,kids:0,a:0,c:0,g:-1,col:"#C81E6A",ink:"#fff",perks:[],m:BEYOND.m};
-const TGROUPS=[null,["Pick your badge","Every RWF 30,000 brings a child who needs a sponsor, and your badge rises with every child. Any amount counts too."]];
+const TGROUPS=[null,["Pick your badge","Every RWF 10,000 brings a child who needs a sponsor, and your badge rises with every child. Any amount counts too."]];
 const GROUPS={school:{code:"SCH"},sponsor:{code:"SPN"},organisation:{code:"ORG"},guest:{code:"VIP"},family:{code:"SPN"}};
 /* parents register their own children: RWF 30,000 each, the parent comes as guardian, and each payment also brings a child who needs a sponsor.
    Saved like a sponsorship that comes on the day (group "sponsor", fields.path "Registration"), so the Sheet and Chango work as they are. */
@@ -1434,7 +1440,7 @@ function captionFor(d){
  if(d.tier==="partner")return `${String(d.name||"").trim()||"Our school"} is bringing ${kidsTxt(+d.kids||1)} to Toto Eve 2027, and we just earned the Toto Partner badge! For the first time, BK Arena opens its doors to a day just for children.\n\nWe challenge (tag 3 schools or groups here) to bring their children too, or to sponsor a child.\n${CONFIG.site}\n#FillTheArena #TotoEve2027`;
  const t=TIERS[d.tier],n=+d.kids||0,a=+d.amt||(t?t.amt:0);
  return `${t?`I just earned my ${t.name} badge for Toto Eve 2027!`:"I just gave to Toto Eve 2027!"} My gift ${giftTxt(n,a)}. For the first time, BK Arena opens its doors to a day just for children, and we are filling it together.\n\nI challenge you, (tag 3 friends here), to earn your badge in the next 48 hours. Every gift counts, and badges start at RWF 30,000.\n${CONFIG.site}\n#FillTheArena #TotoEve2027`}
-const waitCap=()=>`${String(W.f.orgName||"").trim()||"Our school"} has applied to bring ${kidsTxt(gKids()||1)} to Toto Eve 2027, a day just for children at BK Arena on 28 December. Sponsors make it possible: every RWF 30,000 brings a child who could not come otherwise. Earn your badge and help fill the arena:\n${CONFIG.site}\n#FillTheArena #TotoEve2027`;
+const waitCap=()=>`${String(W.f.orgName||"").trim()||"Our school"} has applied to bring ${kidsTxt(gKids()||1)} to Toto Eve 2027, a day just for children at BK Arena on 28 December. Sponsors make it possible: every RWF 10,000 brings a child who could not come otherwise. Earn your badge and help fill the arena:\n${CONFIG.site}\n#FillTheArena #TotoEve2027`;
 const first=v=>String(v||"").trim().split(/\s+/)[0]||"";
 const minCarers=()=>Math.max(2,Math.ceil((+W.f[W.g==="school"?"pupilsPlanned":"children"]||1)/10));
 const YES="Yes, I'd like to come",NO="No, I'm only sponsoring",YESCO="Yes, they'll come",NOCO="No, we're only sponsoring";
@@ -1475,24 +1481,24 @@ const PERSON=[
  {t:"About you",h:()=>bk(amount())?"Your name goes on your badge poster. Then you donate.":"We send your thank-you to this email. Then you donate.",go:()=>`Continue to donate ${fmt(amount())}`,
   v:()=>tsum()+inp("fullName","Your full name",{ac:"name"})+`<div class="two">${inp("phone","Phone number",{t:"tel"})}${inp("email","Email",{t:"email"})}</div>`+(tier().wall?inp("wall","Name for the Sponsors' Wall",{opt:1,ph:"Your family, team or company"}):"")+ticks([DATA]),
   c:()=>{const E={};req(["fullName","phone","email"],E);chkTel("phone",E);chkMail("email",E);chkTicks(["c_data"],E);return E}}];
-const AMOUNT={t:"How much would you like to give?",h:"Any amount, big or small. Every RWF 30,000 brings one child, and from RWF 30,000 you earn a badge that rises with your gift.",
+const AMOUNT={t:"How much would you like to give?",h:"Any amount, big or small. Every RWF 10,000 brings one child, and from RWF 30,000 you earn a badge that rises with your gift.",
  v:()=>`<div class="fld${W.err.amt?" bad":""}"><label for="f_amt">Your gift in RWF</label><input class="in" id="f_amt" data-f="amt" inputmode="numeric" autocomplete="off" value="${esc(W.f.amt||"")}" placeholder="For example: 20,000">${e("amt")}</div><div class="chips quick" role="group" aria-label="Quick amounts">${[5000,10000,20000,50000,100000,500000].map(v=>`<button type="button" data-amt="${v}" aria-pressed="${amtIn()===v}">${fmt(v)}</button>`).join("")}</div><div class="amtres" id="amtRes">${amtRes()}</div>`,
  c:()=>{const E={};if(amtIn()<1)E.amt="Write the amount you would like to give.";return E}};
 function amtRes(){const a=amtIn(),f=TIERS.friend;if(a<1)return `<div><b>Write your amount</b><small>Any amount helps. Badges start at ${fmt(f.amt)}.</small></div>`;
  const k=levelFor(a);if(!k)return `<canvas data-medal="beyond" aria-hidden="true"></canvas><div><b>Thank you!</b><small>Your gift helps bring a child to Toto Eve. ${fmt(f.amt-a)} more brings a whole child and earns you the ${esc(f.name)} badge.</small></div>`;
  const t=TIERS[k],next=LEVELS.map(x=>TIERS[x]).find(x=>x.amt>a);
- return `<canvas data-medal="${k}" aria-hidden="true"></canvas><div><b>${esc(t.name)} badge</b><small>${esc(cap1(giftTxt(Math.floor(a/30000),a)))}.${next?` ${fmt(next.amt-a)} more makes you a ${esc(next.name)}.`:" The highest badge there is. Thank you!"}</small></div>`}
-const KIDS={t:"How many children will you sponsor?",h:"Every RWF 30,000 brings one child who needs a sponsor for the whole day. Your badge rises with every child.",
+ return `<canvas data-medal="${k}" aria-hidden="true"></canvas><div><b>${esc(t.name)} badge</b><small>${esc(cap1(giftTxt(Math.floor(a/CHILD),a)))}.${next?` ${fmt(next.amt-a)} more makes you a ${esc(next.name)}.`:" The highest badge there is. Thank you!"}</small></div>`}
+const KIDS={t:"How many children will you sponsor?",h:"Every RWF 10,000 brings one child who needs a sponsor. Your badge rises with every child.",
  v:()=>{const q=(TIERS[W.f.tier]||TIERS.friend).quick;return num("n","Children",{ph:"For example: 2"})+`<div class="chips quick" role="group" aria-label="Quick numbers">${q.map(v=>`<button type="button" data-kn="${v}" aria-pressed="${nIn()===v}">${v} ${v===1?"child":"children"}</button>`).join("")}</div><div class="amtres" id="kidRes">${kidRes()}</div>`},
  c:()=>{const E={};if(nIn()<1)E.n="Write how many children.";return E}};
-function kidRes(){const n=nIn();if(n<1)return `<div><b>Write a number</b><small>RWF 30,000 brings one child.</small></div>`;
+function kidRes(){const n=nIn();if(n<1)return `<div><b>Write a number</b><small>RWF 10,000 brings one child.</small></div>`;
  const a=n*CHILD,k=levelFor(a),t=TIERS[k],next=LEVELS.map(x=>TIERS[x]).find(x=>x.kids>n);
  return `<canvas data-medal="${k}" aria-hidden="true"></canvas><div><b>${esc(t.name)} badge: ${fmt(a)}</b><small>Brings ${kidsTxt(n)} to Toto Eve.${next?` ${next.kids-n} more ${next.kids-n===1?"child makes":"children make"} you a ${esc(next.name)}.`:" The highest badge there is. Thank you!"}</small></div>`}
 const personFlow=()=>[isCustom()?AMOUNT:KIDS,PERSON[0]];   /* sponsors give; anyone who wants to come registers for seats */
 /* parents paying for their own children: RWF 30,000 each, one parent or guardian comes with them */
 const REL=["Mother","Father","Guardian","Other relative"];
 const CLASSES=["P1","P2","P3","P4","P5","P6","S1","S2","S3","S4","Not in school"];
-function famRes(){const n=nIn();if(n<1)return `<div><b>Choose how many</b><small>RWF 30,000 per child. You come with them at no extra cost.</small></div>`;
+function famRes(){const n=nIn();if(n<1)return `<div><b>Choose how many</b><small>RWF 10,000 per child. You come with them for free.</small></div>`;
  if(n>FAMMAX)return `<div><b>More than ${FAMMAX} children?</b><small>Please ask their school or community centre to register them as a group.</small></div>`;
  return `<div><b>${cap1(kidsTxt(n))}: ${fmt(n*CHILD)}</b><small>You come with them as their guardian, at no extra cost.</small></div>`}
 const famTot=()=>`<div class="total"><span>${cap1(kidsTxt(nIn()))}<small>With you as their guardian, at no extra cost.</small></span><b>${fmt(amount())}</b></div>`;
@@ -1502,7 +1508,7 @@ const psel=(i,k,l,opts)=>`<div class="fld${W.err["p"+k]?" bad":""}"><label for="
 const pchips=(i,k,l,opts)=>`<div class="fld${W.err["p"+k]?" bad":""}"><span class="lab">${esc(l)}</span><div class="chips" role="group" aria-label="${esc(l)}">${opts.map(x=>`<button type="button" data-kc="${k}" data-r="${i}" data-v="${esc(x)}" aria-pressed="${W.people[i][k]===x}">${esc(x)}</button>`).join("")}</div>${pe(k)}</div>`;
 const clearP=t=>{const w=t.closest(".fld.bad");if(w&&String(t.value).trim()){w.classList.remove("bad");const m=w.querySelector(".err");m&&m.remove();delete W.err["p"+t.dataset.k]}};
 const kidLine=p=>[p.sex,p.age?p.age+" years":"",p.cls,String(p.school||"").trim()].filter(Boolean).join(", ")+(String(p.medical||"").trim()?`. Allergies or medical: ${String(p.medical).trim()}`:"")+(String(p.support||"").trim()?`. Support: ${String(p.support).trim()}`:"");
-const FCOUNT={t:"How many children are you bringing?",h:"Children aged 6 to 15. RWF 30,000 per child, and you come with them.",
+const FCOUNT={t:"How many children are you bringing?",h:"Children aged 6 to 15. RWF 10,000 per child, and you come with them for free.",
   v:()=>num("n","Children",{ph:"For example: 2"})+`<div class="chips quick" role="group" aria-label="Quick numbers">${[1,2,3,4].map(v=>`<button type="button" data-kn="${v}" aria-pressed="${nIn()===v}">${v} ${v===1?"child":"children"}</button>`).join("")}</div><div class="amtres" id="famRes">${famRes()}</div>`,
   c:()=>{const E={},n=nIn();if(n<1)E.n="Write how many children.";else if(n>FAMMAX)E.n=`Up to ${FAMMAX} children per parent.`;return E}};
 const FABOUT={t:"About you",h:"You are the parent or guardian who comes with the children and stays with them all day.",
@@ -1522,10 +1528,10 @@ function gTot(){const n=gKids(),a=gAdults(),need=Math.max(1,Math.ceil(n/10));
  if(W.f.plan===HALF)return `<div class="total share"><span>${n>0?`You pay 50% for ${kidsTxt(n)}`:"You pay 50%"}<small>RWF 15,000 per child, once approved. Sponsors cover the other 50%. You bring your own transport.</small></span><b>${fmt(n*GPRICE)}</b></div>${warn}`;
  if(W.f.plan===FULL)return `<div class="total wl"><span>100% sponsorship<small>Sponsors' gifts bring children from the waitlist. Once your places are sponsored, your children come at no cost to you.</small></span><b>Waitlist</b></div>${warn}`;
  return warn}
-const YN=["Yes","No"],SELF="We'll cover it ourselves",SPON="We're applying for sponsorship",TPRICE=20000,APRICE=10000;
+const YN=["Yes","No"],SELF="We'll cover it ourselves",SPON="We're applying for sponsorship",TPRICE=10000,APRICE=0;
 const gSelf=()=>grp()&&W.f.plan===SELF;
 function gCost(){const n=gKids(),a=W.f.hasAdults==="Yes"?gAdults():0;
- if(W.f.plan===SELF)return `<div class="total share"><span>${n>0?`${kidsTxt(n)}${a?` and ${a} adult${a>1?"s":""}`:""}`:"Your total"}<small>RWF 20,000 per child and RWF 10,000 per adult. You pay once we approve your places.</small></span><b>${fmt(n*TPRICE+a*APRICE)}</b></div>`;
+ if(W.f.plan===SELF)return `<div class="total share"><span>${n>0?`${kidsTxt(n)}${a?` and ${a} adult${a>1?"s":""}`:""}`:"Your total"}<small>RWF 10,000 per child. Teachers come free. You pay once we approve your places.</small></span><b>${fmt(n*TPRICE+a*APRICE)}</b></div>`;
  if(W.f.plan===SPON)return `<div class="total wl"><span>Sponsorship<small>Sponsors' gifts bring children from the waitlist. Once your places are sponsored, your children come at no cost to you.</small></span><b>Waitlist</b></div>`;
  return ""}
 const gTicks=()=>[["c_adults","Our adults stay with the children all day and take them home."],["c_consent","Every child on our list will have a parent or guardian's consent."],DATA];
@@ -1540,10 +1546,10 @@ const GRP=[
  {t:"Who stays with them?",h:"Children stay with their own adults all day.",
   v:()=>chips("hasAdults","Do you have teachers or guardians coming with them?",YN)+(W.f.hasAdults==="Yes"?num("nAdults","How many adults?",{ph:"For example: 4",hint:`We suggest at least ${Math.max(1,Math.ceil((gKids()||10)/10))}: one for every 10 children.`}):W.f.hasAdults==="No"?`<p class="gnote">${ic("check")}That's fine for now. We'll talk it through when we call you: every group needs at least one adult for every 10 children.</p>`:""),
   c:()=>{const E={};if(!W.f.hasAdults)E.hasAdults="Choose yes or no.";else if(W.f.hasAdults==="Yes"&&gAdults()<1)E.nAdults="Write how many adults.";return E}},
- {t:"How will you get there?",h:"BK Arena, Remera. Doors open at 9:00.",
+ {t:"How will you get there?",h:"BK Arena, Remera. Arrive before 12:00.",
   v:()=>chips("transport","Do you have your own transport, like a school bus?",YN)+(W.f.transport==="Yes"?num("vehicles","How many buses or vehicles?",{ph:"For example: 1"}):W.f.transport==="No"?`<p class="gnote">${ic("check")}No problem. We help you plan transport when we call.</p>`:""),
   c:()=>{const E={};if(!W.f.transport)E.transport="Choose yes or no.";return E}},
- {t:"How will you cover the day?",h:"Each child's day is RWF 20,000, and each adult's RWF 10,000.",
+ {t:"How will you cover the day?",h:"Each child's seat is RWF 10,000. Teachers come free.",
   v:()=>chips("plan","Choose one",[SELF,SPON])+`<div id="gtot">${gCost()}</div>`,
   c:()=>{const E={};if(!W.f.plan)E.plan="Choose one.";return E}},
  {t:"Who can we call?",h:"We call this person to confirm your places.",
@@ -1765,11 +1771,11 @@ function doneView(){const g=W.g,f=W.f,mail=f.email||W.mail||"";let title="You're
   title="Application received!";
   title="Waiting for approval";L=[`We review your application and call ${esc(first(f.contactName))||"you"} on ${esc(f.phone||"")} within two working days`,gSelf()?`Once approved, we send you how to pay ${fmt(gKids()*TPRICE+(f.hasAdults==="Yes"?gAdults():0)*APRICE)}`:"Once your places are sponsored, your children come at no cost to you",list,"Every child gets a name wristband at the gate and goes home only with their group"];
   const cp=waitCap();
-  extra=`<div class="cap"><b>Help more children come</b><small>Share this with parents, friends and local businesses. Every RWF 30,000 from a sponsor brings one more child.</small><p class="capt">${esc(cp)}</p><div class="ways2"><button type="button" class="btn bm" data-copy="${esc(cp)}">${ic("share")}Copy the message</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(cp)}" target="_blank" rel="noopener">${ic("chat")}Send on WhatsApp</a></div></div>`}
+  extra=`<div class="cap"><b>Help more children come</b><small>Share this with parents, friends and local businesses. Every RWF 10,000 from a sponsor brings one more child.</small><p class="capt">${esc(cp)}</p><div class="ways2"><button type="button" class="btn bm" data-copy="${esc(cp)}">${ic("share")}Copy the message</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(cp)}" target="_blank" rel="noopener">${ic("chat")}Send on WhatsApp</a></div></div>`}
  else if(g==="family"){const nm=first(f.fullName),a=W.payAmount||amount(),kl=W.people.filter(p=>String(p.name||"").trim()).map(p=>`${esc(first(p.name))} (${esc(p.age)})`).join(", ")||kidsTxt(W.kids||kidsN());
   title=W.paid?`You're all set${nm?", "+nm:""}!`:`You're registered${nm?", "+nm:""}!`;
-  L=W.paid?[`Places confirmed for ${kl}, with you as their guardian`,"Bring your reference number on Monday 28 December. Doors open at 9:00 at BK Arena","Your receipt is on its way to your email"]
-   :[`Your registration for ${kl} is saved`,`Your places are confirmed once your payment of ${fmt(a)} is in. ${CONFIG.chango.live?"Pay any time from the link in your email":"We email you the link to pay as soon as online payment opens"}`,"Bring your reference number on Monday 28 December. Doors open at 9:00 at BK Arena"];
+  L=W.paid?[`Places confirmed for ${kl}, with you as their guardian`,"Bring your reference number on Monday 28 December. Arrive at BK Arena before 12:00","Your receipt is on its way to your email"]
+   :[`Your registration for ${kl} is saved`,`Your places are confirmed once your payment of ${fmt(a)} is in. ${CONFIG.chango.live?"Pay any time from the link in your email":"We email you the link to pay as soon as online payment opens"}`,"Bring your reference number on Monday 28 December. Arrive at BK Arena before 12:00"];
   const cp=`We're going to Toto Eve 2027 at BK Arena on Monday 28 December! A day for children aged 6 to 15 to meet doctors, pilots, engineers and artists, and dream about 2050. Register your children too:\n${CONFIG.site}#register\n#TotoEve2027 #FillTheArena`;
   extra=`<div class="cap"><b>Invite another family</b><small>Send this to friends with children aged 6 to 15.</small><p class="capt">${esc(cp)}</p><div class="ways2"><button type="button" class="btn bm" data-copy="${esc(cp)}">${ic("share")}Copy the message</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(cp)}" target="_blank" rel="noopener">${ic("chat")}Send on WhatsApp</a></div></div>`}
  else if(g==="guest"){title=f.attending&&f.attending.startsWith("Yes")?"See you there!":"Thank you for letting us know";L=["Your seat details come by email"]}
@@ -2068,7 +2074,7 @@ lb.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight")show(li+1);if(ev.key
    who can't afford the day (RWF 30,000, the same as sponsoring, and it earns a badge).
    Saved with action "family" (see families.gs), in the "Family registrations" tab.
    Opens from any [data-inv] button, and straight away from a link ending in #seats. */
-const SEAT={kid:20000,adult:10000,spon:CHILD},KMAX=10,AGES=[6,7,8,9,10,11,12,13,14,15];
+const SEAT={kid:10000,adult:0,spon:CHILD},KMAX=10,AGES=[6,7,8,9,10,11,12,13,14,15];
 const B={step:"invite",dir:1,kids:[{age:0,sex:""}],spon:0,name:"",phone:"",email:"",err:{},busy:false,ref:"",paid:false,gm:"",gphone:"",fl:""};
 const bTot=()=>SEAT.adult+B.kids.length*SEAT.kid+B.spon*SEAT.spon;
 const kidsWord=n=>n===1?"1 child":`${n} children`;
@@ -2087,7 +2093,7 @@ function kidsStep(){const n=B.kids.length;
 function giveStep(){const k=B.spon?levelFor(B.spon*SEAT.spon):"friend",t=TIERS[k];
  return `<div class="ivgive${B.spon?" on":""}"><canvas data-medal="${k}" aria-hidden="true"></canvas>
  <h3 class="ivh" tabindex="-1">${B.spon?(B.spon===1?"One more child is coming":`${B.spon} more children are coming`):"One more seat?"}</h3>
- <p class="ivp">${B.spon?`Thank you. You unlock the ${esc(t.name)} badge, yours to post and share.`:`Many children can't afford the day. Add a seat for one of them, with their bus and lunch, and earn the Toto Friend badge.`}</p>
+ <p class="ivp">${B.spon?`Thank you. You unlock the ${esc(t.name)} badge, yours to post and share.`:`Many children can't afford the day. Add a seat for one of them, and earn the Toto Friend badge.`}</p>
  ${B.spon?`<div class="spm" role="group" aria-label="Children you sponsor"><button type="button" data-spm aria-label="One less">−</button><span>${B.spon}</span><button type="button" data-spp aria-label="One more">+</button></div>`
   :`<div class="ivch"><button type="button" class="ivopt yes" data-spp>${ic("heart")}<span><b>Add a sponsored seat</b><small>+ ${fmt(SEAT.spon)}</small></span></button><button type="button" class="ivopt" data-skip><span><b>Not this time</b><small>Continue with your seats</small></span></button></div>`}</div>`}
 function detailsStep(){const f=(k,l,o={})=>`<div class="fld${B.err[k]?" bad":""}"><label for="s_${k}">${l}${o.opt?' <span class="opt">(optional)</span>':""}</label><input class="in" id="s_${k}" data-s="${k}" type="${o.t||"text"}"${o.t==="tel"?' inputmode="tel"':""} autocomplete="${o.ac||"off"}" value="${esc(B[k])}"${o.ph?` placeholder="${o.ph}"`:""}>${B.err[k]?`<p class="err">${esc(B.err[k])}</p>`:""}</div>`;
@@ -2106,7 +2112,7 @@ function payBox(){return `<div class="spay"><span class="lab">How would you like
 function ivDoneView(){const n=B.kids.length,nm=first(B.name),k=B.spon?levelFor(B.spon*SEAT.spon):null,t=k?TIERS[k]:null,live=CONFIG.chango.live;
  const ages=B.kids.map(x=>x.age).sort((a,b)=>a-b).join(", ").replace(/, (\d+)$/," and $1");
  return `<div class="sdone"><div class="tkt${B.paid?" ok":""}"><div class="tkl"><img src="assets/toto-white.png" alt="Toto" width="302" height="160"><span>${esc(B.ref)}</span></div>
-  <div class="tkr"><small>Toto Eve 2027 · BK Arena</small><b>${esc(B.name.trim())}</b><p>With ${kidsWord(n)} aged ${esc(ages)}<br>Monday 28 December · Doors open at 9:00</p>${seatRow()}</div><span class="tks">${B.paid?"Confirmed":"Saved"}</span></div>
+  <div class="tkr"><small>Toto Eve 2027 · BK Arena</small><b>${esc(B.name.trim())}</b><p>With ${kidsWord(n)} aged ${esc(ages)}<br>Monday 28 December · Arrive before 12:00</p>${seatRow()}</div><span class="tks">${B.paid?"Confirmed":"Saved"}</span></div>
   <h3 class="ivh" tabindex="-1">${B.paid?`See you at BK Arena, ${esc(nm)}!`:`Your seats are saved, ${esc(nm)}!`}</h3>
   <p class="hint">${B.paid?"Bring your reference number on the day.":`Pay ${fmt(bTot())} to confirm them.`}</p>
   ${!B.paid?(live?payBox():changoBox(B.ref,bTot(),{what:"seats",email:!!B.email.trim(),phone:B.phone})):""}
@@ -2227,16 +2233,19 @@ document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-c
   document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target.closest("[data-chx]"))d.close()});try{d.showModal()}catch(x){d.setAttribute("open","")}}}
 
 const FQ=[
- ["I can't pay. Can my child still come?","Yes, through their school or community centre. Ask them to apply under Bring your school or group and choose sponsorship."],
- ["Which classes should a school bring?","P3 to S3 works best. Every child must be aged 6 to 15."],
- ["Can a child come alone?","No. Every child comes with a parent, guardian, school or group, who stays with them all day."],
- ["My child's school is not registered.","Book tickets for your child yourself, or ask the head teacher to apply under Bring your school or group."],
- ["How do you keep every child safe?","Every child is on a named list with a guardian's phone and consent, wears a name wristband and leaves only with their registered adult. Medics are on site all day."],
- ["How do children get there?","Families come on their own. Schools and groups bring their own transport, or we help them plan it."],
- ["What should children wear and bring?","School groups wear uniform. Bring your ticket. Food and water are provided."],
- ["When does registration close?","21 December 2026, or sooner if seats run out."],
+ ["How much is a seat?","RWF 10,000 per child. The parent or teacher who comes along is free."],
+ ["How do I register my child?","Tap Book your tickets, or dial *669*3888# on any phone. Can't do either? Call or WhatsApp +250 789 870 584. Registration closes on 23 December."],
+ ["I can't pay. Can my child still come?","Ask your child's school to put them forward for a sponsored seat on its list. Places are limited."],
+ ["Which children should come?","Ages 6 to 15, P3 to S3, with P6 and S3 first, and as many girls as boys."],
+ ["Can a child come alone?","No. Every child comes with a parent, guardian or teacher, who stays with them all day."],
+ ["My child's school is not registered.","Book a seat for your child yourself, or ask the head teacher to apply under Bring your school or group."],
+ ["Is a big arena safe for children?","Every child is registered, checked in with a QR pass and wears a wristband. Our protocol team and medics are on site."],
+ ["How do children get there?","With their parents, or by school bus for groups. Arrive before 12:00."],
+ ["What should children wear and bring?","School groups wear uniform. Bring your ticket or pass. Light snacks and drinks are provided."],
+ ["Is this approved?","Recommended by MIGEPROF and MINEDUC, with the City of Kigali inviting schools."],
+ ["Where does the money go?","Every franc goes to a child's seat. Our registration partner has waived its commission."],
  ["My child has a disability. Can they come?","Yes. Call or WhatsApp us when you book, so we can prepare."],
- ["Do sponsors come on the day?","No need: we send you photos. To come too, book your own tickets."],
+ ["Do sponsors come on the day?","No need: we send you photos. To come too, book your own seat."],
  ["Can I give a different amount?","Badges have set amounts. To give another amount, call or WhatsApp +250 789 870 584."],
  ["How does the challenge work?","Give, post your badge and tag three friends. They have 48 hours to do the same."],
  ["Can I volunteer?","Yes, if you live in Kigali. Tap Volunteer at the top of the page."]];
