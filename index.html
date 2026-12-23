@@ -1139,11 +1139,11 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     <a class="home" href="#home" aria-label="Toto Eve 2027, back to the top"><img class="logo" src="assets/toto-white.png" alt="Toto" width="302" height="160"><img src="assets/casmir-white.png" alt="Casmir Foundation" width="355" height="120"></a>
     <nav aria-label="Main" id="nav"><a href="#day">The day</a><a href="#groups">Schools</a><a href="#sponsor">Sponsor a child</a><a href="#faq">Questions</a></nav>
     <a class="lang" href="rw.html" hreflang="rw" lang="rw" aria-label="Soma mu Kinyarwanda">RW</a>
-    <a class="btn bg" href="volunteer.html">Volunteer</a><a class="btn bm" href="#register">Register</a>
+    <a class="btn bm" href="#register">Register</a>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 </header>
-<div class="drawer" id="drawer"><a href="#day">The day</a><a href="#register">Register</a><a href="#groups">Schools and groups</a><a href="#sponsor">Sponsor a child</a><a href="#faq">Questions</a><a href="#help">Help</a><a class="dlang" href="rw.html" hreflang="rw" lang="rw">Soma mu Kinyarwanda</a><a class="btn bm" href="#register">Register now</a><a class="btn bg" href="volunteer.html">Volunteer with us</a></div>
+<div class="drawer" id="drawer"><a href="#day">The day</a><a href="#register">Register</a><a href="#groups">Schools and groups</a><a href="#sponsor">Sponsor a child</a><a href="#faq">Questions</a><a href="#help">Help</a><a class="dlang" href="rw.html" hreflang="rw" lang="rw">Soma mu Kinyarwanda</a><a class="btn bm" href="#register">Register now</a></div>
 
 <section class="hero" id="home">
   <img class="kids" src="assets/kids2050-navy.webp" srcset="assets/kids2050-navy-900.webp 900w, assets/kids2050-navy.webp 1700w" sizes="(max-width:760px) 100vw, (orientation:portrait) and (max-width:1100px) 90vw, 52vw" alt="Ten Rwandan children dressed as a doctor, a nurse, a police officer, a pilot, a soldier, an engineer, a mechanic, a teacher and business people, smiling up at the camera" width="1700" height="1670" fetchpriority="high">
@@ -1151,7 +1151,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     <p class="kick">Toto Eve 2027</p>
     <h1>Who will your child be in <span>2050?</span></h1>
     <p class="lede">For the first time, BK Arena opens its doors to a day just for children.</p>
-    <div class="hacts"><a class="btn bm" href="#register">Register</a><a class="btn bo" href="#sponsor">Sponsor a child</a><a class="btn bg" href="volunteer.html">Volunteer</a></div>
+    <div class="hacts"><a class="btn bm" href="#register">Register</a><a class="btn bo" href="#sponsor">Sponsor a child</a></div>
   </div>
 </section>
 
@@ -1305,7 +1305,7 @@ a.ivmini,a.ivmini *{text-decoration:none}a.ivmini{color:inherit}
     <div class="flogo"><div><img src="assets/toto-white.png" alt="Toto" width="302" height="160"><img src="assets/casmir-white.png" alt="Casmir Foundation" width="355" height="120"></div><p>Play Today, Dream 2050. A Casmir Foundation programme for Rwandan children aged 6 to 15.</p></div>
     <div><h4>Toto Eve 2027</h4><p>Monday 28 December 2026<br>12:00 to 16:00<br>BK Arena, Remera, Kigali</p></div>
     <div><h4>Contact</h4><p><a href="tel:+250789870584">+250 789 870 584</a><br><a href="mailto:info@casmirfoundation.org">info@casmirfoundation.org</a></p></div>
-    <div><h4>On this page</h4><p><a href="#day">The day</a><br><a href="#register">Register</a><br><a href="#groups">Schools and groups</a><br><a href="#sponsor">Sponsor a child</a><br><a href="volunteer.html">Volunteer</a><br><a href="#faq">Questions</a></p></div>
+    <div><h4>On this page</h4><p><a href="#day">The day</a><br><a href="#register">Register</a><br><a href="#groups">Schools and groups</a><br><a href="#sponsor">Sponsor a child</a><br><a href="#faq">Questions</a></p></div>
   </div>
   <div class="w fbase"><span>© 2026 Casmir Foundation. Events by Cirq 360.</span></div>
 </footer>
@@ -2247,8 +2247,7 @@ const FQ=[
  ["My child has a disability. Can they come?","Yes. Call or WhatsApp us when you book, so we can prepare."],
  ["Do sponsors come on the day?","No need: we send you photos. To come too, book your own seat."],
  ["Can I give a different amount?","Badges have set amounts. To give another amount, call or WhatsApp +250 789 870 584."],
- ["How does the challenge work?","Give, post your badge and tag three friends. They have 48 hours to do the same."],
- ["Can I volunteer?","Yes, if you live in Kigali. Tap Volunteer at the top of the page."]];
+ ["How does the challenge work?","Give, post your badge and tag three friends. They have 48 hours to do the same."]];
 $("#fqList").innerHTML=FQ.map(()=>`<details><summary></summary><p></p></details>`).join("");
 $$("#fqList details").forEach((d,i)=>{d.querySelector("summary").textContent=FQ[i][0];d.querySelector("p").textContent=FQ[i][1]});
 $("#q").addEventListener("input",ev=>{const w=ev.target.value.trim().toLowerCase();let n=0;$$("#fqList details").forEach((d,i)=>{const hit=!w||(FQ[i][0]+" "+FQ[i][1]).toLowerCase().includes(w);d.style.display=hit?"":"none";if(hit)n++;d.open=!!w&&hit});$("#none").style.display=n?"none":"block"});
