@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Invitation · Toto Eve 2027</title>
+<title>Thank you · Toto Eve 2027</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Invitation to Toto Eve 2027, Monday 28 December 2026, 12:00 to 16:00, BK Arena, Kigali.">
+<meta name="description" content="Thank you to our distinguished guests. Toto Eve 2027 took place on Monday 28 December 2026 at BK Arena, Kigali.">
 <meta name="theme-color" content="#0B1530">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toto Eve 2027">
-<meta property="og:title" content="You are invited to Toto Eve 2027">
-<meta property="og:description" content="Monday 28 December 2026, 12:00 to 16:00, BK Arena, Kigali. Kindly confirm your attendance.">
+<meta property="og:title" content="Thank you, distinguished guests">
+<meta property="og:description" content="Toto Eve 2027 took place on Monday 28 December 2026 at BK Arena, Kigali. Thank you for being part of it.">
 <meta property="og:image" content="https://www.cirq360.com/assets/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -103,6 +103,7 @@ form{margin-top:26px;display:grid;gap:18px}
   .letter .lead{font-size:17.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rsvp.done{margin-top:34px}.rsvp.done .go{text-decoration:none}
 </style>
 </head>
 <body>
@@ -121,14 +122,14 @@ form{margin-top:26px;display:grid;gap:18px}
 
 <main class="sheet">
   <span class="mark" role="img" aria-label="Toto"></span>
-  <p class="title">Toto Eve 2027 · Invitation</p>
+  <p class="title">Toto Eve 2027 · Thank you</p>
   <div class="rule" aria-hidden="true"><i></i></div>
 
   <article class="letter">
     <h1 class="dear">Dear Distinguished Guest,</h1>
-    <p class="lead">On behalf of Casmir Foundation and the Play Today, Dream 2050 family, we are honoured to invite you to Toto Eve 2027.</p>
-    <p>For the first time, BK Arena opens its doors to an afternoon dedicated to children. Thousands of children aged 6 to 15 will meet the careers of the future and write down who they will be in 2050. Your presence will be a great inspiration to them.</p>
-    <p>We would be delighted to welcome you.</p>
+    <p class="lead">On behalf of Casmir Foundation and the Play Today, Dream 2050 family, thank you.</p>
+    <p>On Monday 28 December 2026, BK Arena opened its doors to children for the first time, and around 4,000 people came to meet the careers of the future. To every guest who joined us: your presence was a great inspiration to the children.</p>
+    <p>Guest registration for Toto Eve 2027 is now closed.</p>
     <div class="sign">
       <p>Yours sincerely,</p>
       <p class="nm">Yasipi Casimir</p>
@@ -142,37 +143,8 @@ form{margin-top:26px;display:grid;gap:18px}
     <div><svg class="i"><use href="#i-pin"/></svg><small>Venue</small><b>BK Arena, Kigali</b></div>
   </div>
 
-  <section class="rsvp" id="rsvp" aria-labelledby="rsvpH">
-    <h2 id="rsvpH">Kindly confirm your attendance</h2>
-    <p class="sub">It takes less than a minute.</p>
-    <form id="form" novalidate>
-      <div class="fld" data-f="fullName">
-        <label for="fullName">Full name</label>
-        <input id="fullName" name="fullName" autocomplete="name" maxlength="120" placeholder="Your full name">
-        <p class="err">Please write your full name.</p>
-      </div>
-      <div class="fld" data-f="title">
-        <label for="title">Position or occupation</label>
-        <input id="title" name="title" autocomplete="organization-title" maxlength="120" placeholder="For example: Director General">
-        <p class="err">Please write your position or occupation.</p>
-      </div>
-      <div class="fld" data-f="organisation">
-        <label for="organisation">Organisation</label>
-        <input id="organisation" name="organisation" autocomplete="organization" maxlength="160" placeholder="Your institution or company">
-        <p class="err">Please write your organisation.</p>
-      </div>
-      <p class="fail" id="fail" role="alert"></p>
-      <button class="go" id="go" type="submit"><span class="dot" aria-hidden="true"></span><span>Confirm my attendance</span></button>
-      <p class="note">We use these details only to prepare your welcome.</p>
-    </form>
-  </section>
-
-  <section class="thanks" id="thanks" hidden aria-live="polite">
-    <div class="ok"><svg class="i"><use href="#i-check"/></svg></div>
-    <h2 id="tyH">Thank you</h2>
-    <p>Your attendance is confirmed. We look forward to welcoming you at BK Arena on Monday 28 December 2026.</p>
-    <div class="ref"><small>Your reference</small><b id="refOut"></b></div>
-    <div><a class="cal" id="cal" target="_blank" rel="noopener"><svg class="i"><use href="#i-cal"/></svg>Add to Google Calendar</a></div>
+  <section class="rsvp done" aria-label="After the day">
+    <a class="go" href="index.html#recap"><span>See how the day went</span></a>
   </section>
 </main>
 
@@ -181,52 +153,6 @@ form{margin-top:26px;display:grid;gap:18px}
   <small>info@casmirfoundation.org · Casmir Foundation, Kigali</small>
 </footer>
 
-<script>
-{
-const CONFIG={submitUrl:"https://script.google.com/macros/s/AKfycbx0O-TmSS-G4iL1V8LSkORbQfqBxUjXB6yrvvQwyMuGdh2I0LE7wHvCHgXkym3bSfg6/exec",phone:"+250 789 870 584"};
-const $=s=>document.querySelector(s);
-const PREVIEW=!/^https?:$/.test(location.protocol)||/claude|anthropic|localhost|127\.0\.0\.1|^$/.test(location.hostname);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const code=n=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";const b=new Uint8Array(n);crypto.getRandomValues(b);for(const x of b)s+=a[x%a.length];return s};
-const REF="TE27-VIP-"+code(6), RID=REF+"-"+Date.now().toString(36);
 
-async function post(payload){
- if(!CONFIG.submitUrl){if(PREVIEW){await sleep(700);return {ok:true,preview:true}}throw new Error("off")}
- let last;
- for(let a=0;a<3;a++){let j=null;
-  try{const r=await fetch(CONFIG.submitUrl,{method:"POST",body:JSON.stringify(payload)});j=await r.json()}catch(x){last=x}
-  if(j){if(j.ok)return j;if(!/busy|Server error/.test(j.error||""))throw Object.assign(new Error(j.error||"save"),{server:true});last=new Error(j.error)}
-  if(a<2)await sleep(2500*(a+1))}
- throw last||new Error("save")}
-
-const F=["fullName","title","organisation"];
-const val=k=>$("#"+k).value.replace(/\s+/g," ").trim();
-F.forEach(k=>$("#"+k).addEventListener("input",()=>$(`.fld[data-f="${k}"]`).classList.remove("bad")));
-
-const calLink=()=>{const p=new URLSearchParams({action:"TEMPLATE",text:"Toto Eve 2027",dates:"20261228T100000Z/20261228T140000Z",location:"BK Arena, Kigali, Rwanda",details:"Guest invitation. Reference: "+REF+". Questions: "+CONFIG.phone});return "https://calendar.google.com/calendar/render?"+p};
-
-$("#form").addEventListener("submit",async e=>{
- e.preventDefault();
- let bad=null;
- F.forEach(k=>{const ok=val(k).length>=2;$(`.fld[data-f="${k}"]`).classList.toggle("bad",!ok);if(!ok&&!bad)bad=k});
- if(bad){$("#"+bad).focus();return}
- const go=$("#go"),fail=$("#fail");fail.classList.remove("on");
- go.disabled=true;go.innerHTML='<span class="spin" aria-hidden="true"></span><span>Sending…</span>';
- const fields={fullName:val("fullName"),title:val("title"),organisation:val("organisation"),attending:"Yes",lang:"en"};
- try{
-  await post({action:"register",group:"guest",ref:REF,rid:RID,fields});
-  $("#tyH").textContent="Thank you, "+fields.fullName+".";
-  $("#refOut").textContent=REF;$("#cal").href=calLink();
-  $("#rsvp").hidden=true;$("#thanks").hidden=false;
-  $("#thanks").scrollIntoView({behavior:"smooth",block:"center"});
- }catch(x){
-  fail.textContent=x.message==="off"?`Online confirmation is not open yet. Please call or WhatsApp ${CONFIG.phone}.`
-   :x.server?x.message:`We could not send your confirmation. Please check your internet and try again, or call or WhatsApp ${CONFIG.phone}.`;
-  fail.classList.add("on");
-  go.disabled=false;go.innerHTML='<span class="dot" aria-hidden="true"></span><span>Confirm my attendance</span>';
- }
-});
-}
-</script>
 </body>
 </html>
